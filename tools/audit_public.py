@@ -120,6 +120,11 @@ class Report:
         return "\n".join([*out, "", f"Do not publish yet. {n} finding{'s stop' if n != 1 else ' stops'} it." if n else "Nothing stops the publication."])
 
 
+#: Every branch except the one with the built site. That one carries other people's packages, with their authors' addresses. A build
+#: searches the finished site itself (``--site`` and tools/site/check_public.py).
+PROGRAM_HISTORY = ("--exclude=refs/heads/gh-pages", "--exclude=refs/remotes/*/gh-pages", "--all")
+
+
 def _grouped(findings: list[Finding]) -> list[tuple[tuple[str, str], list[Finding]]]:
     groups: dict[tuple[str, str], list[Finding]] = defaultdict(list)
     for f in findings:
@@ -154,7 +159,7 @@ def kept_against_the_rules(root: Path = ROOT) -> list[str]:
 
 def history(root: Path = ROOT, seen: set[str] | None = None) -> Iterator[File]:
     """Every version of every file in the history, once. ``seen`` holds the fingerprints of versions that were read already."""
-    listed = [line.partition(" ") for line in git("rev-list", "--objects", "--all", root=root).decode("utf-8", errors="replace").splitlines()]
+    listed = [line.partition(" ") for line in git("rev-list", "--objects", *PROGRAM_HISTORY, root=root).decode("utf-8", errors="replace").splitlines()]
     wanted = {sha: name for sha, _, name in listed if name and sha not in (seen or set())}
     if not wanted:
         return
@@ -386,7 +391,7 @@ def _around(pattern: re.Pattern[bytes], f: File, signs: Iterable[bytes], but: re
 
 def commits(root: Path = ROOT, words: Names | None = None, own: dict[str, list[bytes]] | None = None) -> Iterator[Finding]:
     """Who made each commit, and what the message says. Other people may sign with the address that they like."""
-    for entry in git("log", "--all", "--format=%h%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x01", root=root).split(b"\x01"):
+    for entry in git("log", *PROGRAM_HISTORY, "--format=%h%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x01", root=root).split(b"\x01"):
         if not entry.strip():
             continue
         short, author, mail, committer, other_mail, message = entry.strip().split(b"\0")
@@ -712,13 +717,13 @@ def audit(site: Path | None = SITE, *, quick: bool = False) -> Report:
         WORKFLOWS: "Foreign actions are pinned, rights are small" if any(n.startswith(".github/workflows/") for n in names) else "There are none yet",
     }
     if not quick:
-        if git("rev-list", "--all", "--max-count=1").strip():
+        if git("rev-list", *PROGRAM_HISTORY, "--max-count=1").strip():
             n = check(history(seen=seen), sold=True)
-            past = {name.strip() for name in _names(git("log", "--all", "-m", "--name-only", "--format=", "-z"))} - {""}
+            past = {name.strip() for name in _names(git("log", *PROGRAM_HISTORY, "-m", "--name-only", "--format=", "-z"))} - {""}
             closed = set(_names(git("check-ignore", "-z", "--no-index", "--stdin", data="\0".join(sorted(past)).encode())))
             report.findings += [*commits(words=words, own=own), *rights(sorted(past - set(names) - closed), "history"),
                                 *(Finding(PRIVATE, f"in the history: {c}", "a file that .gitignore keeps at home. A public history must not have it, so start a new one") for c in sorted(closed))]
-            made = int(git("rev-list", "--all", "--count"))
+            made = int(git("rev-list", *PROGRAM_HISTORY, "--count"))
             report.read.append(f"the history: {made:,} commit{'s' if made != 1 else ''}, {n:,} older versions of files")
         if INTERFACE.exists():
             report.read.append(f"the built interface: {check(folder('interface', INTERFACE), sold=False):,} files")

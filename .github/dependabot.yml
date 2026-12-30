@@ -13,6 +13,8 @@ updates:
   - package-ecosystem: pip
     directories: ["/", "/tools/site"]
     schedule: { interval: monthly }
+    # These versions are pinned and tested together, so the bot raises them only for a security fix.
+    open-pull-requests-limit: 0
     cooldown: { default-days: 7 }
     # New main versions of these change figures or the format of the models, so a person decides about them.
     ignore:
