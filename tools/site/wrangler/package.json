@@ -1,0 +1,8 @@
+{
+  "name": "barrel-site-publisher",
+  "private": true,
+  "description": "Uploads the finished public site to Cloudflare. Only .github/workflows/publish.yml uses this.",
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

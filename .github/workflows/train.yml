@@ -1,0 +1,122 @@
+# Trains the models again once a year, when a whole year of new reports is there, and compares them with the ones in use on the
+# same past reports. The result is a pull request. Nothing changes until a person merges it. docs/OPERATIONS.md explains the whole.
+name: Train the models
+
+on:
+  schedule:
+    # In the second week of January. EIA has published its schedule for the new year by then.
+    - cron: "23 6 11 1 *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: train
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  train:
+    name: Train and compare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    outputs:
+      warnings: ${{ steps.refresh.outputs.warnings }}
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - name: Keep the downloads that rarely change
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            data/raw/noaa_cpc
+            data/raw/noaa_ncei
+            data/raw/us_treasury
+            data/raw/eia_refcap
+            data/raw/eia_bulk/SEDS.zip
+            data/raw/eia_bulk/_manifest.json
+          key: downloads-${{ github.run_id }}
+          restore-keys: downloads-
+      - name: Get the last good data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/site/update.py fetch
+      # The models learn from the full figures, with the prices that the public data leave out. These stay on this computer.
+      - name: Download and check the data
+        id: refresh
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python tools/site/update.py refresh
+      - name: Read EIA's schedule for the new year
+        run: python tools/site/update.py run "Read EIA's schedule for the new year" -- python tools/build_release_calendar.py
+      - name: Train the models
+        run: python tools/site/update.py train
+      - name: Look for prices and keys in the new models
+        run: python tools/site/update.py run "Look for prices and keys in the new models" -- python tools/audit_public.py --quick
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: models
+          path: output/update/models
+          if-no-files-found: error
+          retention-days: 7
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  propose:
+    name: Open the pull request
+    needs: train
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: models
+          path: output/update/models
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/site/update.py propose
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  report:
+    name: Tell the owner
+    needs: [train, propose]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open, extend or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 tools/site/notify.py

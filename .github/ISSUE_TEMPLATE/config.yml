@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security problem
+    url: https://github.com/TejasB99/barrel/security/advisories/new
+    about: Report it in private. Only the maintainer can read it.
+  - name: How is a figure calculated?
+    url: https://github.com/TejasB99/barrel/blob/main/METHODOLOGY.md
+    about: The method, the formula and an example for each result.
+  - name: What can BARREL not show?
+    url: https://github.com/TejasB99/barrel/blob/main/LIMITATIONS.md
+    about: Known gaps and errors, with their size.

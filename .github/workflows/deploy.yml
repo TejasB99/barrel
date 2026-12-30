@@ -1,0 +1,176 @@
+# Publishes the site again when the program changed: the same figures, a new program. It asks nobody for data, so it also works
+# when EIA does not answer. Started by hand, it can also go back to an earlier release. docs/OPERATIONS.md explains the whole.
+name: Publish program
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/barrel/**"
+      - "frontend/**"
+      - "tools/site/**"
+      - "data/geo/**"
+      - "data/reference/**"
+      - "requirements.lock.txt"
+      - "wrangler.jsonc"
+      - "LICENSE"
+      - "*.md"
+      - "!README.md"
+      - "!CONTRIBUTING.md"
+      - "!SECURITY.md"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Go back to an earlier release: its tag, such as site-20261230T155001Z. Empty: build the site from the newest data"
+        type: string
+        default: ""
+
+permissions: {}
+
+# One run at a time, together with update-data.yml, which explains this.
+concurrency:
+  group: site
+  cancel-in-progress: false
+  queue: max
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  home:
+    name: Find the address of the site
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      home: ${{ steps.home.outputs.home }}
+      base: ${{ steps.home.outputs.base }}
+      address: ${{ steps.home.outputs.address }}
+      release: ${{ steps.home.outputs.release }}
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: home
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
+        run: python3 tools/site/update.py home
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  # Without data or without an address there is nothing to build. The first job has said so, and "Update data" makes the first release.
+  build:
+    name: Build the site
+    needs: home
+    if: ${{ needs.home.outputs.release != '' && needs.home.outputs.home != 'none' && (inputs.release || '') == '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      warnings: ${{ steps.site.outputs.warnings }}
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - name: Get the last good data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADDRESS: ${{ needs.home.outputs.address }}
+        run: |
+          python tools/site/update.py fetch
+          python tools/site/update.py reuse --address "$ADDRESS"
+      - name: Build and test the site
+        id: site
+        uses: ./.github/actions/build-site
+        with:
+          base: ${{ needs.home.outputs.base }}
+          home: ${{ needs.home.outputs.home }}
+          data: output/public-data
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  # The older release becomes the newest one. Otherwise the next check would bring the other one back.
+  back:
+    name: Go back to an earlier release
+    needs: home
+    if: ${{ inputs.release != '' && needs.home.outputs.home != 'none' }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get the earlier release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
+          BASE: ${{ needs.home.outputs.base }}
+        run: python3 tools/site/update.py restore --tag "$RELEASE" --base "$BASE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: parcel
+          path: output/update/parcel
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  publish:
+    name: Publish
+    needs: [home, build, back]
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.back.result == 'success') }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
+    with:
+      new: true
+      home: ${{ needs.home.outputs.home }}
+      base: ${{ needs.home.outputs.base }}
+      address: ${{ needs.home.outputs.address }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  report:
+    name: Tell the owner
+    needs: [home, build, back, publish]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open, extend or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 tools/site/notify.py

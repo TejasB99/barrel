@@ -1,0 +1,1901 @@
+{
+ "name": "refinery_inputs",
+ "version": "refinery_inputs-20261230T062104Z",
+ "created_at": "2026-12-30T06:21:05+00:00",
+ "measure": "refinery_inputs",
+ "label": "Crude runs",
+ "quick": false,
+ "dataset_version": "v20261230T001625Z",
+ "data_fingerprint": "11c75ab6",
+ "trained_through": "2026-12-18",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "release_times": "1a08ef94",
+ "train_start": "1996-01-01",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "horizons": [
+  1,
+  4,
+  8,
+  12
+ ],
+ "weather": true,
+ "features": [
+  "normal_move",
+  "median_move",
+  "last_year_move",
+  "season_s1",
+  "season_c1",
+  "season_s2",
+  "season_c2",
+  "season_s3",
+  "season_c3",
+  "holidays",
+  "holiday_last_week",
+  "level_vs_normal",
+  "level_vs_year",
+  "level_vs_last_year",
+  "move_1w",
+  "move_1w_lag1",
+  "move_1w_lag2",
+  "move_1w_lag3",
+  "move_4w",
+  "move_13w",
+  "production",
+  "production_last",
+  "imports",
+  "imports_last",
+  "runs",
+  "runs_last",
+  "outflow",
+  "outflow_last",
+  "us_demand",
+  "us_demand_last",
+  "us_exports",
+  "us_exports_last",
+  "us_stocks",
+  "gulf_stocks",
+  "east_stocks",
+  "margin",
+  "east_gulf",
+  "brent_wti",
+  "price_trend",
+  "heat_last_week",
+  "heat_last_4w",
+  "cool_last_4w",
+  "heat_known",
+  "cool_known",
+  "heat_season",
+  "cool_season"
+ ],
+ "tree_settings": {
+  "boosting": {
+   "objective": "quantile",
+   "alpha": 0.5,
+   "num_leaves": 15,
+   "learning_rate": 0.04,
+   "min_child_samples": 60,
+   "feature_fraction": 0.4,
+   "bagging_fraction": 0.7,
+   "bagging_freq": 1,
+   "lambda_l2": 5.0,
+   "rounds": 200
+  },
+  "forest": {
+   "objective": "l2",
+   "boosting": "rf",
+   "num_leaves": 63,
+   "min_child_samples": 20,
+   "feature_fraction": 0.3,
+   "bagging_fraction": 0.632,
+   "bagging_freq": 1,
+   "rounds": 100
+  }
+ },
+ "ridge_penalties": [
+  0.1,
+  0.3,
+  1.0,
+  3.0,
+  10.0,
+  30.0,
+  100.0
+ ],
+ "min_gain_pct": 2.0,
+ "sarimax_order": [
+  2,
+  1,
+  1
+ ],
+ "error_weeks": 260,
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.10.0",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.15.0"
+ },
+ "seconds": 270.7,
+ "unavailable": {},
+ "models": [
+  {
+   "key": "W.refinery_inputs.CRUDE.US",
+   "name": "Crude oil runs at refineries, United States",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 255.53790347294677,
+    "rmse": 419.42349558204086,
+    "bias": 22.11026241846257,
+    "direction": 0.6575342465753424,
+    "cover80": 0.7603833865814696,
+    "width80": 641.8165876528774,
+    "cover95": 0.9041533546325878,
+    "width95": 1152.9567220461956,
+    "rule_mae": 278.6054794520548
+   },
+   "test": {
+    "n": 256,
+    "mae": 213.3500844020059,
+    "rmse": 306.2547858881882,
+    "bias": -13.39454473530995,
+    "direction": 0.59765625,
+    "cover80": 0.83203125,
+    "width80": 678.4794836710329,
+    "cover95": 0.98046875,
+    "width95": 1606.7479127454121,
+    "rule_mae": 228.08203125
+   },
+   "against": {
+    "last_value": {
+     "mae": 228.08203125,
+     "gain_pct": 6.459056317262646,
+     "p_value": 0.00043512738685874566
+    },
+    "seasonal_naive": {
+     "mae": 498.70703125,
+     "gain_pct": 57.21935504553688,
+     "p_value": 9.033073188353035e-14
+    },
+    "average_change": {
+     "mae": 261.1265619261883,
+     "gain_pct": 18.296291718376466,
+     "p_value": 7.791892493331737e-06
+    },
+    "rolling_mean": {
+     "mae": 325.390625,
+     "gain_pct": 34.43262712255281,
+     "p_value": 2.6490086485913834e-15
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 17403.953037660216
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.US",
+   "name": "Crude oil runs at refineries, United States",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 453.75073871590104,
+    "rmse": 745.7929391082505,
+    "bias": 58.52497303841871,
+    "direction": 0.7513812154696132,
+    "cover80": 0.6612377850162866,
+    "width80": 1009.0167410482618,
+    "cover95": 0.8892508143322475,
+    "width95": 1960.1242680439561,
+    "rule_mae": 486.21657493912363
+   },
+   "test": {
+    "n": 255,
+    "mae": 348.91449172918743,
+    "rmse": 466.5897133347193,
+    "bias": -64.66296630510683,
+    "direction": 0.7490196078431373,
+    "cover80": 0.8823529411764706,
+    "width80": 1310.6973621875838,
+    "cover95": 0.996078431372549,
+    "width95": 3060.1301720713686,
+    "rule_mae": 463.46431402199113
+   },
+   "against": {
+    "last_value": {
+     "mae": 490.6,
+     "gain_pct": 28.880046528905943,
+     "p_value": 7.567521493291465e-10
+    },
+    "seasonal_naive": {
+     "mae": 496.9137254901961,
+     "gain_pct": 29.783688026530196,
+     "p_value": 0.009769666460869103
+    },
+    "average_change": {
+     "mae": 463.46431402199113,
+     "gain_pct": 24.71599621095495,
+     "p_value": 4.128612385828082e-06
+    },
+    "rolling_mean": {
+     "mae": 541.3235294117648,
+     "gain_pct": 35.544185173635576,
+     "p_value": 1.776335878207388e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 16839.76849370959
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.US",
+   "name": "Crude oil runs at refineries, United States",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "ets"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 518.9566161610373,
+    "rmse": 853.3463585474568,
+    "bias": 81.77906614108545,
+    "direction": 0.840782122905028,
+    "cover80": 0.6555183946488294,
+    "width80": 1104.8230173283541,
+    "cover95": 0.8862876254180602,
+    "width95": 2257.09652570349,
+    "rule_mae": 567.4329613859232
+   },
+   "test": {
+    "n": 251,
+    "mae": 402.62637856479876,
+    "rmse": 515.9010359176334,
+    "bias": -95.60550487256577,
+    "direction": 0.8366533864541833,
+    "cover80": 0.896414342629482,
+    "width80": 1595.366603967487,
+    "cover95": 0.9960159362549801,
+    "width95": 3803.247710728324,
+    "rule_mae": 509.7976089370334
+   },
+   "against": {
+    "last_value": {
+     "mae": 696.3426294820717,
+     "gain_pct": 42.17984631153981,
+     "p_value": 7.223867601618193e-11
+    },
+    "seasonal_naive": {
+     "mae": 467.47011952191235,
+     "gain_pct": 13.87120550580433,
+     "p_value": 0.20010201091586616
+    },
+    "average_change": {
+     "mae": 509.7976089370334,
+     "gain_pct": 21.022309342661437,
+     "p_value": 0.000484036842366208
+    },
+    "rolling_mean": {
+     "mae": 688.2509960159363,
+     "gain_pct": 41.500065979493904,
+     "p_value": 9.856703517699152e-11
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "ets"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 16465.830599632853
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.US",
+   "name": "Crude oil runs at refineries, United States",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 589.3998406881431,
+    "rmse": 970.1913232926036,
+    "bias": 106.68518687038389,
+    "direction": 0.8248587570621468,
+    "cover80": 0.6391752577319587,
+    "width80": 1124.6117859347523,
+    "cover95": 0.872852233676976,
+    "width95": 2816.249716793403,
+    "rule_mae": 615.1367233097204
+   },
+   "test": {
+    "n": 247,
+    "mae": 373.3456766908268,
+    "rmse": 476.7357084323578,
+    "bias": -100.10940649126489,
+    "direction": 0.8987854251012146,
+    "cover80": 0.9352226720647774,
+    "width80": 1688.238466991314,
+    "cover95": 1.0,
+    "width95": 4929.3725482980335,
+    "rule_mae": 572.1846137026445
+   },
+   "against": {
+    "last_value": {
+     "mae": 745.0971659919028,
+     "gain_pct": 49.89302151031345,
+     "p_value": 9.205344013595542e-12
+    },
+    "seasonal_naive": {
+     "mae": 443.8825910931174,
+     "gain_pct": 15.890894533300903,
+     "p_value": 0.10311556587128393
+    },
+    "average_change": {
+     "mae": 572.1846137026445,
+     "gain_pct": 34.75083605011987,
+     "p_value": 2.2468342656314727e-06
+    },
+    "rolling_mean": {
+     "mae": 717.6093117408907,
+     "gain_pct": 47.97368559988365,
+     "p_value": 4.399111134204561e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 16536.346052957135
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P1",
+   "name": "Crude oil runs at refineries, East Coast (PADD 1)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 38.39129191582349,
+    "rmse": 51.22464470429816,
+    "bias": 6.61471440045937,
+    "direction": 0.5906593406593407,
+    "cover80": 0.805111821086262,
+    "width80": 124.97954289315238,
+    "cover95": 0.9616613418530351,
+    "width95": 219.3804553525288,
+    "rule_mae": 39.37260273972603
+   },
+   "test": {
+    "n": 256,
+    "mae": 29.121116342597787,
+    "rmse": 40.94186014582306,
+    "bias": -1.0134346047999765,
+    "direction": 0.6235294117647059,
+    "cover80": 0.7890625,
+    "width80": 87.94998984047238,
+    "cover95": 0.9453125,
+    "width95": 160.11558777770972,
+    "rule_mae": 30.95703125
+   },
+   "against": {
+    "last_value": {
+     "mae": 30.95703125,
+     "gain_pct": 5.930526388580015,
+     "p_value": 0.0006978976675181582
+    },
+    "seasonal_naive": {
+     "mae": 82.2890625,
+     "gain_pct": 64.61119441894506,
+     "p_value": 2.188952554268067e-24
+    },
+    "average_change": {
+     "mae": 33.4062500914226,
+     "gain_pct": 12.827341401976344,
+     "p_value": 0.00017929949741338458
+    },
+    "rolling_mean": {
+     "mae": 38.96875,
+     "gain_pct": 25.27059158274826,
+     "p_value": 5.198326283015875e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 806.8077763845309
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P1",
+   "name": "Crude oil runs at refineries, East Coast (PADD 1)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 65.16215703628002,
+    "rmse": 85.36765626956397,
+    "bias": 20.444206126681618,
+    "direction": 0.6703601108033241,
+    "cover80": 0.762214983713355,
+    "width80": 184.12244933520748,
+    "cover95": 0.9315960912052117,
+    "width95": 327.4439793797497,
+    "rule_mae": 71.20994475138122
+   },
+   "test": {
+    "n": 255,
+    "mae": 51.19076091491003,
+    "rmse": 67.92320177380942,
+    "bias": -6.159267249560514,
+    "direction": 0.649402390438247,
+    "cover80": 0.8,
+    "width80": 156.35974318041437,
+    "cover95": 0.9411764705882353,
+    "width95": 286.1003432332822,
+    "rule_mae": 57.207843137254905
+   },
+   "against": {
+    "last_value": {
+     "mae": 57.207843137254905,
+     "gain_pct": 10.517932319015245,
+     "p_value": 0.017291518218508054
+    },
+    "seasonal_naive": {
+     "mae": 82.52156862745097,
+     "gain_pct": 37.96681065769112,
+     "p_value": 2.292632992807027e-05
+    },
+    "average_change": {
+     "mae": 62.39686277162807,
+     "gain_pct": 17.959399493741003,
+     "p_value": 0.00014944719046838307
+    },
+    "rolling_mean": {
+     "mae": 59.72843137254902,
+     "gain_pct": 14.294148132547257,
+     "p_value": 0.019142316453428513
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 792.4504199747951
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P1",
+   "name": "Crude oil runs at refineries, East Coast (PADD 1)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "ets"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 73.72375113640543,
+    "rmse": 97.40585844291607,
+    "bias": 19.167059030601912,
+    "direction": 0.7030812324929971,
+    "cover80": 0.7023411371237458,
+    "width80": 210.0637072922997,
+    "cover95": 0.8963210702341137,
+    "width95": 343.34893425494477,
+    "rule_mae": 87.49106138013445
+   },
+   "test": {
+    "n": 251,
+    "mae": 60.744159842278094,
+    "rmse": 77.83776666304865,
+    "bias": -12.455897200601003,
+    "direction": 0.712,
+    "cover80": 0.796812749003984,
+    "width80": 182.27723227937503,
+    "cover95": 0.952191235059761,
+    "width95": 334.9132664525931,
+    "rule_mae": 76.04940225637512
+   },
+   "against": {
+    "last_value": {
+     "mae": 72.81274900398407,
+     "gain_pct": 16.5748297197866,
+     "p_value": 0.040907389189493736
+    },
+    "seasonal_naive": {
+     "mae": 82.7211155378486,
+     "gain_pct": 26.56752819721716,
+     "p_value": 0.014809288839372764
+    },
+    "average_change": {
+     "mae": 76.04940225637512,
+     "gain_pct": 20.125394756556425,
+     "p_value": 0.00011963321653000866
+    },
+    "rolling_mean": {
+     "mae": 70.60756972111554,
+     "gain_pct": 13.969337732194663,
+     "p_value": 0.08004301568725036
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "ets"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 774.8778574618805
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P1",
+   "name": "Crude oil runs at refineries, East Coast (PADD 1)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 81.56439448298964,
+    "rmse": 108.22590191100029,
+    "bias": 29.598596983069474,
+    "direction": 0.7008547008547008,
+    "cover80": 0.6666666666666666,
+    "width80": 209.51741222424332,
+    "cover95": 0.8625429553264605,
+    "width95": 377.0947141874241,
+    "rule_mae": 90.57175134790629
+   },
+   "test": {
+    "n": 247,
+    "mae": 56.76019754030218,
+    "rmse": 74.48677199860884,
+    "bias": -11.552706476190366,
+    "direction": 0.6869918699186992,
+    "cover80": 0.8380566801619433,
+    "width80": 191.68445082040282,
+    "cover95": 0.97165991902834,
+    "width95": 369.699184409162,
+    "rule_mae": 72.59757080943245
+   },
+   "against": {
+    "last_value": {
+     "mae": 71.23886639676114,
+     "gain_pct": 20.324114614374643,
+     "p_value": 0.031119865427175628
+    },
+    "seasonal_naive": {
+     "mae": 82.97570850202429,
+     "gain_pct": 31.594199597684124,
+     "p_value": 0.004466505586691707
+    },
+    "average_change": {
+     "mae": 72.59757080943245,
+     "gain_pct": 21.815293669678216,
+     "p_value": 0.0004462651445152852
+    },
+    "rolling_mean": {
+     "mae": 64.28238866396761,
+     "gain_pct": 11.701791548206518,
+     "p_value": 0.28313669009322234
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 742.3523150769253
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P2",
+   "name": "Crude oil runs at refineries, Midwest (PADD 2)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 87.73289350630516,
+    "rmse": 117.387824802452,
+    "bias": 0.7353353725383897,
+    "direction": 0.6121883656509696,
+    "cover80": 0.7891373801916933,
+    "width80": 265.4811459507015,
+    "cover95": 0.9488817891373802,
+    "width95": 493.05749612581735,
+    "rule_mae": 92.64109589041095
+   },
+   "test": {
+    "n": 256,
+    "mae": 94.9436333710282,
+    "rmse": 129.25487985884925,
+    "bias": -4.868231014674729,
+    "direction": 0.62890625,
+    "cover80": 0.84765625,
+    "width80": 337.93343007856066,
+    "cover95": 0.96875,
+    "width95": 618.7091012291025,
+    "rule_mae": 101.78515625
+   },
+   "against": {
+    "last_value": {
+     "mae": 101.78515625,
+     "gain_pct": 6.721533012306791,
+     "p_value": 0.00011960893541168286
+    },
+    "seasonal_naive": {
+     "mae": 173.234375,
+     "gain_pct": 45.19353715391175,
+     "p_value": 5.871362831631415e-13
+    },
+    "average_change": {
+     "mae": 111.17656236219997,
+     "gain_pct": 14.601035187872446,
+     "p_value": 2.7584369152163114e-06
+    },
+    "rolling_mean": {
+     "mae": 131.82421875,
+     "gain_pct": 27.97709383653889,
+     "p_value": 1.9349363916709869e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 4161.2818266206605
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P2",
+   "name": "Crude oil runs at refineries, Midwest (PADD 2)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 147.3190008751485,
+    "rmse": 205.2837818141726,
+    "bias": -0.8649956399792775,
+    "direction": 0.7174515235457064,
+    "cover80": 0.7947882736156352,
+    "width80": 416.84205087178185,
+    "cover95": 0.9413680781758957,
+    "width95": 768.3269515785811,
+    "rule_mae": 176.92596700554586
+   },
+   "test": {
+    "n": 255,
+    "mae": 143.22356771828365,
+    "rmse": 181.02379404660317,
+    "bias": -15.761885090720808,
+    "direction": 0.7755905511811023,
+    "cover80": 0.8549019607843137,
+    "width80": 519.4921495643704,
+    "cover95": 0.9764705882352941,
+    "width95": 920.7381650816728,
+    "rule_mae": 175.29019602297825
+   },
+   "against": {
+    "last_value": {
+     "mae": 193.6235294117647,
+     "gain_pct": 26.029874492319173,
+     "p_value": 5.36881051274263e-10
+    },
+    "seasonal_naive": {
+     "mae": 170.9607843137255,
+     "gain_pct": 16.22431524678901,
+     "p_value": 0.04586615427627433
+    },
+    "average_change": {
+     "mae": 175.29019602297825,
+     "gain_pct": 18.29345224788903,
+     "p_value": 0.00011813522777078915
+    },
+    "rolling_mean": {
+     "mae": 203.021568627451,
+     "gain_pct": 29.45401383381978,
+     "p_value": 1.432901035160236e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 4105.151199282155
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P2",
+   "name": "Crude oil runs at refineries, Midwest (PADD 2)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "ets"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 174.65471394134508,
+    "rmse": 238.9699989106015,
+    "bias": -8.377801572326687,
+    "direction": 0.7815126050420168,
+    "cover80": 0.7892976588628763,
+    "width80": 510.9739356594079,
+    "cover95": 0.9431438127090301,
+    "width95": 908.665811340186,
+    "rule_mae": 225.0212290795078
+   },
+   "test": {
+    "n": 251,
+    "mae": 149.85644565579904,
+    "rmse": 185.6823766428314,
+    "bias": -13.99670271357531,
+    "direction": 0.7689243027888446,
+    "cover80": 0.8844621513944223,
+    "width80": 585.8003026285351,
+    "cover95": 0.9920318725099602,
+    "width95": 1084.31303168043,
+    "rule_mae": 190.04621489471327
+   },
+   "against": {
+    "last_value": {
+     "mae": 250.89641434262947,
+     "gain_pct": 40.271587360689864,
+     "p_value": 1.2945714221776077e-09
+    },
+    "seasonal_naive": {
+     "mae": 163.88446215139442,
+     "gain_pct": 8.55969889484488,
+     "p_value": 0.28346591628880385
+    },
+    "average_change": {
+     "mae": 190.04621489471327,
+     "gain_pct": 21.147366318860705,
+     "p_value": 0.00047429268268086195
+    },
+    "rolling_mean": {
+     "mae": 250.1593625498008,
+     "gain_pct": 40.0956078044186,
+     "p_value": 1.4084850214749683e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "ets"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 4049.7220448213766
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P2",
+   "name": "Crude oil runs at refineries, Midwest (PADD 2)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 180.8221267944252,
+    "rmse": 249.43789078982772,
+    "bias": -10.303771544066828,
+    "direction": 0.7740112994350282,
+    "cover80": 0.7594501718213058,
+    "width80": 496.4465898884541,
+    "cover95": 0.9381443298969072,
+    "width95": 973.0931305822411,
+    "rule_mae": 230.52655365316383
+   },
+   "test": {
+    "n": 247,
+    "mae": 150.04679354189577,
+    "rmse": 185.25961747118143,
+    "bias": -20.745549550616566,
+    "direction": 0.8455284552845529,
+    "cover80": 0.9230769230769231,
+    "width80": 609.836789483883,
+    "cover95": 0.9959514170040485,
+    "width95": 1180.1215347170066,
+    "rule_mae": 204.5004050700331
+   },
+   "against": {
+    "last_value": {
+     "mae": 275.38461538461536,
+     "gain_pct": 45.513734188697065,
+     "p_value": 3.632907654514177e-11
+    },
+    "seasonal_naive": {
+     "mae": 162.84615384615384,
+     "gain_pct": 7.859786677154224,
+     "p_value": 0.2857281129216532
+    },
+    "average_change": {
+     "mae": 204.5004050700331,
+     "gain_pct": 26.627630155299297,
+     "p_value": 0.00020518715473863912
+    },
+    "rolling_mean": {
+     "mae": 258.1093117408907,
+     "gain_pct": 41.86695841003834,
+     "p_value": 2.5911869816637627e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 3947.9956264473412
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P3",
+   "name": "Crude oil runs at refineries, Gulf Coast (PADD 3)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 200.08754489225825,
+    "rmse": 354.21870124766974,
+    "bias": 15.137932129990789,
+    "direction": 0.5917808219178082,
+    "cover80": 0.7731629392971247,
+    "width80": 540.964068445239,
+    "cover95": 0.9233226837060703,
+    "width95": 947.9855736723391,
+    "rule_mae": 210.68493150684932
+   },
+   "test": {
+    "n": 256,
+    "mae": 151.84007298137305,
+    "rmse": 221.19264398060685,
+    "bias": -12.7855562831183,
+    "direction": 0.6,
+    "cover80": 0.84765625,
+    "width80": 521.7402295588254,
+    "cover95": 0.98046875,
+    "width95": 1125.2549782082974,
+    "rule_mae": 161.3359375
+   },
+   "against": {
+    "last_value": {
+     "mae": 161.3359375,
+     "gain_pct": 5.885771431815645,
+     "p_value": 0.001466313430816829
+    },
+    "seasonal_naive": {
+     "mae": 373.14453125,
+     "gain_pct": 59.307973113602195,
+     "p_value": 1.8792105730797667e-14
+    },
+    "average_change": {
+     "mae": 195.19062541277611,
+     "gain_pct": 22.20934142699128,
+     "p_value": 1.9038752073181914e-06
+    },
+    "rolling_mean": {
+     "mae": 206.2314453125,
+     "gain_pct": 26.37394711980433,
+     "p_value": 2.0442555711079944e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 9816.772700263942
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P3",
+   "name": "Crude oil runs at refineries, Gulf Coast (PADD 3)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 344.4496495491202,
+    "rmse": 600.2821267840209,
+    "bias": 51.40456726695688,
+    "direction": 0.7430939226519337,
+    "cover80": 0.6872964169381107,
+    "width80": 808.0908945814328,
+    "cover95": 0.9153094462540716,
+    "width95": 1630.008997445741,
+    "rule_mae": 380.36077325704935
+   },
+   "test": {
+    "n": 255,
+    "mae": 233.76700541927147,
+    "rmse": 324.36463045603256,
+    "bias": -56.24924450310883,
+    "direction": 0.7480314960629921,
+    "cover80": 0.8901960784313725,
+    "width80": 920.6784134936985,
+    "cover95": 0.996078431372549,
+    "width95": 2376.4535927749257,
+    "rule_mae": 340.0415687214797
+   },
+   "against": {
+    "last_value": {
+     "mae": 306.5372549019608,
+     "gain_pct": 23.73944710438648,
+     "p_value": 2.0397481577865933e-07
+    },
+    "seasonal_naive": {
+     "mae": 376.63529411764705,
+     "gain_pct": 37.93279358831113,
+     "p_value": 0.0014929805604292673
+    },
+    "average_change": {
+     "mae": 340.0415687214797,
+     "gain_pct": 31.253403429995142,
+     "p_value": 1.4325060226294465e-07
+    },
+    "rolling_mean": {
+     "mae": 340.44117647058823,
+     "gain_pct": 31.334097760213997,
+     "p_value": 6.915970728671364e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 9449.77903385303
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P3",
+   "name": "Crude oil runs at refineries, Gulf Coast (PADD 3)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "ets"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 375.13815042224576,
+    "rmse": 612.4976928327375,
+    "bias": 60.730090853879304,
+    "direction": 0.7988826815642458,
+    "cover80": 0.6822742474916388,
+    "width80": 900.8151508487445,
+    "cover95": 0.8896321070234113,
+    "width95": 1880.6021349663274,
+    "rule_mae": 421.8363133792464
+   },
+   "test": {
+    "n": 251,
+    "mae": 276.7926996238451,
+    "rmse": 363.7509482825217,
+    "bias": -79.49573490536592,
+    "direction": 0.8565737051792829,
+    "cover80": 0.9043824701195219,
+    "width80": 1163.860060580987,
+    "cover95": 0.9960159362549801,
+    "width95": 2612.7718049514774,
+    "rule_mae": 369.4039841014543
+   },
+   "against": {
+    "last_value": {
+     "mae": 443.2191235059761,
+     "gain_pct": 37.54946821013849,
+     "p_value": 4.29847239736497e-07
+    },
+    "seasonal_naive": {
+     "mae": 354.47808764940237,
+     "gain_pct": 21.9154274219602,
+     "p_value": 0.05442269076545297
+    },
+    "average_change": {
+     "mae": 369.4039841014543,
+     "gain_pct": 25.07046173388702,
+     "p_value": 0.00011106864648860424
+    },
+    "rolling_mean": {
+     "mae": 424.22709163346616,
+     "gain_pct": 34.75364843907822,
+     "p_value": 4.72419002645163e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "ets"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 9151.765167819463
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P3",
+   "name": "Crude oil runs at refineries, Gulf Coast (PADD 3)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 418.0302963424463,
+    "rmse": 675.582978347519,
+    "bias": 89.26696021255702,
+    "direction": 0.8192090395480226,
+    "cover80": 0.6460481099656358,
+    "width80": 914.7073686252855,
+    "cover95": 0.865979381443299,
+    "width95": 1983.0278675108907,
+    "rule_mae": 456.4288137894886
+   },
+   "test": {
+    "n": 247,
+    "mae": 258.28636085506906,
+    "rmse": 339.6171635098805,
+    "bias": -85.4525637109194,
+    "direction": 0.8502024291497976,
+    "cover80": 0.9190283400809717,
+    "width80": 1224.5526660924988,
+    "cover95": 0.9959514170040485,
+    "width95": 2848.214720534567,
+    "rule_mae": 402.04777420643677
+   },
+   "against": {
+    "last_value": {
+     "mae": 448.5101214574899,
+     "gain_pct": 42.412367414199004,
+     "p_value": 9.141299288537214e-06
+    },
+    "seasonal_naive": {
+     "mae": 334.5587044534413,
+     "gain_pct": 22.79789543152856,
+     "p_value": 0.060630072330677826
+    },
+    "average_change": {
+     "mae": 402.04777420643677,
+     "gain_pct": 35.75729616589085,
+     "p_value": 1.044727338836858e-07
+    },
+    "rolling_mean": {
+     "mae": 419.5485829959514,
+     "gain_pct": 38.43707944127141,
+     "p_value": 4.243258391721176e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 9351.189724776326
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P4",
+   "name": "Crude oil runs at refineries, Rocky Mountain (PADD 4)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 18.35104205243221,
+    "rmse": 24.138421145807257,
+    "bias": 0.9367919336499704,
+    "direction": 0.6183844011142061,
+    "cover80": 0.8083067092651757,
+    "width80": 61.41969352189221,
+    "cover95": 0.9680511182108626,
+    "width95": 103.19463097093387,
+    "rule_mae": 19.30958904109589
+   },
+   "test": {
+    "n": 256,
+    "mae": 19.72097290840962,
+    "rmse": 26.953625093034137,
+    "bias": 0.09510138246136646,
+    "direction": 0.6031746031746031,
+    "cover80": 0.8046875,
+    "width80": 61.458699280555166,
+    "cover95": 0.93359375,
+    "width95": 109.52962324540988,
+    "rule_mae": 20.91796875
+   },
+   "against": {
+    "last_value": {
+     "mae": 20.91796875,
+     "gain_pct": 5.722333061571183,
+     "p_value": 0.0035266951541416004
+    },
+    "seasonal_naive": {
+     "mae": 38.765625,
+     "gain_pct": 49.127679720345995,
+     "p_value": 1.5438913270085896e-16
+    },
+    "average_change": {
+     "mae": 22.64921877874772,
+     "gain_pct": 12.928683761427296,
+     "p_value": 5.580996799608926e-05
+    },
+    "rolling_mean": {
+     "mae": 25.2080078125,
+     "gain_pct": 21.767031115285118,
+     "p_value": 2.387994486640538e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 603.1035401461647
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P4",
+   "name": "Crude oil runs at refineries, Rocky Mountain (PADD 4)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 30.2857018787368,
+    "rmse": 39.31861195008584,
+    "bias": 2.533178056860321,
+    "direction": 0.7047353760445683,
+    "cover80": 0.7980456026058632,
+    "width80": 99.32058594170162,
+    "cover95": 0.9348534201954397,
+    "width95": 139.7418267383284,
+    "rule_mae": 36.4585635359116
+   },
+   "test": {
+    "n": 255,
+    "mae": 30.283028895636612,
+    "rmse": 42.175941884793744,
+    "bias": -0.010769127608577322,
+    "direction": 0.676,
+    "cover80": 0.8196078431372549,
+    "width80": 96.23587327424859,
+    "cover95": 0.9411764705882353,
+    "width95": 184.93870230709123,
+    "rule_mae": 36.529411764705884
+   },
+   "against": {
+    "last_value": {
+     "mae": 36.529411764705884,
+     "gain_pct": 17.099598836421514,
+     "p_value": 0.0010524355455979529
+    },
+    "seasonal_naive": {
+     "mae": 38.84705882352941,
+     "gain_pct": 22.045504054236453,
+     "p_value": 0.004267669772944896
+    },
+    "average_change": {
+     "mae": 40.44784306429557,
+     "gain_pct": 25.130670509428764,
+     "p_value": 1.7023953583143286e-08
+    },
+    "rolling_mean": {
+     "mae": 37.48039215686274,
+     "gain_pct": 19.203009485876677,
+     "p_value": 0.00236464425800368
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 593.8023760168346
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P4",
+   "name": "Crude oil runs at refineries, Rocky Mountain (PADD 4)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "ets"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 32.989217022965825,
+    "rmse": 43.71288650812725,
+    "bias": 2.7207020143781637,
+    "direction": 0.7627118644067796,
+    "cover80": 0.7424749163879598,
+    "width80": 98.56619400886943,
+    "cover95": 0.9063545150501672,
+    "width95": 159.98049236086155,
+    "rule_mae": 44.074022346368714
+   },
+   "test": {
+    "n": 251,
+    "mae": 33.20961846587293,
+    "rmse": 45.32461294783895,
+    "bias": -2.7574188076467485,
+    "direction": 0.708502024291498,
+    "cover80": 0.8286852589641435,
+    "width80": 108.69219901601569,
+    "cover95": 0.9442231075697212,
+    "width95": 223.5561895864447,
+    "rule_mae": 45.32370517928287
+   },
+   "against": {
+    "last_value": {
+     "mae": 44.91633466135458,
+     "gain_pct": 26.063382695280247,
+     "p_value": 0.0012609921341803518
+    },
+    "seasonal_naive": {
+     "mae": 39.20717131474104,
+     "gain_pct": 15.297081242413324,
+     "p_value": 0.05650230250064902
+    },
+    "average_change": {
+     "mae": 46.69243032971816,
+     "gain_pct": 28.875798001167386,
+     "p_value": 1.2066213310905026e-07
+    },
+    "rolling_mean": {
+     "mae": 45.32370517928287,
+     "gain_pct": 26.72792673390524,
+     "p_value": 0.001035685107759477
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "ets"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 593.4412823489571
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P4",
+   "name": "Crude oil runs at refineries, Rocky Mountain (PADD 4)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 33.24702423931473,
+    "rmse": 44.15744549101965,
+    "bias": 2.499788878303894,
+    "direction": 0.8091168091168092,
+    "cover80": 0.7044673539518901,
+    "width80": 89.20787320826382,
+    "cover95": 0.9037800687285223,
+    "width95": 150.760494899347,
+    "rule_mae": 46.50169494817796
+   },
+   "test": {
+    "n": 247,
+    "mae": 31.912965488765302,
+    "rmse": 44.3672261142144,
+    "bias": -1.3733992006460123,
+    "direction": 0.7877551020408163,
+    "cover80": 0.8380566801619433,
+    "width80": 112.0937161290228,
+    "cover95": 0.9554655870445344,
+    "width95": 233.89718381539558,
+    "rule_mae": 51.404858140821446
+   },
+   "against": {
+    "last_value": {
+     "mae": 51.89068825910931,
+     "gain_pct": 38.499629587851835,
+     "p_value": 1.5836858499545703e-05
+    },
+    "seasonal_naive": {
+     "mae": 39.64372469635627,
+     "gain_pct": 19.50058746195843,
+     "p_value": 0.01610636305571784
+    },
+    "average_change": {
+     "mae": 51.404858140821446,
+     "gain_pct": 37.91838623240419,
+     "p_value": 5.3093564763507246e-08
+    },
+    "rolling_mean": {
+     "mae": 51.375506072874494,
+     "gain_pct": 37.88291750645183,
+     "p_value": 1.7540221623954945e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 584.573671985449
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P5",
+   "name": "Crude oil runs at refineries, West Coast (PADD 5)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 54.92293581000143,
+    "rmse": 71.07792984377406,
+    "bias": 5.217101308963549,
+    "direction": 0.6077348066298343,
+    "cover80": 0.7667731629392971,
+    "width80": 163.7595502925392,
+    "cover95": 0.9265175718849841,
+    "width95": 261.5859892665534,
+    "rule_mae": 55.175342465753424
+   },
+   "test": {
+    "n": 256,
+    "mae": 58.01805012030773,
+    "rmse": 73.05706241900323,
+    "bias": 4.066525146270724,
+    "direction": 0.6431372549019608,
+    "cover80": 0.83203125,
+    "width80": 204.3170171757241,
+    "cover95": 0.96484375,
+    "width95": 324.04503133130834,
+    "rule_mae": 62.28125
+   },
+   "against": {
+    "last_value": {
+     "mae": 62.28125,
+     "gain_pct": 6.845077579034253,
+     "p_value": 8.300866489783846e-05
+    },
+    "seasonal_naive": {
+     "mae": 116.2421875,
+     "gain_pct": 50.08864563882391,
+     "p_value": 3.804243199606239e-22
+    },
+    "average_change": {
+     "mae": 69.14843750550125,
+     "gain_pct": 16.09636860458058,
+     "p_value": 1.4693640934393224e-07
+    },
+    "rolling_mean": {
+     "mae": 68.4951171875,
+     "gain_pct": 15.296078753339637,
+     "p_value": 0.0004183053701334558
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1994.9168312346774
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P5",
+   "name": "Crude oil runs at refineries, West Coast (PADD 5)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 97.08233869750636,
+    "rmse": 135.926299080688,
+    "bias": 15.953214084172755,
+    "direction": 0.7222222222222222,
+    "cover80": 0.7296416938110749,
+    "width80": 265.9181497238508,
+    "cover95": 0.9315960912052117,
+    "width95": 499.77666524421994,
+    "rule_mae": 106.73204419889503
+   },
+   "test": {
+    "n": 255,
+    "mae": 79.38243757659126,
+    "rmse": 101.66754227082427,
+    "bias": 13.309157619940471,
+    "direction": 0.6811023622047244,
+    "cover80": 0.8901960784313725,
+    "width80": 320.2826867515112,
+    "cover95": 0.9764705882352941,
+    "width95": 515.7680422164079,
+    "rule_mae": 95.16470588235295
+   },
+   "against": {
+    "last_value": {
+     "mae": 95.16470588235295,
+     "gain_pct": 16.584161280624844,
+     "p_value": 0.00022375323396973447
+    },
+    "seasonal_naive": {
+     "mae": 116.17254901960784,
+     "gain_pct": 31.668506676914767,
+     "p_value": 8.878984458226673e-07
+    },
+    "average_change": {
+     "mae": 97.25803928300982,
+     "gain_pct": 18.379562078567712,
+     "p_value": 7.130895668962378e-05
+    },
+    "rolling_mean": {
+     "mae": 98.46274509803922,
+     "gain_pct": 19.378199848531263,
+     "p_value": 0.00023839044484083016
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1945.7333756486714
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P5",
+   "name": "Crude oil runs at refineries, West Coast (PADD 5)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "ets"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 113.29413488890292,
+    "rmse": 166.46880535544813,
+    "bias": 15.698589760450023,
+    "direction": 0.7374301675977654,
+    "cover80": 0.7424749163879598,
+    "width80": 324.13690289765793,
+    "cover95": 0.9130434782608695,
+    "width95": 515.7746737403645,
+    "rule_mae": 134.2156423910274
+   },
+   "test": {
+    "n": 251,
+    "mae": 90.12165595122,
+    "rmse": 116.0525400699104,
+    "bias": 4.967109559607618,
+    "direction": 0.7670682730923695,
+    "cover80": 0.8764940239043825,
+    "width80": 385.5539095275518,
+    "cover95": 0.9880478087649402,
+    "width95": 645.2507108798076,
+    "rule_mae": 123.82868527111233
+   },
+   "against": {
+    "last_value": {
+     "mae": 122.67330677290836,
+     "gain_pct": 26.5352354786911,
+     "p_value": 3.3361555290517904e-06
+    },
+    "seasonal_naive": {
+     "mae": 115.65338645418326,
+     "gain_pct": 22.076076875689065,
+     "p_value": 0.0035425577830574674
+    },
+    "average_change": {
+     "mae": 123.82868527111233,
+     "gain_pct": 27.22069546817336,
+     "p_value": 4.158855747695875e-08
+    },
+    "rolling_mean": {
+     "mae": 114.81474103585657,
+     "gain_pct": 21.506894377721874,
+     "p_value": 0.0011316360612260727
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "ets"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1922.3226738363862
+  },
+  {
+   "key": "W.refinery_inputs.CRUDE.P5",
+   "name": "Crude oil runs at refineries, West Coast (PADD 5)",
+   "measure": "refinery_inputs",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 121.95175028996697,
+    "rmse": 183.73174446114635,
+    "bias": 22.379819927576065,
+    "direction": 0.7175141242937854,
+    "cover80": 0.7525773195876289,
+    "width80": 318.62041740004304,
+    "cover95": 0.9037800687285223,
+    "width95": 601.2765157416127,
+    "rule_mae": 145.0435028629856
+   },
+   "test": {
+    "n": 247,
+    "mae": 89.01154686273735,
+    "rmse": 113.43290505749152,
+    "bias": 17.39346568220288,
+    "direction": 0.7692307692307693,
+    "cover80": 0.8947368421052632,
+    "width80": 394.12010190903493,
+    "cover95": 0.979757085020243,
+    "width95": 947.3766759601173,
+    "rule_mae": 132.96761153771624
+   },
+   "against": {
+    "last_value": {
+     "mae": 125.40080971659918,
+     "gain_pct": 29.018363546535397,
+     "p_value": 0.0014514101361018945
+    },
+    "seasonal_naive": {
+     "mae": 115.25910931174089,
+     "gain_pct": 22.772657715072096,
+     "p_value": 0.0017942550042663325
+    },
+    "average_change": {
+     "mae": 132.96761153771624,
+     "gain_pct": 33.05772297978802,
+     "p_value": 1.5535021093145228e-06
+    },
+    "rolling_mean": {
+     "mae": 120.89271255060729,
+     "gain_pct": 26.37145367593937,
+     "p_value": 0.005487431327468353
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1930.131644961692
+  }
+ ]
+}

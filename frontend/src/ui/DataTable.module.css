@@ -1,0 +1,78 @@
+/* Sideways scrolling stops at whole columns. Half a number could be read as a different number. */
+.scroller { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scroll-snap-type: x mandatory; }
+.table thead tr:last-child th:not(.frozen, .pinned) { scroll-snap-align: start; }
+.table { table-layout: fixed; border-collapse: separate; border-spacing: 0; color: var(--ink-1); font: var(--t-table); }
+.table:focus-visible { outline: none; }
+
+.table :is(th, td) { position: relative; height: var(--row); padding: 0 8px; overflow: hidden; border-bottom: 1px solid var(--line-1); background: var(--cell); font-weight: inherit; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.table .left { text-align: left; }
+
+/* Header: stays at the top. A row of headings may sit above it. */
+.table thead th { position: sticky; top: 0; z-index: 3; height: var(--row); border-bottom-color: var(--line-2); background: var(--bg-2); color: var(--ink-2); font-weight: 400; user-select: none; }
+.table thead .headings th { height: 21px; overflow: visible; border-bottom-color: var(--line-1); color: var(--ink-3); font: var(--t-caption); text-align: left; }
+.table thead .headings + tr th { top: 21px; }
+/* Long headings on two lines. */
+.tall thead tr:last-child th { height: 38px; padding-block: 2px 3px; line-height: 15px; text-overflow: clip; vertical-align: bottom; white-space: normal; }
+.tall thead .unit { display: inline-block; }
+.headings .edge { border-left: 1px solid var(--line-1); }
+/* It stays in view while its columns scroll, and never sticks out of them. */
+.headings span { position: sticky; display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+.table thead .current { color: var(--ink-1); font-weight: 600; }
+/* The column of what the reader chose, as the bar on the left marks the chosen row. */
+.table thead .picked { box-shadow: inset 0 2px var(--accent); }
+.sortable { cursor: pointer; }
+.sortable:hover { color: var(--ink-1) !important; }
+.unit { margin-left: 4px; color: var(--ink-3); }
+.sort { display: inline-block; margin-left: 4px; border: 3.5px solid transparent; border-top: 5px solid var(--ink-1); border-bottom: 0; vertical-align: middle; }
+.sort.up { border-top: 0; border-bottom: 5px solid var(--ink-1); }
+
+/* The first column stays on the left, and pinned ones on the right. */
+.table .frozen { position: sticky; left: 0; z-index: 2; padding-left: 10px; border-right: 1px solid var(--line-1); }
+.table .pinned { position: sticky; z-index: 2; }
+.table thead :is(.frozen, .pinned) { z-index: 4; }
+.table .divide { border-left: 1px solid var(--line-2); }
+
+.table tbody tr { --cell: var(--bg-1); }
+.table tbody tr:is(:hover, [data-pointed]) { --cell: var(--bg-2); }
+.table tbody tr[aria-selected="true"] { --cell: var(--bg-3); --below: var(--below-lit); --ink-3: var(--ink-3-lit); }
+.table tbody tr[aria-selected="true"] .frozen { box-shadow: inset 2px 0 var(--accent); }
+.table tbody .strongCol { background: color-mix(in srgb, var(--bg-3) 55%, var(--cell)); font-weight: 500; }
+
+.child { color: var(--ink-2); }
+.quietRow { color: var(--ink-2); }
+/* The past steps back. Totals keep their strength in every column, so the eye finds the lines that sum the others up. */
+.quietCol { color: var(--ink-2); }
+.total { font-weight: 600; }
+.total > .quietCol { color: var(--ink-1); }
+.table tbody .total > .strongCol { font-weight: 600; }
+.total > * { border-top: 1px solid var(--line-2); height: calc(var(--row) + 1px) !important; }
+/* The heading already has a rule. So the rows of two tables side by side keep to the same lines. */
+.table tbody tr:first-child.total > * { border-top: 0; height: var(--row) !important; }
+
+.first { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* What the rows below have in common, named once. */
+.section { flex: none; width: var(--section); color: var(--ink-3); font-weight: 400; }
+.ends > * { border-bottom-color: var(--line-2) !important; }
+.selectable { cursor: pointer; }
+.toggle { flex: none; display: grid; place-items: center; width: 16px; height: 20px; margin-left: -4px; color: var(--ink-3); transition: transform var(--fast); }
+.toggle:hover { color: var(--ink-1); }
+.toggle[aria-expanded="true"] { transform: rotate(90deg); }
+.noToggle { flex: none; width: 12px; }
+
+.opens { cursor: pointer; }
+.opens:hover :is(.figure, .name) { text-decoration: underline dotted var(--ink-3) 1px; text-underline-offset: 3px; }
+.table tbody .missing { color: var(--ink-3); font-weight: 400; }
+.table tbody .low { background: color-mix(in srgb, var(--dev-1) 26%, var(--cell)); }
+.table tbody .lower { background: color-mix(in srgb, var(--dev-1) 55%, var(--cell)); }
+.table tbody .high { background: color-mix(in srgb, var(--dev-7) 22%, var(--cell)); }
+.table tbody .higher { background: color-mix(in srgb, var(--dev-7) 46%, var(--cell)); }
+/* A corner mark, as on a spreadsheet cell with a comment. */
+.flag::after { content: ""; position: absolute; top: 0; right: 0; border: 3px solid transparent; border-top-color: var(--ink-2); border-right-color: var(--ink-2); }
+/* The one cell that other panels show. */
+.table .chosen { box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+/* The keyboard cursor. */
+.table .cursor { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+.note { color: var(--ink-3); }
+.empty { padding: 14px 12px; color: var(--ink-3); }

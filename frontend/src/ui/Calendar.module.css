@@ -1,0 +1,20 @@
+.calendar { width: 232px; padding: 8px; font: var(--t-table); }
+.head { display: flex; align-items: center; justify-content: space-between; height: 24px; margin-bottom: 4px; }
+.title { flex: 1; height: 22px; border-radius: 2px; color: var(--ink-1); font-weight: 600; text-align: center; }
+.title:hover:not(:disabled) { background: var(--bg-3); }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.days span { height: 20px; color: var(--ink-3); font: var(--t-caption); line-height: 20px; text-align: center; }
+.cell { height: 28px; border-radius: 2px; color: var(--ink-1); text-align: center; }
+.days .cell { height: 24px; }
+.cell:hover:not(:disabled) { background: var(--bg-3); }
+.cell:disabled { color: var(--line-2); }
+.cell.outside { color: var(--ink-3); }
+.cell[aria-current="date"] { background: var(--accent-soft); color: var(--accent); }
+.week { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; height: 24px; border-radius: 2px; color: var(--ink-3); text-align: center; }
+.week i { font-style: normal; }
+.week i:last-child { color: var(--ink-1); }
+.week:hover:not(:disabled) { background: var(--bg-3); }
+.week:disabled, .week:disabled i { color: var(--line-2); }
+.week[aria-current="date"] { background: var(--accent-soft); }
+.week[aria-current="date"] i:last-child { color: var(--accent); }

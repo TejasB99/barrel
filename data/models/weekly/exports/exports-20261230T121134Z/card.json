@@ -1,0 +1,1249 @@
+{
+ "name": "exports",
+ "version": "exports-20261230T121134Z",
+ "created_at": "2026-12-30T12:11:35+00:00",
+ "measure": "exports",
+ "label": "Exports",
+ "quick": false,
+ "dataset_version": "v20261230T102917Z",
+ "data_fingerprint": "705d5234",
+ "trained_through": "2026-12-18",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "release_times": "1a08ef94",
+ "train_start": "1996-01-01",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "horizons": [
+  1,
+  4,
+  8,
+  12
+ ],
+ "weather": true,
+ "weather_normal": "as known at the time",
+ "features": [
+  "normal_move",
+  "median_move",
+  "last_year_move",
+  "season_s1",
+  "season_c1",
+  "season_s2",
+  "season_c2",
+  "season_s3",
+  "season_c3",
+  "holidays",
+  "holiday_last_week",
+  "level_vs_normal",
+  "level_vs_year",
+  "level_vs_last_year",
+  "move_1w",
+  "move_1w_lag1",
+  "move_1w_lag2",
+  "move_1w_lag3",
+  "move_4w",
+  "move_13w",
+  "production",
+  "production_last",
+  "imports",
+  "imports_last",
+  "runs",
+  "runs_last",
+  "outflow",
+  "outflow_last",
+  "us_demand",
+  "us_demand_last",
+  "us_exports",
+  "us_exports_last",
+  "us_stocks",
+  "gulf_stocks",
+  "east_stocks",
+  "margin",
+  "east_gulf",
+  "brent_wti",
+  "price_trend",
+  "heat_last_week",
+  "heat_last_4w",
+  "cool_last_4w",
+  "heat_known",
+  "cool_known",
+  "heat_season",
+  "cool_season"
+ ],
+ "tree_settings": {
+  "boosting": {
+   "objective": "quantile",
+   "alpha": 0.5,
+   "num_leaves": 15,
+   "learning_rate": 0.04,
+   "min_child_samples": 60,
+   "feature_fraction": 0.4,
+   "bagging_fraction": 0.7,
+   "bagging_freq": 1,
+   "lambda_l2": 5.0,
+   "rounds": 200
+  },
+  "forest": {
+   "objective": "l2",
+   "boosting": "rf",
+   "num_leaves": 63,
+   "min_child_samples": 20,
+   "feature_fraction": 0.3,
+   "bagging_fraction": 0.632,
+   "bagging_freq": 1,
+   "rounds": 100
+  }
+ },
+ "ridge_penalties": [
+  0.1,
+  0.3,
+  1.0,
+  3.0,
+  10.0,
+  30.0,
+  100.0
+ ],
+ "min_gain_pct": 2.0,
+ "sarimax_order": [
+  2,
+  1,
+  1
+ ],
+ "error_weeks": 260,
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.15.0"
+ },
+ "code_fingerprint": "2e07c2cc1d42",
+ "code_files": {
+  "core/calendar.py": "e4eb0471b99d",
+  "core/normals.py": "17cc2bf2667f",
+  "forecasting/features.py": "534a0ee0d6e0",
+  "forecasting/targets.py": "8f1b35aef033",
+  "forecasting/models.py": "5f223ec8f86f",
+  "forecasting/validation.py": "2a149e264900",
+  "forecasting/train.py": "d506ac303e8a",
+  "forecasting/weekly.py": "c0f3c3c09ecc"
+ },
+ "seconds": 157.9,
+ "unavailable": {},
+ "models": [
+  {
+   "key": "W.exports.GASOLINE.US",
+   "name": "Total motor gasoline exports, United States",
+   "measure": "exports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "rolling_mean",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 103.01353276797525,
+    "rmse": 142.3529506130168,
+    "bias": 7.298970967169232,
+    "direction": 0.6879194630872483,
+    "cover80": 0.8690095846645367,
+    "width80": 465.9065084373876,
+    "cover95": 0.9616613418530351,
+    "width95": 963.3338936332575,
+    "rule_mae": 106.00068493150685
+   },
+   "test": {
+    "n": 256,
+    "mae": 94.88721080127772,
+    "rmse": 120.10579897585707,
+    "bias": 2.1029663704235357,
+    "direction": 0.7294117647058823,
+    "cover80": 0.8671875,
+    "width80": 371.691727460105,
+    "cover95": 0.9609375,
+    "width95": 618.8726539662844,
+    "rule_mae": 95.0146484375
+   },
+   "against": {
+    "last_value": {
+     "mae": 121.75390625,
+     "gain_pct": 22.066393002255136,
+     "p_value": 9.56537006113059e-09
+    },
+    "seasonal_naive": {
+     "mae": 145.30078125,
+     "gain_pct": 34.696007836311814,
+     "p_value": 2.7050863890510738e-09
+    },
+    "average_change": {
+     "mae": 104.8849608803792,
+     "gain_pct": 9.532110223603807,
+     "p_value": 0.003944417289965858
+    },
+    "rolling_mean": {
+     "mae": 95.0146484375,
+     "gain_pct": 0.1341241990766351,
+     "p_value": 0.8580237193969181
+    }
+   },
+   "settings": {
+    "ridge_alpha": 10.0,
+    "blend": [
+     "rolling_mean",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 805,
+   "latest": 890.6480180794796
+  },
+  {
+   "key": "W.exports.GASOLINE.US",
+   "name": "Total motor gasoline exports, United States",
+   "measure": "exports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "rolling_mean",
+    "average_change",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 123.64675998489633,
+    "rmse": 165.59580660709233,
+    "bias": 10.894586551655658,
+    "direction": 0.6515580736543909,
+    "cover80": 0.8892508143322475,
+    "width80": 665.9862407966305,
+    "cover95": 0.9804560260586319,
+    "width95": 1228.3110361066206,
+    "rule_mae": 127.76519337016575
+   },
+   "test": {
+    "n": 255,
+    "mae": 99.68873978524482,
+    "rmse": 129.28307730007916,
+    "bias": -1.2623747024758574,
+    "direction": 0.7114624505928854,
+    "cover80": 0.8784313725490196,
+    "width80": 398.84599793125795,
+    "cover95": 0.984313725490196,
+    "width95": 735.9119939751972,
+    "rule_mae": 105.33235294117647
+   },
+   "against": {
+    "last_value": {
+     "mae": 116.84313725490196,
+     "gain_pct": 14.681561855219238,
+     "p_value": 0.0002451182993228806
+    },
+    "seasonal_naive": {
+     "mae": 144.53333333333333,
+     "gain_pct": 31.027163432718062,
+     "p_value": 1.859987529307364e-05
+    },
+    "average_change": {
+     "mae": 111.03686259391415,
+     "gain_pct": 10.220139999967282,
+     "p_value": 0.0004237502495539363
+    },
+    "rolling_mean": {
+     "mae": 105.33235294117647,
+     "gain_pct": 5.357910459935667,
+     "p_value": 0.014590523981752581
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "average_change",
+     "forest"
+    ]
+   },
+   "trained_rows": 805,
+   "latest": 811.1049299863741
+  },
+  {
+   "key": "W.exports.GASOLINE.US",
+   "name": "Total motor gasoline exports, United States",
+   "measure": "exports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "rolling_mean",
+    "ets",
+    "average_change"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 143.054330062487,
+    "rmse": 188.52230036665662,
+    "bias": -1.5590001905683208,
+    "direction": 0.6508379888268156,
+    "cover80": 0.882943143812709,
+    "width80": 816.1817264292665,
+    "cover95": 0.959866220735786,
+    "width95": 1754.4015097223744,
+    "rule_mae": 149.4259776536313
+   },
+   "test": {
+    "n": 251,
+    "mae": 113.80374644564677,
+    "rmse": 152.2812645846101,
+    "bias": -8.704508395790212,
+    "direction": 0.6254980079681275,
+    "cover80": 0.9123505976095617,
+    "width80": 481.48457921603085,
+    "cover95": 0.9920318725099602,
+    "width95": 847.9515389099223,
+    "rule_mae": 115.16135458167331
+   },
+   "against": {
+    "last_value": {
+     "mae": 132.83266932270917,
+     "gain_pct": 14.325484065093018,
+     "p_value": 0.01204584732457296
+    },
+    "seasonal_naive": {
+     "mae": 143.23904382470118,
+     "gain_pct": 20.54977231981381,
+     "p_value": 0.03408948508247453
+    },
+    "average_change": {
+     "mae": 124.07211181726397,
+     "gain_pct": 8.276126859789956,
+     "p_value": 4.34862339350767e-05
+    },
+    "rolling_mean": {
+     "mae": 115.16135458167331,
+     "gain_pct": 1.1788747544331124,
+     "p_value": 0.8070251273102156
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "ets",
+     "average_change"
+    ]
+   },
+   "trained_rows": 801,
+   "latest": 811.7571581822241
+  },
+  {
+   "key": "W.exports.GASOLINE.US",
+   "name": "Total motor gasoline exports, United States",
+   "measure": "exports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ets",
+    "rolling_mean",
+    "average_change"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 156.78349648370013,
+    "rmse": 200.5204017857759,
+    "bias": 3.302434623812297,
+    "direction": 0.6883852691218131,
+    "cover80": 0.8900343642611683,
+    "width80": 968.6657070602523,
+    "cover95": 0.9484536082474226,
+    "width95": 1997.5988997240531,
+    "rule_mae": 168.90201257521593
+   },
+   "test": {
+    "n": 247,
+    "mae": 114.63927171725568,
+    "rmse": 156.0699850673859,
+    "bias": -11.49019082592636,
+    "direction": 0.728744939271255,
+    "cover80": 0.9068825910931174,
+    "width80": 512.891659805432,
+    "cover95": 0.9959514170040485,
+    "width95": 895.1342873049393,
+    "rule_mae": 127.40627524184804
+   },
+   "against": {
+    "last_value": {
+     "mae": 133.93522267206478,
+     "gain_pct": 14.406927893833043,
+     "p_value": 0.03274179598039229
+    },
+    "seasonal_naive": {
+     "mae": 141.9068825910931,
+     "gain_pct": 19.21514332212446,
+     "p_value": 0.13949798918215636
+    },
+    "average_change": {
+     "mae": 127.40627524184804,
+     "gain_pct": 10.020702277307358,
+     "p_value": 0.002568121906468864
+    },
+    "rolling_mean": {
+     "mae": 117.79959514170041,
+     "gain_pct": 2.682796507613794,
+     "p_value": 0.6096149476192413
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "ets",
+     "rolling_mean",
+     "average_change"
+    ]
+   },
+   "trained_rows": 797,
+   "latest": 906.8238250472948
+  },
+  {
+   "key": "W.exports.DISTILLATE.US",
+   "name": "Distillate fuel oil exports, United States",
+   "measure": "exports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "rolling_mean",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 147.04830125905744,
+    "rmse": 195.1120634392934,
+    "bias": 10.266902691754403,
+    "direction": 0.6822742474916388,
+    "cover80": 0.865814696485623,
+    "width80": 727.3854213241477,
+    "cover95": 0.9776357827476039,
+    "width95": 1337.5149980523342,
+    "rule_mae": 148.90890410958903
+   },
+   "test": {
+    "n": 256,
+    "mae": 154.3556330359486,
+    "rmse": 189.87213757834752,
+    "bias": 1.5317494985100262,
+    "direction": 0.71875,
+    "cover80": 0.8203125,
+    "width80": 534.1876138852792,
+    "cover95": 0.96875,
+    "width95": 876.8421159101501,
+    "rule_mae": 157.2216796875
+   },
+   "against": {
+    "last_value": {
+     "mae": 183.921875,
+     "gain_pct": 16.0754352705742,
+     "p_value": 3.431236313015584e-05
+    },
+    "seasonal_naive": {
+     "mae": 244.61328125,
+     "gain_pct": 36.89809799076532,
+     "p_value": 1.91469302779316e-12
+    },
+    "average_change": {
+     "mae": 162.60234396217953,
+     "gain_pct": 5.071704826191836,
+     "p_value": 0.1394895327661233
+    },
+    "rolling_mean": {
+     "mae": 157.2216796875,
+     "gain_pct": 1.8229334893559601,
+     "p_value": 0.021350278040428022
+    }
+   },
+   "settings": {
+    "ridge_alpha": 10.0,
+    "blend": [
+     "rolling_mean",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 805,
+   "latest": 1518.9088685396757
+  },
+  {
+   "key": "W.exports.DISTILLATE.US",
+   "name": "Distillate fuel oil exports, United States",
+   "measure": "exports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "rolling_mean",
+    "average_change",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 174.66751392528738,
+    "rmse": 226.05557562884115,
+    "bias": 20.44405369190125,
+    "direction": 0.6789772727272727,
+    "cover80": 0.9120521172638436,
+    "width80": 925.2047948399252,
+    "cover95": 0.9609120521172638,
+    "width95": 1562.9061044766368,
+    "rule_mae": 176.50621546961327
+   },
+   "test": {
+    "n": 255,
+    "mae": 168.9583375747947,
+    "rmse": 212.71530274649282,
+    "bias": -4.869487640685895,
+    "direction": 0.6496062992125984,
+    "cover80": 0.8313725490196079,
+    "width80": 605.4188496068766,
+    "cover95": 0.9607843137254902,
+    "width95": 970.1282711128758,
+    "rule_mae": 184.5892156862745
+   },
+   "against": {
+    "last_value": {
+     "mae": 193.53333333333333,
+     "gain_pct": 12.698068769482585,
+     "p_value": 0.0015905537070895956
+    },
+    "seasonal_naive": {
+     "mae": 242.5843137254902,
+     "gain_pct": 30.35067479013135,
+     "p_value": 9.623386183808313e-07
+    },
+    "average_change": {
+     "mae": 172.52999995505076,
+     "gain_pct": 2.0701688872581947,
+     "p_value": 0.4997002257303057
+    },
+    "rolling_mean": {
+     "mae": 184.5892156862745,
+     "gain_pct": 8.467925958386346,
+     "p_value": 0.00016872971897136514
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "average_change",
+     "forest"
+    ]
+   },
+   "trained_rows": 805,
+   "latest": 1456.2406445380482
+  },
+  {
+   "key": "W.exports.DISTILLATE.US",
+   "name": "Distillate fuel oil exports, United States",
+   "measure": "exports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "rolling_mean",
+    "ets",
+    "average_change"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 185.3495630313835,
+    "rmse": 238.59346010900757,
+    "bias": 8.181623509278097,
+    "direction": 0.6871508379888268,
+    "cover80": 0.8963210702341137,
+    "width80": 989.9733122554148,
+    "cover95": 0.979933110367893,
+    "width95": 1818.0426152610262,
+    "rule_mae": 191.8086592178771
+   },
+   "test": {
+    "n": 251,
+    "mae": 185.13066995680484,
+    "rmse": 229.57259858473725,
+    "bias": -24.701518361358985,
+    "direction": 0.749003984063745,
+    "cover80": 0.8127490039840638,
+    "width80": 641.1208901354288,
+    "cover95": 0.9760956175298805,
+    "width95": 1051.761624845143,
+    "rule_mae": 214.08764940239044
+   },
+   "against": {
+    "last_value": {
+     "mae": 241.15139442231074,
+     "gain_pct": 23.23052064438861,
+     "p_value": 2.2871913873762336e-10
+    },
+    "seasonal_naive": {
+     "mae": 244.35059760956176,
+     "gain_pct": 24.235638558732774,
+     "p_value": 0.0003146249472345732
+    },
+    "average_change": {
+     "mae": 195.34043841205107,
+     "gain_pct": 5.226653804119019,
+     "p_value": 0.015201046162008283
+    },
+    "rolling_mean": {
+     "mae": 214.08764940239044,
+     "gain_pct": 13.52575897134507,
+     "p_value": 3.309968118606905e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "ets",
+     "average_change"
+    ]
+   },
+   "trained_rows": 801,
+   "latest": 1328.6070954387287
+  },
+  {
+   "key": "W.exports.DISTILLATE.US",
+   "name": "Distillate fuel oil exports, United States",
+   "measure": "exports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ets",
+    "rolling_mean",
+    "average_change"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 190.90350974210463,
+    "rmse": 247.30356213805544,
+    "bias": 12.24367077454466,
+    "direction": 0.6940509915014165,
+    "cover80": 0.8900343642611683,
+    "width80": 979.0448519560725,
+    "cover95": 0.9656357388316151,
+    "width95": 1754.6107314838123,
+    "rule_mae": 201.03389830508473
+   },
+   "test": {
+    "n": 247,
+    "mae": 185.6792301408115,
+    "rmse": 228.5910248383513,
+    "bias": -29.906689600690044,
+    "direction": 0.7368421052631579,
+    "cover80": 0.8380566801619433,
+    "width80": 684.1444237303235,
+    "cover95": 0.9757085020242915,
+    "width95": 1079.5517830221102,
+    "rule_mae": 216.16396761133603
+   },
+   "against": {
+    "last_value": {
+     "mae": 246.34817813765181,
+     "gain_pct": 24.627317504633773,
+     "p_value": 1.9078177431632555e-08
+    },
+    "seasonal_naive": {
+     "mae": 239.91902834008098,
+     "gain_pct": 22.60754329264185,
+     "p_value": 0.006681979050270405
+    },
+    "average_change": {
+     "mae": 190.90182165056385,
+     "gain_pct": 2.735747341013861,
+     "p_value": 0.24238201641567617
+    },
+    "rolling_mean": {
+     "mae": 216.16396761133603,
+     "gain_pct": 14.102598970303992,
+     "p_value": 8.300790001603398e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "ets",
+     "rolling_mean",
+     "average_change"
+    ]
+   },
+   "trained_rows": 797,
+   "latest": 1406.4737590863408
+  },
+  {
+   "key": "W.exports.JET.US",
+   "name": "Kerosene-type jet fuel exports, United States",
+   "measure": "exports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 365,
+    "mae": 34.8041095890411,
+    "rmse": 50.452622561049004,
+    "bias": 0.03287671232876712,
+    "direction": 0.7075812274368231,
+    "cover80": 0.8242811501597445,
+    "width80": 207.27650518299262,
+    "cover95": 0.9584664536741214,
+    "width95": 462.18137355996316,
+    "rule_mae": 34.8041095890411
+   },
+   "test": {
+    "n": 256,
+    "mae": 48.1484375,
+    "rmse": 62.71902248321477,
+    "bias": -1.755859375,
+    "direction": 0.7176470588235294,
+    "cover80": 0.75,
+    "width80": 143.95673767697153,
+    "cover95": 0.96484375,
+    "width95": 278.3978660470277,
+    "rule_mae": 48.1484375
+   },
+   "against": {
+    "last_value": {
+     "mae": 60.90234375,
+     "gain_pct": 20.94156885382592,
+     "p_value": 1.0630892836550955e-06
+    },
+    "seasonal_naive": {
+     "mae": 77.07421875,
+     "gain_pct": 37.529775480208805,
+     "p_value": 5.475795794714095e-14
+    },
+    "average_change": {
+     "mae": 51.57285157748669,
+     "gain_pct": 6.639954884677279,
+     "p_value": 0.016719054885957093
+    }
+   },
+   "settings": {
+    "ridge_alpha": 10.0,
+    "blend": [
+     "rolling_mean",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 805,
+   "latest": 307.25
+  },
+  {
+   "key": "W.exports.JET.US",
+   "name": "Kerosene-type jet fuel exports, United States",
+   "measure": "exports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 362,
+    "mae": 39.81077348066298,
+    "rmse": 56.045533850975886,
+    "bias": -0.07458563535911603,
+    "direction": 0.6392405063291139,
+    "cover80": 0.8403908794788274,
+    "width80": 244.43718608941367,
+    "cover95": 0.9446254071661238,
+    "width95": 544.9023107506721,
+    "rule_mae": 39.81077348066298
+   },
+   "test": {
+    "n": 255,
+    "mae": 50.23039215686274,
+    "rmse": 65.48695986045395,
+    "bias": -4.16764705882353,
+    "direction": 0.6798418972332015,
+    "cover80": 0.7725490196078432,
+    "width80": 156.78680708695163,
+    "cover95": 0.9372549019607843,
+    "width95": 269.2400746295445,
+    "rule_mae": 50.23039215686274
+   },
+   "against": {
+    "last_value": {
+     "mae": 61.32941176470588,
+     "gain_pct": 18.09738474327004,
+     "p_value": 3.689061215796935e-06
+    },
+    "seasonal_naive": {
+     "mae": 77.18823529411765,
+     "gain_pct": 34.92480821013058,
+     "p_value": 4.237896605194519e-09
+    },
+    "average_change": {
+     "mae": 52.892941167281826,
+     "gain_pct": 5.0338456354665055,
+     "p_value": 0.06236550619041746
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "average_change",
+     "forest"
+    ]
+   },
+   "trained_rows": 805,
+   "latest": 307.25
+  },
+  {
+   "key": "W.exports.JET.US",
+   "name": "Kerosene-type jet fuel exports, United States",
+   "measure": "exports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 358,
+    "mae": 44.05656424581006,
+    "rmse": 60.52651463171894,
+    "bias": 0.3079608938547486,
+    "direction": 0.660436137071651,
+    "cover80": 0.8494983277591973,
+    "width80": 305.1664641519249,
+    "cover95": 0.9297658862876255,
+    "width95": 553.5922555267314,
+    "rule_mae": 44.05656424581006
+   },
+   "test": {
+    "n": 251,
+    "mae": 53.179282868525895,
+    "rmse": 67.75801727015387,
+    "bias": -6.633466135458168,
+    "direction": 0.7051792828685259,
+    "cover80": 0.8207171314741036,
+    "width80": 169.73460949837755,
+    "cover95": 0.952191235059761,
+    "width95": 286.6191499032184,
+    "rule_mae": 53.179282868525895
+   },
+   "against": {
+    "last_value": {
+     "mae": 66.64541832669323,
+     "gain_pct": 20.205643232902926,
+     "p_value": 4.272831818380453e-07
+    },
+    "seasonal_naive": {
+     "mae": 77.37848605577689,
+     "gain_pct": 31.27381320152405,
+     "p_value": 1.0661917760126971e-06
+    },
+    "average_change": {
+     "mae": 54.874302783018365,
+     "gain_pct": 3.088913805784188,
+     "p_value": 0.3407723906293513
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "ets",
+     "average_change"
+    ]
+   },
+   "trained_rows": 801,
+   "latest": 307.25
+  },
+  {
+   "key": "W.exports.JET.US",
+   "name": "Kerosene-type jet fuel exports, United States",
+   "measure": "exports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 354,
+    "mae": 46.87429378531073,
+    "rmse": 63.769062177206685,
+    "bias": 0.7429378531073446,
+    "direction": 0.6489028213166145,
+    "cover80": 0.8316151202749141,
+    "width80": 324.4824149612381,
+    "cover95": 0.9209621993127147,
+    "width95": 560.0533207538433,
+    "rule_mae": 46.87429378531073
+   },
+   "test": {
+    "n": 247,
+    "mae": 55.90182186234818,
+    "rmse": 70.05120127160663,
+    "bias": -9.057692307692308,
+    "direction": 0.6842105263157895,
+    "cover80": 0.7732793522267206,
+    "width80": 175.82489332248193,
+    "cover95": 0.9473684210526315,
+    "width95": 315.2663928993605,
+    "rule_mae": 55.90182186234818
+   },
+   "against": {
+    "last_value": {
+     "mae": 66.72874493927125,
+     "gain_pct": 16.22527605873073,
+     "p_value": 6.809727206400102e-05
+    },
+    "seasonal_naive": {
+     "mae": 77.02429149797571,
+     "gain_pct": 27.423127463863338,
+     "p_value": 2.0524074011237984e-05
+    },
+    "average_change": {
+     "mae": 58.188866413892285,
+     "gain_pct": 3.930381690676976,
+     "p_value": 0.22744399450137598
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "ets",
+     "rolling_mean",
+     "average_change"
+    ]
+   },
+   "trained_rows": 797,
+   "latest": 307.25
+  },
+  {
+   "key": "W.exports.CRUDE.US",
+   "name": "Crude oil exports, United States",
+   "measure": "exports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 365,
+    "mae": 285.6794520547945,
+    "rmse": 409.4965167864972,
+    "bias": -16.80821917808219,
+    "direction": 0.6548042704626335,
+    "cover80": 0.952076677316294,
+    "width80": 2977.2168270717034,
+    "cover95": 0.9968051118210862,
+    "width95": 6142.060978337685,
+    "rule_mae": 285.6794520547945
+   },
+   "test": {
+    "n": 256,
+    "mae": 581.046875,
+    "rmse": 739.0411145822462,
+    "bias": -14.916015625,
+    "direction": 0.7265625,
+    "cover80": 0.875,
+    "width80": 2401.31971437177,
+    "cover95": 0.9921875,
+    "width95": 4592.055997981139,
+    "rule_mae": 581.046875
+   },
+   "against": {
+    "last_value": {
+     "mae": 801.8125,
+     "gain_pct": 27.53332294021358,
+     "p_value": 5.315131987027092e-12
+    },
+    "seasonal_naive": {
+     "mae": 745.08984375,
+     "gain_pct": 22.01653533812512,
+     "p_value": 0.00013595010904342988
+    },
+    "average_change": {
+     "mae": 564.2478525130416,
+     "gain_pct": -2.977241723143309,
+     "p_value": 0.42651527343860607
+    }
+   },
+   "settings": {
+    "ridge_alpha": 10.0,
+    "blend": [
+     "rolling_mean",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3876.25
+  },
+  {
+   "key": "W.exports.CRUDE.US",
+   "name": "Crude oil exports, United States",
+   "measure": "exports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 362,
+    "mae": 316.1774861878453,
+    "rmse": 450.34364928536235,
+    "bias": -37.20511049723757,
+    "direction": 0.6338461538461538,
+    "cover80": 0.9804560260586319,
+    "width80": 4396.156051336644,
+    "cover95": 1.0,
+    "width95": 8820.827399415895,
+    "rule_mae": 316.1774861878453
+   },
+   "test": {
+    "n": 255,
+    "mae": 606.0441176470588,
+    "rmse": 762.5730927679822,
+    "bias": -28.344117647058823,
+    "direction": 0.6901960784313725,
+    "cover80": 0.8666666666666667,
+    "width80": 2497.3643006888783,
+    "cover95": 0.9803921568627451,
+    "width95": 5251.530145668215,
+    "rule_mae": 606.0441176470588
+   },
+   "against": {
+    "last_value": {
+     "mae": 666.0156862745098,
+     "gain_pct": 9.004527950822572,
+     "p_value": 0.046577114343114095
+    },
+    "seasonal_naive": {
+     "mae": 745.4196078431372,
+     "gain_pct": 18.697588409212862,
+     "p_value": 0.0010590803333192739
+    },
+    "average_change": {
+     "mae": 591.2323523799859,
+     "gain_pct": -2.5052359207760944,
+     "p_value": 0.3868928698959175
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "average_change",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3876.25
+  },
+  {
+   "key": "W.exports.CRUDE.US",
+   "name": "Crude oil exports, United States",
+   "measure": "exports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 358,
+    "mae": 340.0460893854749,
+    "rmse": 464.19288997801897,
+    "bias": -65.45391061452514,
+    "direction": 0.6696969696969697,
+    "cover80": 0.9866220735785953,
+    "width80": 5810.180233865001,
+    "cover95": 1.0,
+    "width95": 11186.94913237587,
+    "rule_mae": 340.0460893854749
+   },
+   "test": {
+    "n": 251,
+    "mae": 652.9671314741036,
+    "rmse": 819.5960602285927,
+    "bias": -44.646414342629484,
+    "direction": 0.6932270916334662,
+    "cover80": 0.8884462151394422,
+    "width80": 2766.2516860869014,
+    "cover95": 0.9601593625498008,
+    "width95": 5681.560283650186,
+    "rule_mae": 652.9671314741036
+   },
+   "against": {
+    "last_value": {
+     "mae": 787.7689243027888,
+     "gain_pct": 17.111844434329647,
+     "p_value": 3.511992937498953e-05
+    },
+    "seasonal_naive": {
+     "mae": 741.796812749004,
+     "gain_pct": 11.974934341616938,
+     "p_value": 0.1106822998824079
+    },
+    "average_change": {
+     "mae": 623.162747827104,
+     "gain_pct": -4.782760803806707,
+     "p_value": 0.11218849401696841
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "rolling_mean",
+     "ets",
+     "average_change"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 3876.25
+  },
+  {
+   "key": "W.exports.CRUDE.US",
+   "name": "Crude oil exports, United States",
+   "measure": "exports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "rolling_mean",
+   "chosen": "rolling_mean",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 354,
+    "mae": 349.0494350282486,
+    "rmse": 489.8679780781018,
+    "bias": -92.00282485875707,
+    "direction": 0.696319018404908,
+    "cover80": 0.9587628865979382,
+    "width80": 6735.323077464663,
+    "cover95": 1.0,
+    "width95": 13413.872249608841,
+    "rule_mae": 349.0494350282486
+   },
+   "test": {
+    "n": 247,
+    "mae": 664.6153846153846,
+    "rmse": 835.6801679574602,
+    "bias": -63.43724696356275,
+    "direction": 0.7165991902834008,
+    "cover80": 0.8825910931174089,
+    "width80": 2900.9669326968697,
+    "cover95": 0.9676113360323887,
+    "width95": 6528.716159497309,
+    "rule_mae": 664.6153846153846
+   },
+   "against": {
+    "last_value": {
+     "mae": 854.1578947368421,
+     "gain_pct": 22.19057053612479,
+     "p_value": 4.271851154437673e-10
+    },
+    "seasonal_naive": {
+     "mae": 745.0,
+     "gain_pct": 10.789881259679913,
+     "p_value": 0.20861750643101287
+    },
+    "average_change": {
+     "mae": 640.5368422178691,
+     "gain_pct": -3.7591190405446895,
+     "p_value": 0.1968509444399119
+    }
+   },
+   "settings": {
+    "ridge_alpha": 100.0,
+    "blend": [
+     "ets",
+     "rolling_mean",
+     "average_change"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 3876.25
+  }
+ ]
+}

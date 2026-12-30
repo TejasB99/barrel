@@ -1,0 +1,33 @@
+name: A fault
+description: Something breaks, does nothing, or looks wrong.
+title: "Fault: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Step by step, so that somebody else can repeat it. A link to the view helps.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Copy the message if there is one. Remove folders and names of your own computer from it, and never paste a key.
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Where did it happen?
+      options:
+        - On the website
+        - On my own computer
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Browser and system
+      placeholder: Firefox 146 on Windows 11

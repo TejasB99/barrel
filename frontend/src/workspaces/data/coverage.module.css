@@ -1,0 +1,55 @@
+.none { display: none; }
+.quiet { color: var(--ink-3); }
+
+/* The matrix. Rows are 24 px, like every table. */
+.room { flex: 0 1 auto; min-height: 0; overflow: auto; }
+.matrix { display: grid; }
+.row { display: contents; }
+.head { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-width: 0; height: 34px; padding: 2px 8px; border-bottom: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink-2); font: var(--t-table); }
+.head > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head small { display: flex; justify-content: space-between; height: 12px; color: var(--ink-3); font: 11px/12px var(--font); }
+.head i { font-style: normal; }
+button.head:hover { color: var(--ink-1); }
+.corner { left: 0; z-index: 3; padding-left: 10px; }
+.here { color: var(--ink-1); font-weight: 600; }
+.product { grid-column: 1 / -1; padding: 6px 10px 3px; border-bottom: 1px solid var(--line-1); color: var(--ink-1); font: 600 12px/16px var(--font); }
+.name { position: sticky; left: 0; z-index: 1; min-width: 0; height: 24px; padding: 4px 8px 3px 10px; overflow: hidden; border-right: 1px solid var(--line-1); border-bottom: 1px solid var(--line-1); background: var(--bg-1); color: var(--ink-1); font: var(--t-table); text-overflow: ellipsis; white-space: nowrap; }
+.cell { display: flex; flex-direction: column; min-width: 0; height: 24px; scroll-margin-top: 34px; padding: 2px 8px 0; overflow: hidden; border-right: 1px solid var(--line-1); border-bottom: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-caption); }
+.cell:hover, .pointed { background: var(--bg-2); }
+.cell[aria-selected="true"] { background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--accent); color: var(--ink-1); }
+.cell:focus-visible { outline-offset: -1px; }
+.when { display: flex; justify-content: space-between; gap: 4px; white-space: nowrap; }
+.when small { color: var(--ink-3); font: inherit; }
+.when .many { color: var(--ink-1); }
+.empty { justify-content: center; padding-bottom: 2px; color: var(--ink-3); }
+.bar { margin-top: 1px; overflow: visible; }
+.track { fill: var(--line-1); }
+.has { fill: var(--mag-4); }
+.hole { fill: var(--bg-1); }
+.tick { fill: var(--ink-1); }
+
+/* One line under the glass. */
+.line { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) 320px; min-height: 0; }
+.years { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 7px 10px 6px; overflow: hidden; }
+.years text { fill: var(--ink-3); font: var(--t-caption); }
+.no { fill: var(--line-2); }
+.values { display: flex; flex: 1; flex-direction: column; min-height: 0; margin: 4px -10px -6px; border-top: 1px solid var(--line-1); }
+.values:first-child { margin-top: -7px; border-top: 0; }
+.values p { padding: 7px 10px 0; color: var(--ink-3); font: var(--t-caption); }
+.read { display: flex; flex: none; align-items: center; gap: 16px; color: var(--ink-3); font: var(--t-caption); }
+.story { display: flex; flex-direction: column; gap: 7px; padding: 8px 12px; overflow-y: auto; border-left: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.story dl { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 2px 10px; }
+.story dt { color: var(--ink-3); }
+.story dd { color: var(--ink-1); overflow-wrap: anywhere; }
+.story dd > span { display: block; }
+.story p { text-wrap: pretty; }
+.story b { color: var(--ink-1); font-weight: 500; }
+.gone { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 12px; color: var(--ink-1); font: var(--t-body); }
+.gone div { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* On a phone the words stand under the chart. */
+@media (max-width: 760px) {
+  .line { display: flex; flex-direction: column; overflow-y: auto; }
+  .years { flex: none; height: 250px; }
+  .story { flex: none; border-top: 1px solid var(--line-1); border-left: 0; overflow: visible; }
+}

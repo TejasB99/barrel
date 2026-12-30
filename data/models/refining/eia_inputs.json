@@ -1,0 +1,1604 @@
+{
+ "built": "2026-12-30T00:49:28+00:00",
+ "source": "EIA bulk file PET.zip",
+ "url": "https://www.eia.gov/opendata/bulk/PET.zip",
+ "first_month": "2010-01-31",
+ "last_month": "2026-10-31",
+ "values": 43472,
+ "series": {
+  "PET.M_EPC0_YIY_NUS_2.M": {
+   "item": "crude",
+   "region": "US",
+   "name": "U.S. Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R10_2.M": {
+   "item": "crude",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R20_2.M": {
+   "item": "crude",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R30_2.M": {
+   "item": "crude",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R40_2.M": {
+   "item": "crude",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R50_2.M": {
+   "item": "crude",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_REC_2.M": {
+   "item": "crude",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_RAP_2.M": {
+   "item": "crude",
+   "region": "RD_AP",
+   "name": "Refining District Appalachian No. 1 Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R2A_2.M": {
+   "item": "crude",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R2B_2.M": {
+   "item": "crude",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin-North Dakota-South Dakota Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R2C_2.M": {
+   "item": "crude",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R3A_2.M": {
+   "item": "crude",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R3B_2.M": {
+   "item": "crude",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R3C_2.M": {
+   "item": "crude",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R3D_2.M": {
+   "item": "crude",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPC0_YIY_R3E_2.M": {
+   "item": "crude",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Refinery Net Input of Crude Oil, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_NUS_2.M": {
+   "item": "unfinished_oils",
+   "region": "US",
+   "name": "U.S. Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R10_2.M": {
+   "item": "unfinished_oils",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R20_2.M": {
+   "item": "unfinished_oils",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R30_2.M": {
+   "item": "unfinished_oils",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R40_2.M": {
+   "item": "unfinished_oils",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R50_2.M": {
+   "item": "unfinished_oils",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_REC_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_RAP_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_AP",
+   "name": "Refining District Appalachian No. 1 Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R2A_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R2B_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin-North Dakota-South Dakota Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R2C_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R3A_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R3B_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R3C_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R3D_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPPU_YIY_R3E_2.M": {
+   "item": "unfinished_oils",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Refinery Net Input of Unfinished Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_NUS_2.M": {
+   "item": "heavy_gasoils",
+   "region": "US",
+   "name": "U.S. Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R10_2.M": {
+   "item": "heavy_gasoils",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R20_2.M": {
+   "item": "heavy_gasoils",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R30_2.M": {
+   "item": "heavy_gasoils",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R40_2.M": {
+   "item": "heavy_gasoils",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R50_2.M": {
+   "item": "heavy_gasoils",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_REC_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_RAP_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_AP",
+   "name": "Refining District Appalachian No. 1 Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R2A_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R2B_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin-North Dakota-South Dakota Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R2C_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R3A_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R3B_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R3C_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R3D_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOUH_YIY_R3E_2.M": {
+   "item": "heavy_gasoils",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Refinery Net Input of Heavy Gas Oils, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_NUS_MBBLD.M": {
+   "item": "isobutane",
+   "region": "US",
+   "name": "U.S. Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R10_MBBLD.M": {
+   "item": "isobutane",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R20_MBBLD.M": {
+   "item": "isobutane",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R30_MBBLD.M": {
+   "item": "isobutane",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R40_MBBLD.M": {
+   "item": "isobutane",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R50_MBBLD.M": {
+   "item": "isobutane",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_REC_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R2A_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R2B_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin-North Dakota-South Dakota Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R2C_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R3A_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R3B_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R3C_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R3D_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAI_YIY_R3E_MBBLD.M": {
+   "item": "isobutane",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Refinery Net Input of Isobutane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_NUS_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "US",
+   "name": "U.S. Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R10_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R20_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R30_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R40_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R50_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_REC_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R2A_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R2B_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin-North Dakota-South Dakota Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R2C_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R3A_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R3B_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R3C_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R3D_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLBAN_YIY_R3E_MBBLD.M": {
+   "item": "normal_butane",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Refinery Net Input of Normal Butane, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-07-31T14:54:48-04:00"
+  },
+  "PET.M_EPLLNG_YIY_NUS_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "US",
+   "name": "U.S. Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R10_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2017-10-02T17:14:07-04:00"
+  },
+  "PET.M_EPLLNG_YIY_R20_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R30_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R40_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R50_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_REC_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2017-10-02T17:14:07-04:00"
+  },
+  "PET.M_EPLLNG_YIY_R2A_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R2B_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin-North Dakota-South Dakota Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2017-12-29T12:03:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R2C_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R3A_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R3B_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R3C_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R3D_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPLLNG_YIY_R3E_MBBLD.M": {
+   "item": "natural_gasoline",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Refinery Net Input of Natural Gasoline, Monthly",
+   "units": "MBBL/D",
+   "updated": "2022-02-28T10:30:25-05:00"
+  },
+  "PET.M_EPOOOH_YIY_NUS_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "US",
+   "name": "U.S. Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R10_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R20_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R30_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R40_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R50_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_REC_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_RAP_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_AP",
+   "name": "Refining District Appalachian No. 1 Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R2A_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R2B_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin-North Dakota-South Dakota Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R2C_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R3A_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R3B_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R3C_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R3D_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_EPOOOH_YIY_R3E_MBBLD.M": {
+   "item": "hydrogen",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Refinery Net Input of Hydrogen, Monthly",
+   "units": "MBBL/D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCUS2.M": {
+   "item": "FCC",
+   "region": "US",
+   "name": "U.S. Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCP12.M": {
+   "item": "FCC",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCP22.M": {
+   "item": "FCC",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCP32.M": {
+   "item": "FCC",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCP42.M": {
+   "item": "FCC",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCP52.M": {
+   "item": "FCC",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCEC2.M": {
+   "item": "FCC",
+   "region": "RD_EC",
+   "name": "East Coast Refining District Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCCAP2.M": {
+   "item": "FCC",
+   "region": "RD_AP",
+   "name": "Appalachian No. 1 Refining District Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC2A2.M": {
+   "item": "FCC",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC2B2.M": {
+   "item": "FCC",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin N.&S.Dakota Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC2C2.M": {
+   "item": "FCC",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC3A2.M": {
+   "item": "FCC",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC3B2.M": {
+   "item": "FCC",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC3C2.M": {
+   "item": "FCC",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC3D2.M": {
+   "item": "FCC",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCC3E2.M": {
+   "item": "FCC",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Downstream Processing of Fresh Feed Input by Catalytic Cracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHUS2.M": {
+   "item": "HCU",
+   "region": "US",
+   "name": "U.S. Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHP12.M": {
+   "item": "HCU",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHP22.M": {
+   "item": "HCU",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHP32.M": {
+   "item": "HCU",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHP42.M": {
+   "item": "HCU",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHP52.M": {
+   "item": "HCU",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHEC2.M": {
+   "item": "HCU",
+   "region": "RD_EC",
+   "name": "East Coast Refining District Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCHAP2.M": {
+   "item": "HCU",
+   "region": "RD_AP",
+   "name": "Appalachian No. 1 Refining District Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2014-07-30T16:02:30-04:00"
+  },
+  "PET.MCRCH2A2.M": {
+   "item": "HCU",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCH_R2B_2.M": {
+   "item": "HCU",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin N.&S.Dakota Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCH2C2.M": {
+   "item": "HCU",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCH3A2.M": {
+   "item": "HCU",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCH3B2.M": {
+   "item": "HCU",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCH3C2.M": {
+   "item": "HCU",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCH3D2.M": {
+   "item": "HCU",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRCH3E2.M": {
+   "item": "HCU",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Downstream Processing of Fresh Feed Input by Catalytic Hydrocracking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFUS2.M": {
+   "item": "COKER",
+   "region": "US",
+   "name": "U.S. Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFP12.M": {
+   "item": "COKER",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFP22.M": {
+   "item": "COKER",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFP32.M": {
+   "item": "COKER",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFP42.M": {
+   "item": "COKER",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFP52.M": {
+   "item": "COKER",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFEC2.M": {
+   "item": "COKER",
+   "region": "RD_EC",
+   "name": "East Coast Refining District Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDFAP2.M": {
+   "item": "COKER",
+   "region": "RD_AP",
+   "name": "Appalachian No. 1 Refining District Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2014-07-30T16:02:30-04:00"
+  },
+  "PET.MCRDF2A2.M": {
+   "item": "COKER",
+   "region": "RD_2A",
+   "name": "Refining District Indiana-Illinois-Kentucky Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDF2B2.M": {
+   "item": "COKER",
+   "region": "RD_2B",
+   "name": "Refining District Minnesota-Wisconsin N.&S.Dakota Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDF2C2.M": {
+   "item": "COKER",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDF3A2.M": {
+   "item": "COKER",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDF3B2.M": {
+   "item": "COKER",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDF3C2.M": {
+   "item": "COKER",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDF3D2.M": {
+   "item": "COKER",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRDF3E2.M": {
+   "item": "COKER",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Downstream Processing of Fresh Feed Input by Delayed and Fluid Coking Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2014-07-30T16:02:30-04:00"
+  },
+  "PET.M_NA_YDR_NUS_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "US",
+   "name": "U.S. Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R10_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "P1",
+   "name": "East Coast (PAD I) Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R20_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R30_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R40_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4 Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R50_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_REC_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_EC",
+   "name": "Refining District East Coast Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_RAP_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_AP",
+   "name": "Refining District Appalachian No. 1 Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R2A_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_2A",
+   "name": "Ref District Indiana-Illinois-Kentucky Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R2B_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_2B",
+   "name": "Ref District Minnesota-Wisconsin N.&S.Dakota Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R2C_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R3A_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_3A",
+   "name": "Refining District Texas Inland Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R3B_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_3B",
+   "name": "Refining District Texas Gulf Coast Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R3C_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_3C",
+   "name": "Refining District Louisiana Gulf Coast Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R3D_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_3D",
+   "name": "Refining District North Louisiana-Arkansas Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.M_NA_YDR_R3E_MBBLD.M": {
+   "item": "REFORMER",
+   "region": "RD_3E",
+   "name": "Refining District New Mexico Downstream Processing of Fresh Feed Input by Catalytic Reforming Units, Monthly",
+   "units": "Mbbl/d",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPUS2.M": {
+   "item": "gravity",
+   "region": "US",
+   "name": "U.S. API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPP12.M": {
+   "item": "gravity",
+   "region": "P1",
+   "name": "East Coast (PADD 1) API Gravity (Weighted Average) of Crude Oil Input to Refineries (Degrees), Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPP22.M": {
+   "item": "gravity",
+   "region": "P2",
+   "name": "Midwest (PADD 2) API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPP32.M": {
+   "item": "gravity",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPP42.M": {
+   "item": "gravity",
+   "region": "P4",
+   "name": "Rocky Mountains (PADD 4) API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPP52.M": {
+   "item": "gravity",
+   "region": "P5",
+   "name": "West Coast (PADD 5) API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPEC2.M": {
+   "item": "gravity",
+   "region": "RD_EC",
+   "name": "East Coast Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAPAP2.M": {
+   "item": "gravity",
+   "region": "RD_AP",
+   "name": "Appalachian No. 1 Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP2A2.M": {
+   "item": "gravity",
+   "region": "RD_2A",
+   "name": "Indiana, Illinois, Kentucky Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP2B2.M": {
+   "item": "gravity",
+   "region": "RD_2B",
+   "name": "Minnesota, Wisconsin, North and South Dakota Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP2C2.M": {
+   "item": "gravity",
+   "region": "RD_2C",
+   "name": "Oklahoma, Kansas, Missouri Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP3A2.M": {
+   "item": "gravity",
+   "region": "RD_3A",
+   "name": "Texas Inland Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP3B2.M": {
+   "item": "gravity",
+   "region": "RD_3B",
+   "name": "Texas Gulf Coast Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP3C2.M": {
+   "item": "gravity",
+   "region": "RD_3C",
+   "name": "Louisiana Gulf Coast Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP3D2.M": {
+   "item": "gravity",
+   "region": "RD_3D",
+   "name": "North Louisiana, Arkansas Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRAP3E2.M": {
+   "item": "gravity",
+   "region": "RD_3E",
+   "name": "New Mexico Refinery District API Gravity (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "D",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1US2.M": {
+   "item": "sulfur",
+   "region": "US",
+   "name": "U.S. Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1P12.M": {
+   "item": "sulfur",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Sulfur Content (Weighted Average) of Crude Oil Input to Refineries (Percent), Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1P22.M": {
+   "item": "sulfur",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1P32.M": {
+   "item": "sulfur",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1P42.M": {
+   "item": "sulfur",
+   "region": "P4",
+   "name": "Rocky Mountains (PADD 4) Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1P52.M": {
+   "item": "sulfur",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1EC2.M": {
+   "item": "sulfur",
+   "region": "RD_EC",
+   "name": "East Coast Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS1AP2.M": {
+   "item": "sulfur",
+   "region": "RD_AP",
+   "name": "Appalachian No. 1 Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS12A2.M": {
+   "item": "sulfur",
+   "region": "RD_2A",
+   "name": "Indiana, Illinois, Kentucky Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS12B2.M": {
+   "item": "sulfur",
+   "region": "RD_2B",
+   "name": "Minnesota, Wisconsin, North and South Dakota Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS12C2.M": {
+   "item": "sulfur",
+   "region": "RD_2C",
+   "name": "Oklahoma, Kansas, Missouri Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS13A2.M": {
+   "item": "sulfur",
+   "region": "RD_3A",
+   "name": "Texas Inland Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS13B2.M": {
+   "item": "sulfur",
+   "region": "RD_3B",
+   "name": "Texas Gulf Coast Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS13C2.M": {
+   "item": "sulfur",
+   "region": "RD_3C",
+   "name": "Louisiana Gulf Coast Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS13D2.M": {
+   "item": "sulfur",
+   "region": "RD_3D",
+   "name": "North Louisiana, Arkansas Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MCRS13E2.M": {
+   "item": "sulfur",
+   "region": "RD_3E",
+   "name": "New Mexico Refinery District Sulfur Content (Weighted Average) of Crude Oil Input to Refineries, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MGFRY_R2C_0.M": {
+   "item": "yield.GASOLINE_FIN",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Finished Motor Gasoline, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MDIRY_R2C_0.M": {
+   "item": "yield.DISTILLATE",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Distillate Fuel Oil, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MKJRY_R2C_0.M": {
+   "item": "yield.JET",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Kerosene-Type Jet Fuel, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MKERY_R2C_0.M": {
+   "item": "yield.KEROSENE",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Kerosene, Monthly",
+   "units": "%",
+   "updated": "2026-10-30T15:43:30-04:00"
+  },
+  "PET.MCKRY_R2C_0.M": {
+   "item": "yield.PETROLEUM_COKE",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Petroleum Coke, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MAPRY_R2C_0.M": {
+   "item": "yield.ASPHALT_AND_ROAD_OIL",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Asphalt and Road Oil, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MRERY_R2C_0.M": {
+   "item": "yield.RESID",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Residual Fuel Oil, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MSGRY_R2C_0.M": {
+   "item": "yield.STILL_GAS",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Refinery Yield of Still Gas, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.MPGRY_R2C_0.M": {
+   "item": "yield.PROCESSING_GAIN",
+   "region": "RD_2C",
+   "name": "Refining District Oklahoma-Kansas-Missouri Processing Gain Refinery Yield, Monthly",
+   "units": "%",
+   "updated": "2026-11-30T20:23:37-05:00"
+  },
+  "PET.R0000____3.M": {
+   "item": "crude_cost",
+   "region": "US",
+   "name": "U.S. Crude Oil Composite Acquisition Cost by Refiners, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.R0010____3.M": {
+   "item": "crude_cost",
+   "region": "P1",
+   "name": "East Coast (PADD 1) Crude Oil Composite Acquisition Cost by Refiners, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.R0020____3.M": {
+   "item": "crude_cost",
+   "region": "P2",
+   "name": "Midwest (PADD 2) Crude Oil Composite Acquisition Cost by Refiners, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.R0030____3.M": {
+   "item": "crude_cost",
+   "region": "P3",
+   "name": "Gulf Coast (PADD 3) Crude Oil Composite Acquisition Cost by Refiners, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.R0040____3.M": {
+   "item": "crude_cost",
+   "region": "P4",
+   "name": "Rocky Mountain (PADD 4) Crude Oil Composite Acquisition Cost by Refiners, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.R0050____3.M": {
+   "item": "crude_cost",
+   "region": "P5",
+   "name": "West Coast (PADD 5) Crude Oil Composite Acquisition Cost by Refiners, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.EMA_EPPR_PWG_NUS_DPG.M": {
+   "item": "fuel_oil_price",
+   "region": "US",
+   "name": "U.S. Residual Fuel Oil Wholesale/Resale Price by Refiners, Monthly",
+   "units": "$/gal",
+   "updated": "2022-06-01T10:50:11-04:00"
+  },
+  "PET.I000000208.M": {
+   "item": "landed_cost.20_or_less",
+   "region": "US",
+   "name": "U.S. Landed Costs of Crude with API Gravity 20.0 degrees or less, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.I000000258.M": {
+   "item": "landed_cost.20_to_25",
+   "region": "US",
+   "name": "U.S. Landed Costs of Crude with API Gravity 20.1 to 25.0 degrees, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.I000000308.M": {
+   "item": "landed_cost.25_to_30",
+   "region": "US",
+   "name": "U.S. Landed Costs of Crude with API Gravity 25.1 to 30.0 degrees, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.I000000358.M": {
+   "item": "landed_cost.30_to_35",
+   "region": "US",
+   "name": "U.S. Landed Costs of Crude with API Gravity 30.1 to 35.0 degrees, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.I000000408.M": {
+   "item": "landed_cost.35_to_40",
+   "region": "US",
+   "name": "U.S. Landed Costs of Crude with API Gravity 35.1 to 40.0 degrees, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  },
+  "PET.I000000458.M": {
+   "item": "landed_cost.40_to_45",
+   "region": "US",
+   "name": "U.S. Landed Costs of Crude with API Gravity 40.1 to 45.0 degrees, Monthly",
+   "units": "$/bbl",
+   "updated": "2026-12-01T17:22:43-05:00"
+  }
+ },
+ "not_found": [
+  "PET.M_EPLLBAI_YIY_RAP_MBBLD.M",
+  "PET.M_EPLLBAN_YIY_RAP_MBBLD.M",
+  "PET.M_EPLLNG_YIY_RAP_MBBLD.M"
+ ]
+}

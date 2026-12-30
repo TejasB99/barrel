@@ -1,0 +1,27 @@
+/* Select, combobox and the list they share. */
+.select { display: inline-flex; align-items: center; gap: 7px; height: 24px; min-width: 0; padding: 0 5px 0 8px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-1); font: var(--t-table); transition: background var(--fast), border-color var(--fast); }
+.select:hover:not(:disabled), .select[aria-expanded="true"] { background: var(--bg-3); border-color: var(--ink-3); }
+.select:disabled { color: var(--ink-3); border-color: var(--line-1); }
+.select.small { height: 20px; padding: 0 3px 0 7px; gap: 4px; }
+.value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prefix { color: var(--ink-3); }
+.arrow { color: var(--ink-3); }
+.swatch { flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--swatch); }
+
+.box { display: inline-flex; align-items: center; height: 24px; min-width: 0; padding: 0 5px 0 8px; gap: 6px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-3); }
+.box:hover { border-color: var(--ink-3); }
+.box:focus-within { border-color: var(--accent); }
+.box input { flex: 1; width: 100%; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink-1); font: var(--t-table); text-overflow: ellipsis; }
+.box input::placeholder { color: var(--ink-3); opacity: 1; }
+.box input:focus-visible { outline: none; }
+
+.list { min-width: 100%; padding: 4px 0; font: var(--t-table); }
+.group { padding: 7px 10px 3px; color: var(--ink-3); font: var(--t-caption); }
+.group:first-child { padding-top: 3px; }
+.option { display: flex; align-items: center; gap: 8px; min-height: 24px; padding: 3px 10px; color: var(--ink-1); cursor: pointer; scroll-margin: 28px 0; }
+.option[data-active="true"] { background: var(--bg-3); }
+.option[aria-disabled="true"] { color: var(--ink-3); cursor: default; }
+.option[aria-selected="true"] .text { color: var(--accent); }
+.text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hint { flex: none; color: var(--ink-3); font: var(--t-caption); }
+.none { padding: 6px 10px; color: var(--ink-3); }

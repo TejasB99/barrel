@@ -1,0 +1,642 @@
+{
+ "source": "U.S. Energy Information Administration, collected before BARREL's first download",
+ "note": "Historical observations for regression testing and last-resort display. Not current. Never extended.",
+ "observations": [
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "period": "2026-11-13",
+   "value": 51839,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "period": "2026-11-20",
+   "value": 52632,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "period": "2026-11-27",
+   "value": 53152,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "period": "2026-12-04",
+   "value": 53962,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "period": "2026-12-11",
+   "value": 55538,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "period": "2026-12-18",
+   "value": 55651,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "period": "2026-11-13",
+   "value": 45269,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "period": "2026-11-20",
+   "value": 45995,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "period": "2026-11-27",
+   "value": 47756,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "period": "2026-12-04",
+   "value": 48581,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "period": "2026-12-11",
+   "value": 49424,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "period": "2026-12-18",
+   "value": 49534,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "period": "2026-11-13",
+   "value": 83407,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "period": "2026-11-20",
+   "value": 84450,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "period": "2026-11-27",
+   "value": 83443,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "period": "2026-12-04",
+   "value": 86307,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "period": "2026-12-11",
+   "value": 87028,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "period": "2026-12-18",
+   "value": 88130,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "period": "2026-11-13",
+   "value": 7126,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "period": "2026-11-20",
+   "value": 7309,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "period": "2026-11-27",
+   "value": 7378,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "period": "2026-12-04",
+   "value": 7634,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "period": "2026-12-11",
+   "value": 7772,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "period": "2026-12-18",
+   "value": 7948,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "period": "2026-11-13",
+   "value": 28309,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "period": "2026-11-20",
+   "value": 27297,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "period": "2026-11-27",
+   "value": 27091,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "period": "2026-12-04",
+   "value": 26751,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "period": "2026-12-11",
+   "value": 26583,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "period": "2026-12-18",
+   "value": 25958,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "period": "2026-11-13",
+   "value": 24419,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "period": "2026-11-20",
+   "value": 24218,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "period": "2026-11-27",
+   "value": 25573,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "period": "2026-12-04",
+   "value": 27364,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "period": "2026-12-11",
+   "value": 26308,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "period": "2026-12-18",
+   "value": 27488,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "period": "2026-11-13",
+   "value": 23105,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "period": "2026-11-20",
+   "value": 23266,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "period": "2026-11-27",
+   "value": 23666,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "period": "2026-12-04",
+   "value": 26276,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "period": "2026-12-11",
+   "value": 26756,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "period": "2026-12-18",
+   "value": 27235,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "period": "2026-11-13",
+   "value": 42798,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "period": "2026-11-20",
+   "value": 43920,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "period": "2026-11-27",
+   "value": 43083,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "period": "2026-12-04",
+   "value": 43377,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "period": "2026-12-11",
+   "value": 44433,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "period": "2026-12-18",
+   "value": 44795,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "period": "2026-11-13",
+   "value": 3116,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "period": "2026-11-20",
+   "value": 3127,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "period": "2026-11-27",
+   "value": 3323,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "period": "2026-12-04",
+   "value": 3562,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "period": "2026-12-11",
+   "value": 3648,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "period": "2026-12-18",
+   "value": 3608,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "period": "2026-11-13",
+   "value": 11462,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "period": "2026-11-20",
+   "value": 11085,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "period": "2026-11-27",
+   "value": 11164,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "period": "2026-12-04",
+   "value": 12124,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "period": "2026-12-11",
+   "value": 12195,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "period": "2026-12-18",
+   "value": 11874,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "period": "2026-11-13",
+   "value": 10746,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "period": "2026-11-20",
+   "value": 10659,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "period": "2026-11-27",
+   "value": 10994,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "period": "2026-12-04",
+   "value": 9810,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "period": "2026-12-11",
+   "value": 11101,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "period": "2026-12-18",
+   "value": 10438,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "period": "2026-11-13",
+   "value": 6635,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "period": "2026-11-20",
+   "value": 7080,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "period": "2026-11-27",
+   "value": 7192,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "period": "2026-12-04",
+   "value": 7188,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "period": "2026-12-11",
+   "value": 7420,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "period": "2026-12-18",
+   "value": 7599,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "period": "2026-11-13",
+   "value": 15408,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "period": "2026-11-20",
+   "value": 14055,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "period": "2026-11-27",
+   "value": 15532,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "period": "2026-12-04",
+   "value": 15391,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "period": "2026-12-11",
+   "value": 14624,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "period": "2026-12-18",
+   "value": 15096,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "period": "2026-11-13",
+   "value": 685,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "period": "2026-11-20",
+   "value": 678,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "period": "2026-11-27",
+   "value": 759,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "period": "2026-12-04",
+   "value": 794,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "period": "2026-12-11",
+   "value": 848,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "period": "2026-12-18",
+   "value": 872,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "period": "2026-11-13",
+   "value": 10670,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "period": "2026-11-20",
+   "value": 10733,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "period": "2026-11-27",
+   "value": 10954,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "period": "2026-12-04",
+   "value": 10437,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "period": "2026-12-11",
+   "value": 10265,
+   "unit": "kb"
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "period": "2026-12-18",
+   "value": 10938,
+   "unit": "kb"
+  },
+  {
+   "key": "M.refinery_production.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 8078,
+   "unit": "kb"
+  },
+  {
+   "key": "M.biofuel_production.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 0,
+   "unit": "kb"
+  },
+  {
+   "key": "M.imports.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 2929,
+   "unit": "kb"
+  },
+  {
+   "key": "M.net_receipts.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 20509,
+   "unit": "kb"
+  },
+  {
+   "key": "M.exports.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 87,
+   "unit": "kb"
+  },
+  {
+   "key": "M.product_supplied.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 30778,
+   "unit": "kb"
+  },
+  {
+   "key": "M.stock_change.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 652,
+   "unit": "kb"
+  },
+  {
+   "key": "M.stocks_end.DISTILLATE.P1",
+   "period": "2026-09-30",
+   "value": 21537,
+   "unit": "kb"
+  },
+  {
+   "key": "M.refinery_production.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": 89807,
+   "unit": "kb"
+  },
+  {
+   "key": "M.biofuel_production.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": 12,
+   "unit": "kb"
+  },
+  {
+   "key": "M.imports.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": 194,
+   "unit": "kb"
+  },
+  {
+   "key": "M.net_receipts.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": -23026,
+   "unit": "kb"
+  },
+  {
+   "key": "M.exports.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": 41952,
+   "unit": "kb"
+  },
+  {
+   "key": "M.product_supplied.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": 24663,
+   "unit": "kb"
+  },
+  {
+   "key": "M.stock_change.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": 372,
+   "unit": "kb"
+  },
+  {
+   "key": "M.stocks_end.DISTILLATE.P3",
+   "period": "2026-09-30",
+   "value": 43617,
+   "unit": "kb"
+  }
+ ]
+}

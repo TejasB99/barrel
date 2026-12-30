@@ -1,0 +1,156 @@
+/* The question line above, the answer on the left, the transcript on the right. */
+.screen { height: 100%; container-type: inline-size; }
+.grid { display: grid; grid-template: "ask" auto "main" minmax(0, 1fr) / minmax(0, 1fr); gap: 1px; height: 100%; background: var(--line-1); }
+.grid[data-side="true"] { grid-template: "ask ask" auto "main side" minmax(0, 1fr) / minmax(0, 1fr) clamp(216px, 22cqw, 340px); }
+.main { grid-area: main; min-width: 0; min-height: 0; background: var(--bg-1); }
+/* A question without an answer takes the height of its words. Below it stand the questions that have one. */
+.main[data-refused] { display: grid; grid-template-rows: max-content minmax(0, 1fr); gap: 1px; background: var(--line-1); }
+/* The next steps take what they need, and the transcript the rest. */
+.side { display: flex; flex-direction: column; grid-area: side; min-width: 0; min-height: 0; background: var(--bg-1); }
+.side > :first-child:not(:last-child) { flex: 0 1 auto; max-height: 60%; border-bottom: 1px solid var(--line-1); }
+.side > :last-child { flex: 1 1 0; }
+.link { color: var(--ink-1); text-align: left; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+.link:hover { text-decoration-color: currentColor; }
+
+/* Question line */
+.ask { grid-area: ask; padding: 10px 12px; background: var(--bg-1); }
+.field { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 5px 0 11px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-0); }
+.field:hover { border-color: var(--ink-3); }
+.field:focus-within { border-color: var(--accent); }
+.field input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink-1); font: 400 17px/22px var(--font); text-overflow: ellipsis; }
+.field input::placeholder { color: var(--ink-3); opacity: 1; }
+.field input:focus-visible { outline: none; }
+.status { flex: none; color: var(--ink-3); font: var(--t-table); }
+.status:empty, .field:focus-within .key { display: none; }
+.under { margin-top: 6px; color: var(--ink-3); font: var(--t-table); }
+
+/* The answer: words, what they rest on, and the table and charts. The three shapes depend on the width. */
+.room { height: 100%; min-width: 0; }
+.result { display: grid; gap: 1px; height: 100%; overflow: hidden auto; background: var(--line-1); }
+.words { grid-area: words; min-width: 0; background: var(--bg-1); }
+.rests { grid-area: rests; min-width: 0; background: var(--bg-1); }
+.behind { grid-area: behind; min-width: 0; background: var(--bg-1); }
+.result[data-shape="plain"] { grid-template: "words" max-content "rests" minmax(0, 1fr) / minmax(0, 1fr); }
+.result[data-shape="plain"][data-basis="false"], .result[data-shape="wide"][data-basis="false"] { background: var(--bg-1); }
+.result[data-shape="narrow"] { grid-template-areas: "words" "behind" "rests"; grid-template-columns: minmax(0, 1fr); }
+.result[data-shape="medium"] { grid-template-areas: "words rests" "behind behind"; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.result[data-shape="medium"][data-basis="false"] { grid-template-areas: "words" "behind"; grid-template-columns: minmax(0, 1fr); }
+.result[data-shape="wide"] { grid-template-areas: "words behind" "rests behind"; grid-template-rows: minmax(0, max-content) minmax(150px, 1fr); overflow: hidden; }
+.result[data-shape="wide"] .words { min-height: 0; overflow: hidden auto; }
+/* A place with a height of its own: what is in it scrolls, and does not push the others away. */
+.result:is([data-shape="wide"], [data-shape="medium"]) .rests, .result[data-shape="wide"] .behind { contain: size; }
+.result[data-shape="wide"] .behind { overflow: hidden auto; }
+.result:is([data-shape="wide"], [data-shape="medium"]) .rests > div { height: 100%; }
+.exhibits { height: auto; min-height: 100%; }
+.exhibits.fits { height: 100%; }
+.empty { background: var(--bg-1); }
+
+.read { display: flex; align-items: flex-start; gap: 8px; padding: 4px 4px 4px 10px; border-bottom: 1px solid var(--line-1); font: var(--t-table); }
+.read dl { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 2px 16px; min-width: 0; margin: 0; }
+.read dl > div { display: flex; align-items: center; gap: 5px; min-height: 20px; min-width: 0; }
+.read dt, .read small { flex: none; color: var(--ink-3); font: var(--t-caption); }
+.read dd { min-width: 0; margin: 0; color: var(--ink-2); }
+.read dl > .kept { align-items: baseline; }
+.read .byDefault dd { overflow: hidden; color: var(--ink-3); text-overflow: ellipsis; white-space: nowrap; }
+
+.said { padding: 10px 10px 11px; color: var(--ink-2); font: var(--t-body); }
+.said p { max-width: 118ch; }
+.said p + p { margin-top: 5px; }
+.said .headline { max-width: 92ch; margin-bottom: 8px; color: var(--ink-1); font: 500 17px/23px var(--font); }
+.whole { white-space: nowrap; }
+.figure { color: var(--ink-1); }
+button.figure { text-decoration: underline dotted var(--line-2) 1px; }
+.mark { margin-left: 4px; padding: 0 3px; color: var(--ink-3); font: var(--t-caption); vertical-align: 1px; border: 1px solid var(--line-2); border-radius: 2px; line-height: 11px; }
+.mark:hover { border-color: var(--ink-3); color: var(--ink-1); }
+.caveat { margin: 0 0 9px; padding: 1px 0 2px 9px; border-left: 2px solid var(--ink-3); color: var(--ink-1); }
+.caveat > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.instead { margin-top: 12px; }
+.instead h3 { margin-bottom: 4px; color: var(--ink-3); font: var(--t-body); }
+.instead li + li { margin-top: 6px; }
+
+.links { margin: 0; padding: 0; list-style: none; }
+.links a { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+.links a:hover { text-decoration-color: currentColor; }
+
+/* A figure behind its bar. The marks for zero meet from row to row, so they read as one line. */
+.barred { display: grid; align-items: center; gap: 10px; }
+.barred > :last-child { overflow: hidden; text-overflow: ellipsis; }
+.opens:hover > :last-child { text-decoration: underline dotted var(--ink-3) 1px; text-underline-offset: 3px; }
+.track { position: relative; height: 22px; }
+.track i { position: absolute; }
+.zero { top: -1px; bottom: -1px; width: 1px; background: var(--line-2); }
+.bar { top: 5px; bottom: 5px; min-width: 1px; background: var(--current); }
+.bar[data-side="below"] { background: var(--below); }
+.bar[data-side="above"] { background: var(--above); }
+.tick { top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: var(--ink-1); }
+
+.basis { min-height: 0; padding: 8px 10px 10px; overflow: hidden auto; color: var(--ink-2); font: var(--t-table); }
+.basis > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(216px, 1fr)); gap: 12px 24px; }
+.basis h3 { margin-bottom: 4px; color: var(--ink-1); font: 600 12px/16px var(--font); }
+.basis :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.basis li { overflow-wrap: anywhere; }
+.basis li + li { margin-top: 4px; }
+.basis ol li { display: flex; gap: 7px; }
+.basis ol li > span:first-child { flex: none; min-width: 12px; color: var(--ink-3); }
+.basis ol li:focus { outline: 1px solid var(--accent); outline-offset: 2px; }
+.basis ol :is(a, button) { min-width: 0; color: var(--ink-2); font: inherit; text-align: left; text-decoration-color: var(--line-2); }
+.basis ol :is(a, button):hover { color: var(--ink-1); }
+.basis ol svg { display: inline; margin-left: 4px; vertical-align: -1px; }
+
+.sentences { min-height: 0; overflow: auto; }
+.sentences table { width: 100%; border-spacing: 0; color: var(--ink-2); font: var(--t-table); }
+.sentences th { position: sticky; top: 0; padding: 4px 12px 3px 10px; border-bottom: 1px solid var(--line-2); background: var(--bg-2); font-weight: 400; text-align: left; white-space: nowrap; }
+.sentences th small { margin-left: 4px; color: var(--ink-3); font: inherit; }
+.sentences :is(th, td):is([data-kind="number"], [data-kind="change"]) { text-align: right; }
+.sentences td { min-width: 84px; padding: 4px 12px 4px 10px; border-bottom: 1px solid var(--line-1); vertical-align: top; }
+.sentences td:is([data-kind="date"], [data-short]) { white-space: nowrap; }
+.sentences td:first-child { color: var(--ink-1); }
+.sentences tr:hover td { background: var(--bg-2); }
+
+/* Transcript */
+.log { min-height: 0; margin: 0; padding: 0; overflow: hidden auto; list-style: none; }
+.log button { display: block; width: 100%; padding: 6px 10px 7px; border-bottom: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); text-align: left; }
+.log button:hover { background: var(--bg-2); }
+.log button:focus-visible { outline-offset: -1px; }
+.log button[aria-current] { background: var(--bg-3); box-shadow: inset 2px 0 var(--accent); }
+.log :is(b, span) { display: block; overflow-wrap: anywhere; }
+.log b { color: var(--ink-1); font-weight: 400; }
+.log small { display: block; margin-top: 2px; color: var(--ink-3); font: var(--t-caption); }
+.faint { color: var(--ink-3); }
+
+/* Example questions: a list beside an answer. On an empty screen the first ones lead and the others stand in columns. */
+.examples { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 8px 10px 12px; overflow: hidden auto; color: var(--ink-2); font: var(--t-table); }
+.examples h3 { margin-bottom: 4px; color: var(--ink-3); font: var(--t-caption); }
+.examples li + li { margin-top: 5px; }
+.examples ul { margin: 0; padding: 0; list-style: none; }
+.examples a { color: inherit; text-decoration: none; }
+.examples a:hover { color: var(--ink-1); text-decoration: underline; }
+.examples a[aria-current] { color: var(--ink-3); }
+.kinds { display: flex; flex-direction: column; gap: 14px; }
+.openIn { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.examples .openIn h3 { margin: 0; }
+.follow { color: var(--ink-1); font: var(--t-body); }
+.wide { display: grid; grid-template-columns: minmax(280px, 0.32fr) minmax(0, 1fr); align-content: start; gap: 0 24px; height: 100%; padding: 14px 12px; }
+.wide h3 { margin-bottom: 6px; }
+.wide > section { color: var(--ink-1); font: 400 17px/22px var(--font); }
+.wide > section li + li { margin-top: 11px; }
+.wide .kinds { display: block; columns: 5 232px; column-gap: 22px; padding-left: 24px; border-left: 1px solid var(--line-1); }
+.wide .kinds section { margin-bottom: 12px; break-inside: avoid; }
+.wide .kinds li + li { margin-top: 4px; }
+/* A laptop shows two questions for each tool, and one under a question without an answer, so that all of it is in sight. */
+@container (max-width: 1499px) { .wide [data-further]:not([data-further="2"]), [data-refused] .wide [data-further] { display: none; } }
+[data-refused] .wide > section { font: var(--t-body); }
+[data-refused] .wide > section li + li { margin-top: 6px; }
+@container (min-width: 1500px) {
+  .wide .kinds { columns: 6 260px; font: var(--t-body); }
+  .wide .kinds section { margin-bottom: 20px; }
+  .wide .kinds li + li { margin-top: 6px; }
+}
+
+/* A phone: one column, and the page scrolls instead of its parts. */
+@media (max-width: 760px) {
+  .grid, .grid[data-side="true"] { grid-template: "ask" auto "main" auto "side" auto / minmax(0, 1fr); height: auto; }
+  .wide { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .wide .kinds { columns: auto; padding-left: 0; border-left: 0; }
+}

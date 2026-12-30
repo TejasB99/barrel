@@ -1,0 +1,85 @@
+/* The process diagram. Colour says what a stream is. Finished parts of a product have the product's own colour, and oil that still has to be worked on has a muted one. */
+.flow { flex: 1; min-height: 0; overflow: auto; }
+.canvas { position: relative; display: flex; }
+.svg { flex: none; font: var(--t-caption); }
+
+.crude { --c: color-mix(in srgb, var(--p-crude) 86%, var(--bg-1)); }
+.light { --c: color-mix(in srgb, var(--ink-2) 78%, var(--bg-1)); }
+.naphtha { --c: color-mix(in srgb, var(--p-gasoline) 50%, var(--line-2)); }
+.gasoline { --c: var(--p-gasoline); }
+.jet { --c: var(--p-jet); }
+.distillate { --c: var(--p-distillate); }
+.gasoil { --c: color-mix(in srgb, var(--p-distillate) 34%, var(--line-2)); }
+.residue { --c: color-mix(in srgb, var(--p-resid) 58%, var(--line-2)); }
+.coke { --c: color-mix(in srgb, var(--ink-3) 70%, var(--bg-1)); }
+
+.pipe path { fill: none; stroke: var(--c); stroke-linecap: butt; stroke-linejoin: round; }
+.pipe .casing { stroke: var(--bg-1); }
+/* The usual run stands behind the present one. What went missing shows as a pale rest, what came on top as a light edge. */
+.pipe .ghost { opacity: 0.24; }
+.pipe .more { stroke: color-mix(in srgb, var(--c) 55%, var(--ink-1)); }
+.pipe .hit { stroke: transparent; pointer-events: stroke; cursor: pointer; }
+.pipe :is(.casing, .ghost, .more, .body) { pointer-events: none; }
+.source { fill: none; stroke: var(--c); stroke-width: 1.25; }
+.near .body { stroke: color-mix(in srgb, var(--c) 84%, var(--ink-1)); }
+.pipe { transition: opacity var(--fast); }
+.focus .pipe:not(.over) { opacity: 0.3; }
+
+.small, .cut { fill: var(--ink-2); font: var(--t-caption); }
+.value { fill: var(--ink-1); font: 500 12px/14px var(--font); }
+.cut { text-anchor: end; pointer-events: none; }
+
+.box { cursor: pointer; outline: none; }
+.frame { fill: var(--bg-2); stroke: var(--line-2); stroke-width: 1; }
+.box:hover .frame { fill: var(--bg-3); }
+.ring { fill: none; stroke: none; pointer-events: none; }
+.chosen .ring { stroke: var(--accent); stroke-width: 1.5; }
+.box:focus-visible .ring { stroke: var(--accent); stroke-width: 1; stroke-dasharray: none; }
+.name { fill: var(--ink-1); font: 11px/14px var(--font); pointer-events: none; }
+.load { fill: var(--ink-2); font: var(--t-caption); pointer-events: none; }
+.full { fill: var(--ink-1); font-weight: 500; }
+.track { fill: var(--line-1); }
+.fill { fill: var(--ink-3); }
+.brim { fill: var(--ink-1); }
+.shut { fill: color-mix(in srgb, var(--below) 55%, var(--bg-2)); }
+.usual { fill: var(--ink-2); }
+.bar { pointer-events: none; }
+.missing .frame { fill: none; stroke-dasharray: 3 3; }
+.missing :is(.name, .load) { fill: var(--ink-3); }
+.stopped .frame { stroke: var(--below); }
+.stopped .load { fill: var(--ink-1); }
+/* A halo keeps the name readable where a thin pipe runs behind it. */
+.tank { fill: var(--ink-2); stroke: var(--bg-1); stroke-width: 4px; paint-order: stroke; font: var(--t-caption); text-anchor: middle; pointer-events: none; }
+.pool .frame { fill: color-mix(in srgb, var(--p-distillate) 34%, var(--line-2)); stroke: none; }
+.pool:hover .frame { fill: var(--ink-3); }
+
+.reach { fill: transparent; }
+.slot { fill: var(--bg-1); stroke: var(--ink-3); }
+.knob { fill: var(--ink-1); }
+.switch:hover .slot { stroke: var(--ink-1); }
+.off .slot { stroke: var(--below); }
+.off .knob { fill: var(--below); }
+
+/* The pipes end in the rows of this table. */
+.products { flex: none; border-spacing: 0; table-layout: fixed; color: var(--ink-1); font: var(--t-table); }
+.products :is(th, td) { padding: 0 8px; border-bottom: 1px solid var(--line-1); overflow: hidden; font-weight: 400; text-align: right; white-space: nowrap; }
+.products :is(th, td):first-child { width: 47%; padding: 0; text-align: left; }
+.products :is(th, td) + :is(th, td) { padding: 0 7px 0 0; }
+.products :is(th, td):last-child { padding-right: 10px; }
+.products thead th { border-bottom-color: var(--line-2); color: var(--ink-2); }
+.products thead th:first-child, .products tfoot th { padding-left: 22px !important; }
+.products tbody tr { cursor: pointer; }
+.products tbody tr:hover { background: var(--bg-2); }
+.products tbody button { width: 100%; height: 100%; padding-left: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.products .picked { background: var(--bg-3); }
+.products .picked > :first-child { box-shadow: inset 2px 0 var(--accent); }
+.products tfoot :is(th, td) { border-bottom: 0; border-top: 1px solid var(--line-2); font-weight: 600; }
+.mark { display: inline-block; flex: none; width: 8px; height: 8px; margin-right: 7px; border-radius: 1px; background: var(--c); }
+.now { font-weight: 600; }
+.quiet, .none { color: var(--ink-3); font-weight: 400; }
+
+.card { position: absolute; z-index: 3; width: 226px; padding: 6px 9px; border: 1px solid var(--line-2); border-radius: 2px; background: var(--bg-2); color: var(--ink-2); font: var(--t-table); pointer-events: none; }
+.card b { color: var(--ink-1); font-weight: 600; }
+.card dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; margin-top: 3px; }
+.card dt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card dd { color: var(--ink-1); text-align: right; }

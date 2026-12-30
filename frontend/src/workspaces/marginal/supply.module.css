@@ -1,0 +1,68 @@
+/* The frame of both tabs. */
+.screen { display: flex; flex-direction: column; height: 100%; }
+.view { flex: 1; min-height: 0; }
+
+/* Supply options. Reading order: the answer, the ranking, what waits for a price, and one option in full. */
+.supply { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.supply > :last-child { flex: 1; min-height: 0; }
+
+/* What is needed, in one row. */
+.question { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 37px; padding: 6px 10px; border-bottom: 1px solid var(--line-1); background: var(--bg-1); color: var(--ink-3); font: var(--t-table); }
+.ask { display: inline-flex; align-items: center; gap: 6px; }
+.ways { display: inline-flex; align-items: center; gap: 10px; }
+.quiet { color: var(--ink-3); }
+.changed { border-color: color-mix(in srgb, var(--accent) 70%, var(--line-2)); }
+.reset { margin-left: auto; }
+.refused { flex: none; padding: 6px 10px; border-bottom: 1px solid var(--line-1); border-left: 2px solid var(--down); background: var(--bg-2); color: var(--ink-1); font: var(--t-table); }
+
+/* The answer: one figure, one sentence. */
+.answer { display: flex; flex: none; align-items: flex-start; gap: 18px; padding: 8px 10px 7px; }
+.lead { display: flex; flex: none; flex-direction: column; color: var(--ink-3); font: var(--t-table); }
+.answer p { max-width: 720px; padding-top: 3px; color: var(--ink-1); font: var(--t-body); }
+.answer p span { color: var(--ink-2); }
+.what { color: var(--ink-1); }
+/* What the reader has to know about the answer: quieter, and one thing on each line. */
+.words { min-width: 0; }
+.words ul { max-width: 760px; margin: 2px 0 0; padding: 0; color: var(--ink-2); font: var(--t-table); list-style: none; text-wrap: pretty; }
+.words li { margin-top: 2px; }
+.notes { display: flex; flex-wrap: wrap; gap: 0 14px; }
+
+.table { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+/* On a phone the page scrolls, so the ranking shows all of its rows. */
+@media (max-width: 760px) {
+  .whole { height: auto !important; }
+  .whole .table { flex: none; }
+}
+.answer .said { max-width: 760px; }
+.name { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; }
+.name > span { overflow: hidden; text-overflow: ellipsis; }
+.source { flex: 0 1 auto; min-width: 44px; }
+.route { flex: 1 1 0; color: var(--ink-3); }
+.rank { flex: none; min-width: 12px; color: var(--ink-3); font-style: normal; }
+.tag { flex: none; padding: 0 4px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--ink-2); font: 11px/13px var(--font); }
+.made { border-style: dashed; color: var(--scenario); }
+.why { display: block; overflow: hidden; color: var(--ink-3); text-overflow: ellipsis; }
+.example { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; color: var(--ink-2); }
+.example i { color: var(--ink-3); font-style: normal; }
+.next { display: flex; align-items: center; gap: 6px; color: var(--ink-3); }
+.next > span { overflow: hidden; text-overflow: ellipsis; }
+.moved { color: var(--ink-1); }
+
+/* The bars. Everything is placed in percent of the column, so the axis in its head fits at any width. */
+.axis { position: relative; display: block; height: 16px; }
+.axis i { position: absolute; color: var(--ink-3); font-style: normal; transform: translateX(-50%); }
+.bar { position: relative; display: block; height: 23px; }
+.bar i { position: absolute; top: 6px; height: 11px; }
+.bar .grid { top: 0; width: 1px; height: 100%; background: var(--line-1); }
+.bar .part { background: var(--part); }
+.bar .shift { background: var(--above); }
+.bar .fewer { background: var(--below); }
+.bar .zero { background: var(--line-2); }
+.bar .less { background: repeating-linear-gradient(135deg, var(--part) 0 2px, var(--bg-1) 2px 4px); }
+.bar .here { top: 0; width: 1px; height: 100%; background: var(--ink-2); }
+.bar .range { top: 9px; height: 5px; border: solid var(--ink-1); border-width: 0 1px; background: linear-gradient(var(--ink-1), var(--ink-1)) center / 100% 1px no-repeat; }
+.bar .end { top: 4px; width: 2px; height: 15px; margin-left: -1px; background: var(--ink-1); }
+.key { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 0 10px 6px; color: var(--ink-3); font: var(--t-caption); }
+.mark { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-2); }
+.rangeMark { width: 14px; height: 5px; border: solid var(--ink-1); border-width: 0 1px; background: linear-gradient(var(--ink-1), var(--ink-1)) center / 100% 1px no-repeat; }
+.hereMark { width: 1px; height: 11px; background: var(--ink-2); }

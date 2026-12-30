@@ -1,0 +1,68 @@
+name: Build and test the site
+description: Builds the public site from public data, tests it in a real browser, and packs it for the job that publishes it
+inputs:
+  base:
+    description: "The folder of the address, such as /barrel/"
+    required: true
+  home:
+    description: "cloudflare, github or none. The test server behaves like this host"
+    required: true
+  data:
+    description: "A finished public data folder"
+    required: true
+outputs:
+  warnings:
+    description: "What the owner should know, although nothing failed"
+    value: ${{ steps.pack.outputs.warnings }}
+runs:
+  using: composite
+  steps:
+    # Pyodide and the packages that its makers built. Each file is checked against its fingerprint before it is used, also from here.
+    - name: Keep the parts of the engine that rarely change
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: data/work/engine
+        key: engine-${{ hashFiles('tools/site/pyodide.json', 'tools/site/engine*') }}
+        restore-keys: engine-
+    - name: Install the test browser
+      shell: bash
+      run: |
+        python tools/site/update.py run "Install the test browser" -- python -m pip install --quiet --disable-pip-version-check --no-deps -r tools/site/requirements.txt
+        python tools/site/update.py run "Install the test browser" -- python -m playwright install --with-deps --only-shell chromium
+    # Nothing else runs meanwhile, so the saved answers may use every processor. Each of them needs about 400 MB of memory.
+    - name: Build the site
+      shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        DATA: ${{ inputs.data }}
+      run: python tools/site/update.py run "Build the site" -- python tools/site/build_site.py --out output/site --base "$BASE" --data "$DATA" --status output/update/status.json --workers "$(nproc)"
+    # The same questions to the server and to the engine in a browser: every figure must agree to one part in a million.
+    - name: Compare the engine with the server
+      shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        DATA: ${{ inputs.data }}
+        HOST: ${{ inputs.home == 'cloudflare' && 'cloudflare' || 'github' }}
+      run: python tools/site/update.py run "Compare the engine with the server" -- python tools/site/engine_test.py output/site --data "$DATA" --base "$BASE" --host "$HOST"
+    # Every screen as a visitor sees it. A program that has passed every trip before makes only those that new figures can break.
+    - name: Visit the site as a reader
+      shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        HOST: ${{ inputs.home == 'cloudflare' && 'cloudflare' || 'github' }}
+      run: python tools/site/update.py visit --base "$BASE" --host "$HOST"
+    - name: Pack the release
+      id: pack
+      shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        DATA: ${{ inputs.data }}
+      run: python tools/site/update.py pack --base "$BASE" --data "$DATA"
+    # Only public files are in the parcel. It waits for the next jobs of this run and is gone a day later.
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: parcel
+        path: output/update/parcel
+        if-no-files-found: error
+        retention-days: 1
+        compression-level: 0

@@ -1,0 +1,60 @@
+/* One option in full. A box holds a figure that the reader can change; plain figures are worked out. */
+.trip { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; }
+
+.costs { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font: var(--t-table); }
+.cBox { width: 70px; }
+.cRange { width: 96px; }
+.cBasis { width: 114px; }
+.costs :is(th, td) { height: 24px; padding: 0 6px; overflow: hidden; border-bottom: 1px solid var(--line-1); font-weight: inherit; text-align: right; white-space: nowrap; }
+.costs thead th { position: sticky; top: 0; z-index: 1; border-bottom-color: var(--line-2); background: var(--bg-2); color: var(--ink-2); }
+.costs :is(th:first-child, th:last-child, td:last-child) { text-align: left; }
+.costs th:first-child { padding-left: 10px; }
+.costs tbody th, .costs tfoot th { display: table-cell; color: var(--ink-1); text-overflow: ellipsis; }
+.costs tfoot td { padding-right: 12px; color: var(--ink-1); }
+.costs tfoot tr:first-child > * { border-top: 1px solid var(--line-2); font-weight: 600; }
+.costs tfoot tr:first-child .range { font-weight: 400; }
+.costs .local > * { color: var(--ink-2); }
+.none { color: var(--ink-3); font-weight: 400; }
+.costs .range { padding-right: 6px; color: var(--ink-3); }
+.costs .words { color: var(--ink-2); font-weight: 400; text-overflow: ellipsis; }
+/* Beside an open side panel the names of the costs need the room more than their ranges. */
+@container (max-width: 400px) { .costs :is(col, th, td):nth-child(3) { display: none; } }
+.dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 1px; background: var(--part, transparent); }
+.basis > span { display: flex; align-items: center; gap: 6px; }
+.from { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--ink-2); text-overflow: ellipsis; }
+.back { flex: none; color: var(--ink-2); }
+
+.part { padding: 8px 10px 9px; border-top: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.costs + .part { border-top: 0; }
+.part h3 { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; color: var(--ink-1); font: 600 12px/16px var(--font); }
+.part h3 span { color: var(--ink-2); font-weight: 400; }
+.part ul { margin: 0; padding: 0; list-style: none; }
+.part li { display: flex; gap: 6px; }
+.part li + li { margin-top: 3px; }
+.part li::before { content: ""; flex: none; width: 3px; height: 3px; margin-top: 7px; background: var(--ink-3); }
+.part .small { margin-top: 5px; color: var(--ink-3); }
+.boxes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 7px; }
+.boxes label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.stored { margin: 0; padding: 7px 10px; }
+.undo { padding: 8px 10px 12px; border-top: 1px solid var(--line-1); font: var(--t-table); }
+
+/* Order, load, land, need, on one line of days. */
+.line { position: relative; height: 40px; margin: 4px 2px 5px; }
+.line i { position: absolute; top: 15px; height: 9px; }
+.line::before { content: ""; position: absolute; inset: 19px 0 auto; height: 1px; background: var(--line-2); }
+.line .waiting { border: 1px solid var(--ink-3); background: var(--bg-1); }
+.line .moving { background: var(--ink-3); }
+.line .window { background: color-mix(in srgb, var(--current) 45%, transparent); }
+.line .need { top: 11px; width: 2px; height: 17px; background: var(--ink-1); }
+.line b { position: absolute; bottom: 0; color: var(--ink-3); font: var(--t-caption); white-space: nowrap; }
+.line .top { top: 0; bottom: auto; color: var(--ink-1); transform: translateX(-50%); }
+.line .last { color: var(--ink-1); transform: translateX(-100%); }
+
+/* The month on file, what this volume adds, and the busiest month. */
+.carried { margin: 5px 0 6px; }
+.carried > span { position: relative; display: block; height: 9px; margin-bottom: 5px; background: var(--bg-3); }
+.carried i { position: absolute; top: 0; height: 9px; }
+.carried .now { left: 0; background: var(--ink-3); }
+.carried .more { background: var(--current); }
+.carried .need { top: -3px; width: 2px; height: 15px; background: var(--ink-1); }
+.carried small { color: var(--ink-3); font: var(--t-caption); }

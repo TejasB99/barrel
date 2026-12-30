@@ -1,0 +1,5 @@
+.mark { flex: none; }
+.normal { color: var(--ok); }
+.partial { color: var(--partial); }
+.shutdown { color: var(--down); }
+.unknown { color: var(--unknown); }

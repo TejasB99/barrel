@@ -1,0 +1,60 @@
+/* The network tab. Its frame, the row of rules and the bars are those of supply.module.css, and the parts of one movement those of trip.module.css. */
+.fits { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+.why { display: block; overflow: hidden; color: var(--ink-3); text-overflow: ellipsis; }
+
+/* Why the month cost more. The amounts stand in one column, so that the parts of the gap can be added up. */
+.reasons { flex: 1; min-height: 0; padding: 8px 10px 10px; overflow: auto; color: var(--ink-2); font: var(--t-table); }
+.reasons p { max-width: 760px; margin-bottom: 4px; color: var(--ink-1); }
+.reasons dl { margin: 0; }
+.reasons dl > div { display: grid; grid-template-columns: 172px 44px minmax(0, 1fr); gap: 0 12px; padding: 5px 0; border-top: 1px solid var(--line-1); }
+.reasons dt { color: var(--ink-1); }
+.reasons dd { margin: 0; text-wrap: pretty; }
+.reasons .amount { color: var(--ink-3); text-align: right; }
+.reasons .counts :is(dt, .amount) { font-weight: 600; }
+.reasons .counts .amount { color: var(--ink-1); }
+
+/* The worth of one more barrel in one region. */
+.worth { display: flex; align-items: flex-start; gap: 16px; padding: 9px 10px 8px; }
+.worth > div { display: flex; flex: none; flex-direction: column; color: var(--ink-3); font: var(--t-table); }
+.worth p { padding-top: 3px; color: var(--ink-1); font: var(--t-table); text-wrap: pretty; }
+.beside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line-1); font: var(--t-table); }
+.beside > div { padding: 5px 10px 6px; }
+.beside > div + div { border-left: 1px solid var(--line-1); }
+.beside dt { color: var(--ink-3); font: var(--t-caption); }
+.beside dd { margin: 0; color: var(--ink-1); }
+.list { width: 100%; border-collapse: collapse; font: var(--t-table); }
+.list :is(th, td) { height: 22px; padding: 0 0 0 10px; border-bottom: 1px solid var(--line-1); color: var(--ink-2); font-weight: 400; text-align: right; white-space: nowrap; }
+.list :is(th, td):first-child { width: 99%; padding-left: 0; text-align: left; }
+.list thead th { color: var(--ink-3); font: var(--t-caption); }
+.list td { color: var(--ink-1); }
+.list small { color: var(--ink-3); font: inherit; }
+
+/* What moved, what the model would move, and the room it has. */
+.scale { position: relative; height: 9px; margin: 6px 0 5px; background: var(--bg-3); }
+.scale i { position: absolute; top: 0; height: 9px; }
+.scale .moved { left: 0; background: var(--ink-3); }
+.scale .model { top: 3px; left: 0; height: 3px; background: var(--current); }
+.scale .least, .scale .most { top: -3px; width: 2px; height: 15px; background: var(--ink-1); }
+.scale .least { opacity: 0.6; }
+.marks { display: flex; flex-wrap: wrap; gap: 0 12px; color: var(--ink-3); font: var(--t-caption); }
+.marks span { display: inline-flex; align-items: center; gap: 5px; }
+.marks i { width: 12px; height: 9px; }
+.marks .moved { background: var(--ink-3); }
+.marks .model { height: 3px; background: var(--current); }
+.marks .most { width: 2px; background: var(--ink-1); }
+
+.map { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.ramp { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-2); }
+.ramp span { display: inline-flex; gap: 1px; }
+.ramp i { width: 16px; height: 8px; }
+
+.method h3 { margin: 12px 0 4px; color: var(--ink-1); font: 600 13px/18px var(--font); }
+.method h3:first-child { margin-top: 0; }
+.method ul { margin: 0; padding: 0; list-style: none; }
+.method li { padding: 3px 0; }
+.method dl { margin: 0; }
+.method dl > div { display: grid; grid-template-columns: 190px 1fr; gap: 12px; padding: 4px 0; border-top: 1px solid var(--line-1); }
+.method dt { color: var(--ink-1); }
+.method dd { margin: 0; }
+.method a { color: var(--ink-1); }
+.method small { color: var(--ink-3); font: inherit; }

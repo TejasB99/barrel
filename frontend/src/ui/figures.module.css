@@ -1,0 +1,18 @@
+/* Figures. A dotted underline says that a number can explain itself. */
+.num { white-space: nowrap; color: inherit; }
+button.num { display: inline; text-underline-offset: 3px; }
+button.num:hover { color: var(--ink-1); text-decoration: underline dotted var(--ink-3) 1px; }
+.missing { color: var(--ink-3); }
+.unit { margin-left: 3px; color: var(--ink-3); font-weight: 400; }
+.up { color: var(--above); }
+.down { color: var(--below); }
+button.up:hover { color: var(--above); }
+button.down:hover { color: var(--below); }
+.flat { color: var(--ink-3); }
+.lead { font: var(--t-lead); color: var(--ink-1); }
+.lead .unit { font: var(--t-body); }
+
+.tag { display: inline-block; flex: none; width: 14px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--ink-3); font: 500 10px/12px var(--font); text-align: center; }
+.FORECAST, .ESTIMATED { border-style: dashed; }
+.FORECAST { color: var(--forecast); }
+.SCENARIO { color: var(--scenario); }

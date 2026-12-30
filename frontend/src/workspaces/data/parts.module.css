@@ -1,0 +1,8 @@
+.dot { display: inline-block; flex: none; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--line-2); vertical-align: 1px; }
+.dot[data-mark="ok"] { background: var(--ok); }
+.dot[data-mark="partial"] { background: var(--partial); }
+.dot[data-mark="down"] { background: var(--down); }
+.fitted { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+.fitted > * { flex: 0 1 auto; }
+.out { overflow-wrap: anywhere; }
+.out svg { display: inline-block; margin: 0 2px 0 4px; color: var(--ink-3); vertical-align: -1px; }

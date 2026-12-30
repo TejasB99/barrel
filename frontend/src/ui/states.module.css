@@ -1,0 +1,13 @@
+/* What a panel shows when it has no data, is waiting for it, or could not get it. */
+.skeleton { display: flex; flex-direction: column; gap: 12px; padding: 10px; animation: wait 1.4s ease-in-out infinite alternate; }
+.skeleton span { display: block; height: 10px; background: var(--bg-3); border-radius: 1px; }
+@keyframes wait { from { opacity: 0.75; } to { opacity: 0.35; } }
+
+.note { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; max-width: 460px; height: 100%; min-height: 72px; margin: 0 auto; padding: 16px; color: var(--ink-2); font: var(--t-body); }
+.note strong { display: block; margin-bottom: 2px; color: var(--ink-1); font-weight: 600; }
+.note.inline { max-width: none; min-height: 0; height: auto; padding: 10px; }
+.actions { display: flex; gap: 8px; }
+.see { white-space: nowrap; }
+.see svg { display: inline; margin-left: 3px; vertical-align: -1px; }
+
+.dim { opacity: 0.55; transition: opacity var(--fast) 80ms; }

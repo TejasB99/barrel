@@ -1,0 +1,136 @@
+{
+ "models": [
+  {
+   "stage": "forecasts",
+   "name": "forward/balance",
+   "first": "balance-20261230T135408Z",
+   "second": "balance-20261230T102527Z",
+   "figures": 4188476,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "forecasts",
+   "name": "weekly/exports",
+   "first": "exports-20261230T121134Z",
+   "second": "exports-20261230T102302Z",
+   "figures": 361963,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "forecasts",
+   "name": "weekly/imports",
+   "first": "imports-20261230T120856Z",
+   "second": "imports-20261230T102030Z",
+   "figures": 1410430,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "forecasts",
+   "name": "weekly/product_supplied",
+   "first": "product_supplied-20261230T115727Z",
+   "second": "product_supplied-20261230T100859Z",
+   "figures": 614649,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "forecasts",
+   "name": "weekly/production",
+   "first": "production-20261230T120331Z",
+   "second": "production-20261230T101448Z",
+   "figures": 1410593,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "forecasts",
+   "name": "weekly/refinery_inputs",
+   "first": "refinery_inputs-20261230T121524Z",
+   "second": "refinery_inputs-20261230T100606Z",
+   "figures": 755934,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "forecasts",
+   "name": "weekly/stocks",
+   "first": "stocks-20261230T115414Z",
+   "second": "stocks-20261230T095725Z",
+   "figures": 1560100,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "forecasts",
+   "name": "weekly/utilization",
+   "first": "utilization-20261230T121737Z",
+   "second": "utilization-20261230T100147Z",
+   "figures": 796845,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:55:08+00:00"
+  },
+  {
+   "stage": "nowcast",
+   "name": "nowcast/stocks",
+   "first": "stocks-20261230T123148Z",
+   "second": "stocks-20261230T094331Z",
+   "figures": 418438,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T12:40:53+00:00"
+  },
+  {
+   "stage": "nowcast",
+   "name": "nowcast/utilization",
+   "first": "utilization-20261230T123307Z",
+   "second": "utilization-20261230T094427Z",
+   "figures": 221815,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T12:40:53+00:00"
+  },
+  {
+   "stage": "fairvalue",
+   "name": "fairvalue",
+   "first": "2026-12-30T13:21:58+00:00",
+   "second": "2026-12-30T09:48:05+00:00",
+   "figures": 34871,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:22:57+00:00"
+  },
+  {
+   "stage": "signals",
+   "name": "signals",
+   "first": "2026-12-30T03:34:00+00:00",
+   "second": "2026-12-30T12:58:53+00:00",
+   "figures": 370031,
+   "different": 0,
+   "largest": 0.0,
+   "note": "",
+   "at": "2026-12-30T13:03:15+00:00"
+  }
+ ]
+}

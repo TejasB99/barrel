@@ -1,0 +1,18 @@
+{
+  "title": "What renewable fuel credits (RINs) cost for each barrel of gasoline and diesel",
+  "as_of": "2026-12-30",
+  "unit": "$/bbl of gasoline and diesel",
+  "how": "Valero works this cost out each quarter: the average market price of the credits of each class times EPA's quota for that class, added up. Copied by hand from the table \"Average market reference prices and differentials\" of its results.",
+  "second_source": "PBF Energy publishes the same measure as \"effective RIN basket price\". Its figures for the same periods are 3.75, 5.85, 6.14, 6.38, 6.11, 13.78 and 14.36.",
+  "sources_in": "data/reference/refining_process.json, section sources",
+  "periods": [
+    {"first": "2024-01", "last": "2024-12", "value": 3.75, "source_id": "valero_results_2025"},
+    {"first": "2025-01", "last": "2025-12", "value": 5.85, "source_id": "valero_results_2025"},
+    {"first": "2025-04", "last": "2025-06", "value": 6.14, "source_id": "valero_q2_2026"},
+    {"first": "2025-07", "last": "2025-09", "value": 6.38, "source_id": "valero_q3_2026"},
+    {"first": "2025-10", "last": "2025-12", "value": 6.11, "source_id": "valero_results_2025"},
+    {"first": "2026-01", "last": "2026-03", "value": 9.41, "source_id": "valero_q3_2026", "note": "Worked out from the average of the first nine months, $12.51, and the two later quarters."},
+    {"first": "2026-04", "last": "2026-06", "value": 13.78, "source_id": "valero_q2_2026"},
+    {"first": "2026-07", "last": "2026-09", "value": 14.34, "source_id": "valero_q3_2026"}
+  ]
+}

@@ -1,0 +1,44 @@
+/* The market week by week: the date, the map with one figure beside it, and the time control under both. */
+.screen { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.view { flex: 1; min-height: 0; }
+.subject { display: flex; align-items: center; gap: 12px; }
+.subject > span { overflow: hidden; text-overflow: ellipsis; }
+.chooser { flex: none; max-width: 420px; }
+.chooser:focus-visible { outline-offset: -2px; }
+.chooser span { overflow: hidden; text-overflow: ellipsis; }
+.fill { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+.replay { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.main { flex: 1; min-height: 0; }
+.loading { display: flex; flex-direction: column; background: var(--bg-1); }
+.loading p { padding: 12px 10px 4px; color: var(--ink-2); font: var(--t-body); }
+
+/* The week on screen, and what its report said. */
+.moment { display: flex; flex: none; align-items: center; gap: 12px; min-height: 48px; padding: 5px 10px 5px 12px; border-bottom: 1px solid var(--line-1); }
+.dim > :is(.when, .headline) { opacity: 0.55; transition: opacity var(--fast) 80ms; }
+.when { display: flex; flex: none; flex-direction: column; min-width: 232px; margin-right: 8px; }
+.when b { color: var(--ink-1); font: var(--t-lead); font-size: 20px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.when span { color: var(--ink-3); font: var(--t-table); font-variant-numeric: tabular-nums; }
+.headline { flex: 0 1 100ch; min-width: 0; margin-right: auto; color: var(--ink-2); font: var(--t-body); text-wrap: pretty; }
+
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.name + * { flex: none; margin-left: 2px; }
+.value { display: flex; justify-content: flex-end; gap: 5px; }
+.value b { font-weight: 400; }
+.value i { width: 34px; overflow: hidden; color: var(--ink-3); font: var(--t-caption); font-style: normal; line-height: inherit; text-align: left; }
+
+/* An alert says on which side of usual the figure stands. */
+.name[data-direction]::before { content: "\25b2"; display: inline-block; width: 15px; font-size: 8px; vertical-align: 1px; color: var(--above); }
+.name[data-direction="low"]::before { content: "\25bc"; color: var(--below); }
+.name[data-direction="ending"]::before { content: "\25cf"; color: var(--ink-3); }
+
+/* A phone: the parts stand below each other, and the whole screen scrolls. The player stands above the map that it moves. */
+@media (max-width: 760px) {
+  .screen, .replay { height: auto; }
+  .view, .main { flex: none; }
+  .main { order: 1; }
+  .subject { flex-wrap: wrap; gap: 6px 12px; }
+  .moment { flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px; }
+  .when { flex: 1; }
+  .headline { flex: 1 0 100%; order: 3; }
+}

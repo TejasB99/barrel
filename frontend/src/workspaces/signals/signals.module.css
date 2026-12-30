@@ -1,0 +1,166 @@
+.screen { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.view { flex: 1; min-height: 0; }
+.room { height: 100%; }
+/* The tabs, and beside them how old the stored model or test is. The mark appears when it is due again. */
+.top { display: flex; flex: none; }
+.age { flex: 1; min-width: 0; height: 28px; padding: 7px 12px 0; overflow: hidden; border-bottom: 1px solid var(--line-1); color: var(--ink-3); font: var(--t-caption); text-align: right; }
+.age span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.old { color: var(--ink-1); }
+.old span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--below); }
+.scroll { overflow-y: auto; }
+.notes { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.faint { color: var(--ink-3); }
+.fits { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+.between { flex: none; padding: 12px 10px 5px; color: var(--ink-1); font: 600 12px/16px var(--font); }
+.answer { flex: none; padding: 7px 10px; border-bottom: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-body); text-wrap: pretty; }
+.answer b { color: var(--ink-1); font-weight: 600; }
+.plain { border-bottom: 0; }
+.said { color: var(--ink-1); }
+/* A name never breaks, and its band stays beside it. Many underlines in one sentence are noise, so they wait for the pointer. */
+.market { white-space: nowrap; }
+.market button:not(:hover, :focus-visible) { text-decoration-color: transparent; }
+.verdictLine { margin-top: 3px; font: var(--t-table); }
+.chartNote { flex: none; padding: 4px 10px 0; color: var(--ink-3); font: var(--t-caption); text-wrap: pretty; }
+.chartNote b { color: var(--ink-2); font-weight: 400; }
+/* One line each, so that charts beside each other start at the same height. */
+.lines > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Text about one alert, with small tables in it. */
+.reason { display: flex; flex: none; flex-direction: column; gap: 9px; color: var(--ink-2); font: var(--t-table); text-wrap: pretty; }
+.headline { color: var(--ink-1); font: var(--t-body); }
+.spaced { padding: 9px 10px 2px; }
+.reason dl { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 3px 10px; margin: 0; }
+.reason dt { color: var(--ink-3); }
+.reason dd { margin: 0; color: var(--ink-1); }
+.reason dd b { font-weight: 600; }
+.reason table { width: 100%; border-spacing: 0; }
+.reason :is(caption, .caption) { padding-bottom: 3px; color: var(--ink-1); font: 600 12px/16px var(--font); text-align: left; }
+.reason :is(th, td) { height: 21px; padding: 2px 0 2px 10px; border-top: 1px solid var(--line-1); font-weight: 400; text-align: right; }
+.reason :is(th, td):first-child { padding-left: 0; text-align: left; }
+.reason td { color: var(--ink-1); }
+.reason thead th { border-top: 0; color: var(--ink-3); }
+/* What followed, by weeks after, with the result of the replay through history. */
+.followed { flex: none; width: 100%; border-spacing: 0; color: var(--ink-1); font: var(--t-table); font-variant-numeric: tabular-nums; }
+.followed :is(th, td) { width: 13%; height: 20px; padding: 1px 8px; border-top: 1px solid var(--line-1); font-weight: 400; text-align: right; white-space: nowrap; }
+.followed :is(th, td):first-child { width: auto; padding-left: 10px; color: var(--ink-2); text-align: left; }
+.followed thead th { background: var(--bg-2); color: var(--ink-2); }
+.fold { flex: none; }
+.better { background: color-mix(in srgb, var(--dev-7) 30%, var(--bg-1)); }
+.worse { background: color-mix(in srgb, var(--dev-1) 34%, var(--bg-1)); }
+.used :is(th, td) { color: var(--ink-1); font-weight: 600; }
+.small { color: var(--ink-3); font: var(--t-caption); }
+/* Text and tables that scroll as one, so none squeezes the others. */
+.whole { flex: 1; min-height: 0; overflow-y: auto; }
+/* A chart under the text takes the room that is left, and at least enough to be read. */
+.stack { display: flex; flex-direction: column; }
+.stack > :last-child { flex: 1 0 116px; }
+
+/* How far an alert stands from normal, in a column of the table. */
+.scale, .distance { position: relative; display: block; }
+.scale { height: 16px; }
+.distance { height: 23px; }
+:is(.scale, .distance) > i { position: absolute; font-style: normal; }
+.scale > i { color: var(--ink-3); font: var(--t-caption); line-height: 16px; transform: translateX(-50%); }
+.calm { top: 0; bottom: 0; background: var(--bg-3); }
+tr[aria-selected="true"] .calm { background: var(--line-2); }
+.normal { top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--ink-3); opacity: 0.7; }
+.back { top: 11px; height: 1px; background: var(--ink-3); }
+.peak { top: 7px; bottom: 7px; width: 1px; margin-left: -0.5px; background: var(--ink-2); }
+.point { top: 8px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; }
+.point.step { border-radius: 0; }
+.point.low { background: var(--below); }
+.point.high { background: var(--above); }
+.point.calmer { background: var(--ink-3); }
+/* Farther out than the scale goes: an arrow that points on. */
+.point:is(.offLow, .offHigh) { width: 0; height: 0; margin: 0; border: 4px solid transparent; border-radius: 0; background: none; }
+.point.offLow { margin-left: -7px; border-right: 6px solid var(--below); }
+.point.offHigh { margin-left: -1px; border-left: 6px solid var(--above); }
+.loud { color: var(--ink-2); }
+
+/* The matrix. Every cell is a market: the band is the fill, and the last year is the line. */
+.bands { display: flex; flex: none; gap: 1px; margin: 0; padding: 8px 10px 0; list-style: none; font: var(--t-caption); }
+.bands li { flex: 1 1 0; min-width: 0; padding: 2px 6px; overflow: hidden; white-space: nowrap; }
+.bands span { margin-right: 6px; opacity: 0.75; }
+.key { flex: none; padding: 5px 10px 6px; color: var(--ink-3); font: var(--t-caption); }
+.matrixRoom { flex: 1; min-height: 0; overflow: auto; }
+.matrix { display: grid; gap: 1px; min-height: 100%; background: var(--bg-1); }
+.matrixRow { display: contents; }
+.corner, .product, .region { background: var(--bg-1); color: var(--ink-2); font: var(--t-table); }
+.corner, .product { position: sticky; top: 0; z-index: 2; background: var(--bg-2); }
+.product { padding: 4px 8px; text-align: right; }
+.region { display: flex; align-items: center; padding: 0 8px 0 10px; }
+.region small { display: block; color: var(--ink-3); font: var(--t-caption); }
+.inside { padding-left: 22px; }
+.pointed { background: var(--bg-2); color: var(--ink-1); }
+.product.here, .region.here { color: var(--ink-1); font-weight: 600; }
+.cell { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 4px 8px; overflow: hidden; text-align: left; }
+.cell:hover::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / 0.05); }
+.cell:focus-visible { z-index: 1; outline: 2px solid var(--accent); outline-offset: -2px; }
+.chosen { box-shadow: inset 0 0 0 2px var(--accent); }
+.blank { align-items: flex-end; color: var(--ink-3); font: var(--t-table); }
+.score { display: flex; align-items: baseline; justify-content: space-between; }
+.score b { font: 600 13px/18px var(--font); }
+.score small { font: var(--t-caption); opacity: 0.85; }
+/* What counts most in a market, where a cell has room for it. */
+.lead { display: flex; justify-content: space-between; gap: 6px; overflow: hidden; font: var(--t-caption); white-space: nowrap; opacity: 0.85; }
+.year { display: flex; gap: 2px; opacity: 0.85; }
+.year svg { flex: none; }
+
+/* The parts of the score. */
+.verdict { display: flex; flex: none; align-items: baseline; gap: 12px; padding: 7px 10px 8px; border-bottom: 1px solid var(--line-1); color: var(--ink-1); font: var(--t-body); }
+.moves { display: flex; flex-wrap: wrap; gap: 0 16px; color: var(--ink-2); font: var(--t-table); }
+.moves b { color: var(--ink-1); font-weight: 400; }
+.moves small { margin-left: 5px; color: var(--ink-3); font: var(--t-caption); }
+/* Fixed columns, so that a long sentence under a part never takes the room of the bars. */
+.parts { width: 100%; table-layout: fixed; border-spacing: 0; font: var(--t-table); }
+.parts :is(th, td) { padding: 3px 0 0 10px; font-weight: 400; text-align: right; vertical-align: top; white-space: nowrap; }
+.parts :is(th, td):first-child { text-align: left; }
+.parts tbody th { white-space: normal; }
+.parts tr:not(.why) > :last-child { padding-right: 10px; }
+.parts thead th { height: 24px; border-bottom: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink-2); }
+.parts tbody + tbody tr:first-child > * { border-top: 1px solid var(--line-1); }
+.parts [rowspan] { vertical-align: middle; padding-top: 0; }
+.parts .why td { padding: 0 0 3px 10px; color: var(--ink-3); font: var(--t-caption); text-align: left; white-space: normal; text-wrap: pretty; }
+.absent { color: var(--ink-3); }
+.parts .across td { padding-right: 10px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 34px; align-items: center; height: 20px; }
+.bar > span { position: relative; height: 100%; }
+.bar > span::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--line-2); }
+.bar i { position: absolute; top: 5px; height: 10px; }
+.problem { padding: 4px 10px 6px; color: var(--below); font: var(--t-table); }
+
+/* One scale from 0 to 100 for everything that says how firm the score is. */
+.saying { flex: none; padding: 6px 10px 4px; color: var(--ink-2); font: var(--t-table); }
+.ruler { flex: none; padding: 0 10px 6px; color: var(--ink-2); font: var(--t-table); }
+.rulerRow { display: grid; grid-template-columns: 148px minmax(0, 1fr) 44px 30px; gap: 8px; align-items: center; width: 100%; min-height: 20px; text-align: right; }
+.rulerRow > :first-child { text-align: left; }
+.wide { grid-column: 3 / 5; white-space: nowrap; }
+button.rulerRow:hover { background: var(--bg-2); color: var(--ink-1); }
+.offer { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+button.rulerRow:hover .offer { text-decoration-color: currentColor; }
+.track { position: relative; display: block; align-self: stretch; }
+.track > i { position: absolute; }
+.counts { display: flex; align-items: flex-end; gap: 1px; height: 30px; }
+.counts > i { position: static; flex: 1; background: var(--line-2); }
+.counts > .now { position: absolute; flex: none; background: var(--current); }
+.now { top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--current); }
+.span { top: 7px; height: 6px; background: var(--ink-3); }
+.link { top: 9.5px; height: 1px; background: var(--ink-3); }
+.dot { top: 6.5px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--ink-1); }
+.axis { color: var(--ink-3); font: var(--t-caption); }
+.axis .track { height: 16px; }
+.axis .track > span { position: absolute; top: 2px; border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); padding-left: 4px; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A phone: one panel below the other, and the whole screen scrolls. */
+@media (max-width: 760px) {
+  .screen, .room { height: auto; }
+  .view { flex: none; }
+  .top { flex-direction: column; }
+  .age { height: auto; padding: 5px 10px; text-align: left; }
+  .age span { white-space: normal; }
+  .scroll { overflow: visible; }
+  .long.long.long { height: auto; }
+  .high.high.high { height: 540px; }
+  .fits { max-height: 480px; }
+  .matrixRoom { flex: none; height: 424px; }
+}

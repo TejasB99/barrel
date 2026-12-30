@@ -1,0 +1,75 @@
+/* The one time control: buttons, weeks with their events, and the news of the week on screen. */
+.strip { display: flex; flex: none; flex-direction: column; border-top: 1px solid var(--line-1); background: var(--bg-1); }
+.strip:focus-visible { outline-offset: -2px; }
+.controls { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 6px; }
+.play { display: inline-flex; align-items: center; gap: 5px; width: 72px; height: 24px; padding: 0 9px 0 7px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-1); font: var(--t-table); transition: background var(--fast), border-color var(--fast); }
+.play:hover:not(:disabled) { border-color: var(--ink-3); background: var(--bg-3); }
+.play:disabled { color: var(--ink-3); }
+.controls > [role="radiogroup"] { margin-left: 8px; }
+.unit { margin: 0 8px 0 2px; color: var(--ink-3); font: var(--t-caption); }
+.count { min-width: 86px; margin-left: auto; color: var(--ink-3); font: var(--t-table); font-variant-numeric: tabular-nums; text-align: right; }
+
+.track { position: relative; flex: none; margin: 0 6px; }
+.track svg { position: absolute; inset: 0; pointer-events: none; }
+.track text { fill: var(--ink-3); font: var(--t-caption); }
+.track [data-year="true"] text { fill: var(--ink-1); }
+.rule, .tick { fill: none; stroke: var(--line-2); }
+.past { fill: var(--ink-3); }
+/* The whole strip is a slider. The marks lie above it, so a click on an event goes to its week. */
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: pointer; }
+.track input::-webkit-slider-thumb { appearance: none; width: 24px; height: 100%; }
+.track input::-webkit-slider-runnable-track { height: 100%; }
+.track input::-moz-range-thumb { width: 24px; height: 100%; border: 0; opacity: 0; }
+.track input:focus-visible { outline-offset: -2px; }
+.now { position: absolute; top: 0; bottom: 20px; left: 0; width: 1px; margin-left: -0.5px; background: var(--accent); pointer-events: none; will-change: transform; }
+.now::after { content: ""; position: absolute; bottom: -4px; left: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+
+.mark { position: absolute; display: flex; align-items: center; height: 15px; padding: 0 0 0 7px; color: var(--ink-2); font: var(--t-caption); text-align: left; white-space: nowrap; }
+/* The name covers the line of the week on screen. How long the event lasted is a thin line under it. */
+.mark::before { content: ""; position: absolute; inset: auto auto 0 0; width: var(--span); height: 2px; background: var(--ink-3); opacity: 0.7; }
+.mark::after { content: ""; position: absolute; inset: 1px auto 0 0; width: 3px; background: var(--ink-3); }
+.mark span { overflow: hidden; margin-left: -3px; padding: 0 3px; background: var(--bg-1); text-overflow: ellipsis; }
+/* No room for a name: a short mark on the axis, with a target that a pointer can hit. */
+.mark[data-bare="true"] { height: 17px; padding: 0; }
+.mark[data-bare="true"]::before { display: none; }
+.mark[data-bare="true"]::after { inset: 0 auto auto 0; height: 9px; }
+.mark:hover { color: var(--ink-1); }
+.mark:hover::after { background: var(--ink-1); }
+.mark[data-case="true"] { color: var(--ink-1); }
+.mark[data-case="true"]::after { background: var(--below); }
+.mark[data-later="true"] { color: var(--ink-3); }
+.mark[data-later="true"]:hover { color: var(--ink-1); }
+
+.news { display: flex; align-items: flex-start; gap: 10px; height: 44px; padding: 4px 10px 3px 12px; border-top: 1px solid var(--line-1); color: var(--ink-3); font: var(--t-table); line-height: 18px; }
+.news > ul { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.news li { display: flex; gap: 10px; min-width: 0; }
+.news b { flex: none; width: 142px; font-weight: 400; }
+.news [data-fresh="true"] b { color: var(--ink-1); font-weight: 600; }
+.news [data-fresh="true"] :is(p, time) { color: var(--ink-1); }
+.news em, .all em { color: var(--ink-3); font-style: normal; }
+.news time { flex: none; min-width: 64px; font-variant-numeric: tabular-nums; }
+.news p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.news li > :is(a, span) { flex: none; height: 18px; margin-left: 2px; color: var(--ink-3); }
+.news > button { flex: none; margin: -1px 0; }
+
+.all { width: 560px; max-height: 420px; padding: 10px 12px; font: var(--t-table); }
+.all h3 { margin-bottom: 6px; color: var(--ink-1); font: 600 13px/18px var(--font); }
+.all ul { margin: 0; padding: 0; list-style: none; }
+.all li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 0 8px; padding: 6px 0; border-top: 1px solid var(--line-1); }
+.all time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.all p { color: var(--ink-1); text-wrap: pretty; }
+.all h4 { grid-column: 1 / -1; margin: 2px 0 4px; color: var(--ink-1); font: 600 12px/16px var(--font); }
+.all li > :is(a, span) { height: 16px; color: var(--ink-3); }
+
+.note { padding: 3px 12px 4px; border-top: 1px solid var(--line-1); color: var(--ink-3); font: var(--t-caption); }
+
+@media (max-width: 760px) {
+  .controls { flex-wrap: wrap; height: auto; padding: 6px 8px; }
+  .news { height: auto; padding: 6px 10px; }
+  .news li { flex-wrap: wrap; gap: 0 8px; padding: 3px 0; }
+  .news b { width: 100%; }
+  .news b:empty { display: none; }
+  .news time { min-width: 0; }
+  .news p { flex: 1 0 100%; order: 3; white-space: normal; }
+  .all { width: min(560px, 94vw); }
+}

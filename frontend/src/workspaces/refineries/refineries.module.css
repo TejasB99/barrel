@@ -1,0 +1,14 @@
+/* The frame: tabs, then the view of the open tab. */
+.page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.view { flex: 1; min-height: 0; }
+.stack { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--line-1); }
+.stack > * { margin-bottom: 1px; }
+.stack > :last-child { flex: 1; min-height: 0; margin-bottom: 0; }
+.plant { display: flex; align-items: center; gap: 8px; color: var(--ink-3); font: var(--t-table); }
+
+/* On a phone the screen scrolls, and its parts stand below each other. */
+@media (max-width: 760px) {
+  .page, .stack { height: auto; }
+  .view, .stack > :last-child { flex: none; }
+  .plant { flex-wrap: wrap; }
+}

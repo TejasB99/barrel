@@ -1,0 +1,192 @@
+# Brings a finished site to its address. update-data.yml and deploy.yml call this; nobody starts it by hand.
+# docs/OPERATIONS.md explains the whole.
+#
+# Each job has only the rights that it needs. The job that may write to the repository installs no packages, and the job
+# that holds the key of Cloudflare may not write to the repository.
+name: Publish the site
+
+on:
+  workflow_call:
+    inputs:
+      new:
+        description: "true: the parcel of this run. false: the site of the newest release, once more"
+        type: boolean
+        required: true
+      home:
+        description: "cloudflare, github or none"
+        type: string
+        required: true
+      base:
+        description: "The folder of the address, such as /barrel/"
+        type: string
+        required: true
+      address:
+        description: "The address of the site, if it is known"
+        type: string
+        default: ""
+      checked:
+        description: "When EIA was asked last, for a site that is shown once more"
+        type: string
+        default: ""
+      failed-step:
+        description: "What failed in this run, for the page"
+        type: string
+        default: ""
+      failed-reason:
+        type: string
+        default: ""
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: false
+      CLOUDFLARE_ACCOUNT_ID:
+        required: false
+    outputs:
+      step:
+        value: ${{ jobs.record.outputs.step || jobs.pages.outputs.step || jobs.cloudflare.outputs.step }}
+      reason:
+        value: ${{ jobs.record.outputs.reason || jobs.pages.outputs.reason || jobs.cloudflare.outputs.reason }}
+
+permissions: {}
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  # The new records go into the repository first, then the release is made. A run that another run has overtaken stops here.
+  record:
+    name: Keep the records and the release
+    if: ${{ inputs.new }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    permissions:
+      contents: write
+    outputs:
+      go: ${{ steps.record.outputs.go }}
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: parcel
+          path: output/update/parcel
+      - name: Commit the records and make the release
+        id: record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/site/update.py record
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  pages:
+    name: GitHub Pages
+    needs: record
+    if: ${{ !failure() && !cancelled() && inputs.home == 'github' && (!inputs.new || needs.record.outputs.go == 'true') }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.new
+        with:
+          name: parcel
+          path: output/update/parcel
+      - name: Get the new site
+        if: inputs.new
+        run: python3 tools/site/update.py take --parcel output/update/parcel
+      - name: Get the site of the newest release and change its dates
+        if: ${{ !inputs.new }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ inputs.base }}
+          CHECKED: ${{ inputs.checked }}
+          FAILED_STEP: ${{ inputs.failed-step }}
+          FAILED_REASON: ${{ inputs.failed-reason }}
+        run: |
+          python3 tools/site/update.py take --base "$BASE"
+          python3 tools/site/update.py status --checked "$CHECKED" --failed-step "$FAILED_STEP" --failed-reason "$FAILED_REASON"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: output/site
+      - name: Publish on GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Look at the published site
+        env:
+          ADDRESS: ${{ steps.deploy.outputs.page_url }}
+        run: python3 tools/site/update.py live --address "$ADDRESS" --minutes 6
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  cloudflare:
+    name: Cloudflare
+    needs: record
+    if: ${{ !failure() && !cancelled() && inputs.home == 'cloudflare' && (!inputs.new || needs.record.outputs.go == 'true') }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    permissions:
+      contents: read
+    outputs:
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.new
+        with:
+          name: parcel
+          path: output/update/parcel
+      - name: Get the new site
+        if: inputs.new
+        run: python3 tools/site/update.py take --parcel output/update/parcel
+      - name: Get the site of the newest release and change its dates
+        if: ${{ !inputs.new }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ inputs.base }}
+          CHECKED: ${{ inputs.checked }}
+          FAILED_STEP: ${{ inputs.failed-step }}
+          FAILED_REASON: ${{ inputs.failed-reason }}
+        run: |
+          python3 tools/site/update.py take --base "$BASE"
+          python3 tools/site/update.py status --checked "$CHECKED" --failed-step "$FAILED_STEP" --failed-reason "$FAILED_REASON"
+      # The lock file names every package with its fingerprint, and no package may run a program while it is installed.
+      - name: Install Cloudflare's program
+        run: python3 tools/site/update.py run --folder tools/site/wrangler "Install Cloudflare's program" -- npm ci --ignore-scripts --no-audit --no-fund
+      - name: Publish at Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_SEND_ERROR_REPORTS: "false"
+          WRANGLER_HIDE_BANNER: "true"
+          WRANGLER_OUTPUT_FILE_PATH: ${{ github.workspace }}/output/update/wrangler.ndjson
+        run: python3 tools/site/update.py run "Publish at Cloudflare" -- node tools/site/wrangler/node_modules/wrangler/bin/wrangler.js deploy --config wrangler.jsonc
+      - name: Look at the published site
+        env:
+          ADDRESS: ${{ inputs.address }}
+        run: python3 tools/site/update.py live --address "$ADDRESS" --deployed output/update/wrangler.ndjson --minutes 6
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why

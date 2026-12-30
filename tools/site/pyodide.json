@@ -1,0 +1,23 @@
+{
+  "about": [
+    "The Python that runs in the reader's browser, and the packages that go with it. tools/site/engine.py reads this file.",
+    "Pyodide comes from npm, and the fingerprint below proves that it is the same file each time. It holds the list of the packages that its makers built for it, with a fingerprint for each one. So one fingerprint here covers everything.",
+    "To move to a newer Pyodide: change the version and the fingerprint (npm view pyodide@VERSION dist.integrity), run tools/site/engine.py and then tools/site/engine_test.py."
+  ],
+  "version": "314.0.8",
+  "npm": "https://registry.npmjs.org/pyodide/-/pyodide-314.0.8.tgz",
+  "integrity": "sha512-74Wq1kXOC+CCEzAfxuRAO701nAcCMLjf8NrwvWpu8S41dVMXwXmLQ05dYB+F4e46AdnGo0oq7YHSVUpHsoarLQ==",
+  "wheels": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
+  "start": ["numpy", "pandas", "python-dateutil", "six", "tzdata", "pydantic", "pydantic-core", "typing-extensions", "annotated-types", "typing-inspection", "annotated-doc", "anyio", "sniffio", "idna", "starlette", "fastapi"],
+  "later": { "scipy": ["scipy"], "shapely": ["shapely"] },
+  "without_a_wheel": [
+    { "name": "Pyodide", "version": "314.0.8", "licence": "MPL-2.0", "url": "https://github.com/pyodide/pyodide", "text": "https://cdn.jsdelivr.net/gh/pyodide/pyodide@314.0.8/LICENSE", "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5" },
+    { "name": "Python", "version": "3.14.2", "licence": "PSF-2.0", "url": "https://www.python.org", "text": "https://cdn.jsdelivr.net/gh/python/cpython@v3.14.2/LICENSE", "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231" },
+    { "name": "expat, libffi, libmpdec, mimalloc and zlib (inside Python)", "version": "3.14.2", "licence": "MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND Zlib", "url": "https://docs.python.org/3.14/license.html", "text": "https://cdn.jsdelivr.net/gh/python/cpython@v3.14.2/Doc/license.rst", "sha256": "c695d550b135e53e38807e76496d1db17d22c40e461d1f3f354c86188d3305dd" },
+    { "name": "Zstandard (inside Python)", "version": "1.5.7", "licence": "BSD-3-Clause", "url": "https://github.com/facebook/zstd", "text": "https://cdn.jsdelivr.net/gh/facebook/zstd@v1.5.7/LICENSE", "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8" },
+    { "name": "Emscripten (inside Pyodide)", "version": "5.0.3", "licence": "MIT", "url": "https://github.com/emscripten-core/emscripten", "text": "https://cdn.jsdelivr.net/gh/emscripten-core/emscripten@5.0.3/LICENSE", "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86" },
+    { "name": "musl (inside Pyodide)", "version": "1.2.5", "licence": "MIT", "url": "https://musl.libc.org", "text": "https://cdn.jsdelivr.net/gh/emscripten-core/emscripten@5.0.3/system/lib/libc/musl/COPYRIGHT", "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af" },
+    { "name": "OpenBLAS (inside SciPy)", "version": "0.3.31", "licence": "BSD-3-Clause", "url": "https://github.com/OpenMathLib/OpenBLAS", "text": "https://cdn.jsdelivr.net/gh/OpenMathLib/OpenBLAS@v0.3.31/LICENSE", "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff" },
+    { "name": "GEOS (inside Shapely)", "version": "3.12.1", "licence": "LGPL-2.1-or-later", "url": "https://github.com/libgeos/geos", "text": "https://cdn.jsdelivr.net/gh/libgeos/geos@3.12.1/COPYING", "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551" }
+  ]
+}

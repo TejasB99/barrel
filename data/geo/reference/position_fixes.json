@@ -1,0 +1,19 @@
+{
+ "about": "Points in EIA's map files that are plainly wrong, and where the build puts them instead. Found by measuring how far each site lies from the town it is named after (USGS place names). use says where the new position comes from: bts (the same company's terminal in the same town, in the Bureau of Transportation Statistics list, record bts_name), swap (two records with each other's position), lon (EIA's own longitude with one digit corrected) or town (the town centre).",
+ "checked": "2026-12-29",
+ "fixes": [
+  {"layer": "product_terminals", "id": 86, "site": "COLD BAY", "use": "bts", "bts_name": "FROSTY FUELS COLD BAY TERMINAL", "why": "EIA's point is in Anchorage, 1,000 km from Cold Bay."},
+  {"layer": "product_terminals", "id": 127, "site": "ALTOONA", "use": "town", "town": "Altoona", "why": "EIA's point is in Williamsport, 143 km from Altoona."},
+  {"layer": "product_terminals", "id": 204, "site": "HEARNE TERMINAL", "use": "lon", "lon": -96.5744, "why": "EIA's longitude is one degree out. Hearne's other terminals lie at the same latitude, one degree west."},
+  {"layer": "product_terminals", "id": 427, "site": "ANIAK", "use": "town", "town": "Aniak", "why": "EIA's point is in open country, 218 km from Aniak."},
+  {"layer": "product_terminals", "id": 498, "site": "MALVERN", "use": "bts", "bts_name": "MALVERN TERMINAL", "why": "EIA's latitude is 0.4 degrees too far north."},
+  {"layer": "product_terminals", "id": 536, "site": "BREAUX BRIDGE STORAGE", "use": "bts", "bts_name": "BREAUX BRIDGE TERMINAL", "why": "EIA's longitude has two digits swapped, which puts the site 69 km to the east."},
+  {"layer": "product_terminals", "id": 575, "site": "PINE BEND TERMINAL", "use": "lon", "lon": -93.0366, "why": "EIA's longitude puts the site in Wisconsin. The company's Inver Grove Heights terminal, at Pine Bend, has the same latitude and this longitude."},
+  {"layer": "product_terminals", "id": 759, "site": "VENICE", "use": "swap", "with": 761, "why": "EIA's positions for Venice and Belle Chasse are swapped."},
+  {"layer": "product_terminals", "id": 761, "site": "BELLE CHASSE", "use": "swap", "with": 759, "why": "EIA's positions for Venice and Belle Chasse are swapped."},
+  {"layer": "product_terminals", "id": 887, "site": "NEBRASKA CITY", "use": "bts", "bts_city": "NEBRASKA CITY", "why": "EIA's point is near Omaha, 49 km from Nebraska City."},
+  {"layer": "product_terminals", "id": 1124, "site": "YANKTON TERMINAL", "use": "bts", "bts_name": "YANKTON TERMNAL", "why": "EIA's point is 274 km from Yankton."},
+  {"layer": "product_terminals", "id": 1183, "site": "MAXBASS", "use": "town", "town": "Maxbass", "why": "EIA's point is 93 km from Maxbass."},
+  {"layer": "crude_rail_terminals", "site": "Eddystone Rail Facility", "use": "town", "town": "Eddystone", "why": "EIA's point is 48 km from Eddystone."}
+ ]
+}

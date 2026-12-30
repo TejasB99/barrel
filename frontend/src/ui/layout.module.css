@@ -1,0 +1,43 @@
+/* A workspace is a header and a grid of panels. Panels touch; the 1 px gaps between them are the hairlines. */
+.workspace { display: flex; flex-direction: column; height: 100%; min-width: 0; background: var(--bg-1); }
+.header { display: flex; flex: none; align-items: center; gap: 12px; min-height: 36px; padding: 4px 10px 4px 12px; border-bottom: 1px solid var(--line-1); background: var(--bg-1); }
+.header h1 { flex: none; font: var(--t-title); }
+.subtitle { flex: 1; min-width: 0; overflow: hidden; color: var(--ink-3); font: var(--t-body); text-overflow: ellipsis; white-space: nowrap; }
+.tools { display: flex; flex: none; align-items: center; gap: 8px; }
+.body { flex: 1; min-height: 0; min-width: 0; }
+.scroll { overflow: auto; }
+
+.grid { display: grid; gap: 1px; height: 100%; min-width: 0; min-height: 0; background: var(--line-1); }
+.grid > * { min-width: 0; min-height: 0; }
+/* Only the gaps show the colour of the hairlines, also around a note that stands in the grid by itself. */
+:where(.grid > *) { background: var(--bg-1); }
+
+.split { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.split.column { flex-direction: column; }
+.pane { min-width: 0; min-height: 0; overflow: hidden; }
+.pane:last-child { flex: 1 1 0; }
+.pane > * { height: 100%; }
+.divider { position: relative; z-index: 2; flex: none; background: var(--line-1); touch-action: none; }
+.row > .divider { width: 1px; cursor: col-resize; }
+.column > .divider { height: 1px; cursor: row-resize; }
+.divider::after { content: ""; position: absolute; }
+.row > .divider::after { inset: 0 -4px; }
+.column > .divider::after { inset: -4px 0; }
+.divider:hover, .divider[data-dragging="true"] { background: var(--ink-3); }
+.divider:focus-visible { outline-offset: 0; background: var(--accent); }
+
+/* A phone: panes and panels stand one below the other, each with a height of its own, and the whole screen scrolls. */
+@media (max-width: 760px) {
+  .workspace { height: auto; min-height: 100%; }
+  .header { flex-wrap: wrap; gap: 4px 10px; padding: 6px 10px; }
+  .subtitle { flex: 1 0 100%; order: 3; white-space: normal; }
+  .tools { flex: 0 1 auto; flex-wrap: wrap; margin-left: auto; }
+  .body { flex: none; }
+  .scroll { overflow: visible; }
+  .grid { display: flex; flex-direction: column; height: auto; }
+  .grid > * { flex: none; }
+  .split { flex-direction: column; height: auto; }
+  .split > .pane { flex: none !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; overflow: visible; }
+  .pane > * { height: auto; }
+  .divider { display: none; }
+}

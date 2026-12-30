@@ -1,0 +1,31 @@
+/* The map as a part of a screen: the picture, the controls on it, and the time strip under it. */
+.stage { display: flex; flex-direction: column; min-width: 0; height: 100%; min-height: 0; background: var(--bg-0); }
+.frame { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0a1119; isolation: isolate; }
+/* Below everything else in the frame, also below the controls that have no place of their own. */
+.picture { position: absolute; z-index: -1; inset: 0; }
+
+/* Without a position, so that the open panel inside it measures from the frame. */
+.top { display: flex; align-items: flex-start; gap: 6px; margin: 8px; pointer-events: none; }
+.top > * { pointer-events: auto; }
+.space { flex: 1; pointer-events: none; }
+.toggles { display: flex; flex: none; height: 28px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-1); }
+.toggles button { padding: 0 9px; color: var(--ink-2); font: var(--t-table); line-height: 1; white-space: nowrap; }
+.toggles button + button { border-left: 1px solid var(--line-1); }
+.toggles button:hover { background: var(--bg-3); color: var(--ink-1); }
+.toggles button[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent); }
+.toggles button:focus-visible { outline-offset: -1px; }
+.measure button { height: 28px; background: var(--bg-1); }
+
+.panel { position: absolute; z-index: 1; top: 42px; left: 8px; width: 256px; max-height: calc(100% - 50px - var(--foot)); overflow: hidden auto; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-1); }
+.right { position: absolute; z-index: 1; top: 42px; right: 8px; }
+.bottom { position: absolute; z-index: 1; inset: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; }
+.bottom > * { pointer-events: auto; }
+.bottom > footer { align-self: stretch; }
+.corner { display: flex; margin: 0 0 8px 8px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-1); }
+
+/* A map that opens at once needs no message, so this one waits a moment. */
+.loading { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; color: var(--ink-3); font: var(--t-table); pointer-events: none; animation: come 1ms 600ms backwards; }
+@keyframes come { from { opacity: 0; } }
+
+/* On a phone the screen scrolls, so the map has no height to fill. */
+@media (max-width: 760px) { .stage { min-height: min(340px, 60vh); } }

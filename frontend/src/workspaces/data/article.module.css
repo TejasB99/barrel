@@ -1,0 +1,36 @@
+/* A document on screen. Text keeps to a line length that is easy to read; tables take the room they need. */
+.text { color: var(--ink-1); font: var(--t-body); }
+/* Browsers give these two margins of their own. The rule after it sets the distance between all parts. */
+:where(.text) :is(pre, blockquote) { margin: 0; }
+.text > * { max-width: 620px; }
+.text > .wide, .text > pre { max-width: 100%; }
+.text p, .text li { text-wrap: pretty; overflow-wrap: anywhere; }
+.text > * + * { margin-top: 9px; }
+.first { font: var(--t-title); }
+.second { margin-top: 26px !important; padding-top: 13px; border-top: 1px solid var(--line-1); font: var(--t-title); }
+.third { margin-top: 18px !important; font: 600 13px/18px var(--font); }
+.text :is(h2, h3, h4):focus { outline: none; }
+.text strong { font-weight: 600; }
+.text em { font-style: italic; }
+.text code { padding: 0 3px; border-radius: 2px; background: var(--bg-3); font: 11px/16px var(--mono); overflow-wrap: anywhere; }
+.text > pre { width: fit-content; min-width: min(620px, 100%); }
+.text pre { padding: 8px 10px; overflow-x: auto; border: 1px solid var(--line-1); background: var(--bg-0); color: var(--ink-1); }
+.text pre code { padding: 0; background: none; font: 12px/18px var(--mono); overflow-wrap: normal; }
+.text ul, .text ol { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; }
+.text ul { list-style: square; }
+.text ol { padding-left: 20px; list-style: decimal; }
+.text li::marker { color: var(--ink-3); }
+.text li > * + * { margin-top: 4px; }
+.text blockquote { padding-left: 11px; border-left: 2px solid var(--line-2); color: var(--ink-2); }
+.text hr { height: 0; margin-inline: 0; border: 0; border-top: 1px solid var(--line-1); }
+/* A chapter draws its own rule. */
+.text hr:has(+ .second) { display: none; }
+.link { display: inline; color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 2px; }
+.link:hover { text-decoration-color: currentColor; }
+.wide { overflow-x: auto; }
+.wide table { border-spacing: 0; font: var(--t-table); }
+.wide :is(th, td) { max-width: 420px; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line-1); font-weight: 400; text-align: left; vertical-align: top; }
+.wide :is(th, td):last-child { padding-right: 0; }
+.wide thead th { border-bottom-color: var(--line-2); color: var(--ink-2); vertical-align: bottom; }
+.wide [data-align="right"] { padding-left: 10px; text-align: right; white-space: nowrap; }
+.wide [data-align="center"] { text-align: center; }

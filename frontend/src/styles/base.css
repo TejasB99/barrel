@@ -1,0 +1,35 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0; overflow: hidden; background: var(--bg-0); color: var(--ink-2);
+  font: var(--t-body); font-variant-numeric: tabular-nums; font-synthesis: none; text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; font: inherit; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4 { color: var(--ink-1); }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: var(--ink-1); text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+a:hover { text-decoration-color: currentColor; }
+code { font: 11px/16px var(--mono); }
+svg { display: block; flex: none; }
+svg text { font-variant-numeric: tabular-nums; }
+
+:focus { outline: none; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+::selection { background: rgb(224 163 58 / 0.28); }
+* { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+
+/* For text that scrolls: it fades at the lower edge while there is more below. If everything fits, there is nothing to scroll and nothing fades. */
+@property --fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes more-below { from { --fade: 26px; } to { --fade: 0px; } }
+.fades { mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent); animation-name: more-below; animation-duration: auto; animation-timing-function: linear; animation-timeline: scroll(self); }
+
+/* Text for screen readers only. */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+:root[data-motion="off"] :is(*, *::before, *::after) { transition: none !important; animation: none !important; }

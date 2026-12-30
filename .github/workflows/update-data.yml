@@ -1,0 +1,203 @@
+# Keeps the public site up to date: looks at EIA, and if there is something new, refreshes, checks, calculates, builds, tests and
+# publishes. Whatever fails, the site keeps the last good figures. docs/OPERATIONS.md explains the whole.
+name: Update data
+
+on:
+  schedule:
+    # Eastern time, because EIA works by it. GitHub follows the change of the clocks. The odd minutes avoid the rush at each full hour.
+    # Every day: EIA renews its files at 3 p.m. This is also the look that readers see on the page.
+    - cron: "41 17 * * *"
+      timezone: "America/New_York"
+    # The weekly report comes on Wednesday at 10:30, and in holiday weeks at noon or a day or two later. These looks ask the calendar
+    # whether a report is due, so on most days they end after a minute.
+    - cron: "47 10 * * 3-5"
+      timezone: "America/New_York"
+    - cron: "23 11 * * 3-5"
+      timezone: "America/New_York"
+    - cron: "17 12 * * 3-5"
+      timezone: "America/New_York"
+    - cron: "23 13,15 * * 3-5"
+      timezone: "America/New_York"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Refresh even if EIA has nothing new"
+        type: boolean
+        default: false
+      accept:
+        description: "Accept a large change of old figures (only if a run has asked for it)"
+        type: boolean
+        default: false
+  # New models or another list of series change the figures, so they need more than a new page.
+  push:
+    branches: [main]
+    paths:
+      - "data/models/**"
+      - "data/reference/eia_series_map.csv"
+
+permissions: {}
+
+# One run at a time, together with deploy.yml. All others wait in a line. Without "queue: max" only one could wait, and a look at EIA
+# would push out a new program that waits to be published.
+concurrency:
+  group: site
+  cancel-in-progress: false
+  queue: max
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  look:
+    name: Look for new data
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      home: ${{ steps.home.outputs.home }}
+      base: ${{ steps.home.outputs.base }}
+      address: ${{ steps.home.outputs.address }}
+      release: ${{ steps.home.outputs.release }}
+      news: ${{ steps.check.outputs.news }}
+      why: ${{ steps.check.outputs.why }}
+      show: ${{ steps.check.outputs.show }}
+      checked: ${{ steps.check.outputs.checked }}
+      warnings: ${{ steps.check.outputs.warnings }}
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find the address of the site
+        id: home
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
+        run: python3 tools/site/update.py home
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install what a look needs
+        run: python tools/site/update.py run "Install what a look needs" -- python -m pip install --quiet --disable-pip-version-check --constraint requirements.lock.txt httpx numpy pandas
+      - name: Look for new data at EIA
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          BASE: ${{ steps.home.outputs.base }}
+          FORCE: ${{ inputs.force || false }}
+          DAILY: ${{ github.event.schedule == '41 17 * * *' || github.event_name == 'workflow_dispatch' }}
+        run: python tools/site/update.py check --base "$BASE" --force "$FORCE" --daily "$DAILY"
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  refresh:
+    name: Refresh, check and build
+    needs: look
+    if: ${{ needs.look.outputs.news == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      warnings: ${{ steps.site.outputs.warnings }}
+      step: ${{ steps.why.outputs.step }}
+      reason: ${{ steps.why.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      # Weather, Treasury rates and the yearly files seldom change, so a run asks for them only once. All of them are in the public
+      # domain. EIA's petroleum file and its outlook must stay out of this list: they hold market prices that belong to others, and
+      # anybody who opens a pull request can read a cache.
+      - name: Keep the downloads that rarely change
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            data/raw/noaa_cpc
+            data/raw/noaa_ncei
+            data/raw/us_treasury
+            data/raw/eia_refcap
+            data/raw/eia_bulk/SEDS.zip
+            data/raw/eia_bulk/_manifest.json
+          key: downloads-${{ github.run_id }}
+          restore-keys: downloads-
+      - name: Get the last good data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/site/update.py fetch
+      - name: Download and check the new data
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          WHY: ${{ needs.look.outputs.why }}
+        run: python tools/site/update.py refresh --why "$WHY"
+      - name: Update the forecasts and the ledger
+        run: python tools/site/update.py forecast
+      - name: Compare with the last good data
+        env:
+          ACCEPT: ${{ inputs.accept || false }}
+        run: python tools/site/update.py validate --accept "$ACCEPT"
+      - name: Build and test the site
+        id: site
+        uses: ./.github/actions/build-site
+        with:
+          base: ${{ needs.look.outputs.base }}
+          home: ${{ needs.look.outputs.home }}
+          data: output/public-data
+      - name: Say what failed
+        id: why
+        if: failure()
+        run: python3 tools/site/update.py why
+
+  # Three ways lead here: a new site, a run without news that shows when it looked, and a refresh that failed, which the page says.
+  publish:
+    name: Publish
+    needs: [look, refresh]
+    if: >-
+      ${{ !cancelled() && needs.look.result == 'success' && (
+        needs.refresh.result == 'success' ||
+        needs.look.outputs.release != '' && (needs.look.outputs.show == 'true' || needs.refresh.result != 'skipped')) }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
+    with:
+      new: ${{ needs.refresh.result == 'success' }}
+      home: ${{ needs.look.outputs.home }}
+      base: ${{ needs.look.outputs.base }}
+      address: ${{ needs.look.outputs.address }}
+      checked: ${{ needs.look.outputs.checked }}
+      # A refresh that was stopped, for example by its time limit, left no word about the step.
+      failed-step: ${{ needs.refresh.outputs.step || (needs.refresh.result != 'success' && needs.refresh.result != 'skipped' && 'Refresh the data' || '') }}
+      failed-reason: ${{ needs.refresh.outputs.reason }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  report:
+    name: Tell the owner
+    needs: [look, refresh, publish]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open, extend or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 tools/site/notify.py

@@ -1,0 +1,33 @@
+.line { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tagged { display: inline-flex; align-items: center; gap: 4px; }
+.unit { flex: none; width: 32px; color: var(--ink-3); font: var(--t-caption); }
+.table { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+/* Running text, so that several notes need few lines. */
+.notes { text-wrap: pretty; }
+.notes > span { margin-right: 10px; }
+/* The tints of the table, so that the note needs no names of colours. */
+.notes .key { white-space: nowrap; }
+.key + .key { margin-left: 2px; }
+.key i { display: inline-block; width: 11px; height: 9px; margin: 0 4px 0 0; border: 1px solid; vertical-align: -1px; }
+.key i[data-side="below"] { border-color: color-mix(in srgb, var(--dev-1) 62%, var(--bg-1)); background: color-mix(in srgb, var(--dev-1) 26%, var(--bg-1)); }
+.key i[data-side="above"] { border-color: color-mix(in srgb, var(--dev-7) 62%, var(--bg-1)); background: color-mix(in srgb, var(--dev-7) 22%, var(--bg-1)); }
+
+.why { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: auto; }
+.lead { flex: none; padding: 6px 10px 0; color: var(--ink-2); font: 12px/20px var(--font); }
+/* The figures lead the sentence. They inherit this, so a change keeps its own red or teal. */
+.lead b { color: var(--ink-1); font-weight: 600; }
+/* The chart takes what the words leave, and puts its smallest steps together when that is little. */
+.chart { display: flex; flex: 1 1 0; }
+.context { flex: none; padding: 5px 10px 6px; border-top: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.context h3 { color: var(--ink-1); font: 600 12px/16px var(--font); }
+.context b { color: var(--ink-1); font-weight: 600; }
+.context ul { margin: 2px 0 0; padding: 0; list-style: none; }
+.context li { display: flex; gap: 6px; }
+.context li::before { content: ""; flex: none; width: 3px; height: 3px; margin-top: 7px; background: var(--ink-3); }
+/* In a low panel the heading runs into the first line, and the marks go. */
+.context[data-low="true"] ul { margin: 0; }
+.context[data-low="true"] li::before { display: none; }
+
+.switch { display: flex; flex-direction: column; background: var(--bg-1); }
+.switch > :last-child { flex: 1; height: auto; min-height: 0; }

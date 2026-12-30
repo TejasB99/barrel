@@ -1,0 +1,13 @@
+/* The watchlist in the panel at the left of the map: two lines for each measure. */
+.watch { font: var(--t-table); }
+.add { padding: 8px 9px; border-bottom: 1px solid var(--line-1); }
+.watch li { display: grid; grid-template-columns: minmax(0, 1fr) 22px; align-items: center; padding: 5px 4px 5px 10px; border-bottom: 1px solid var(--line-1); }
+.watch li:hover { background: var(--bg-2); }
+.name { overflow: hidden; color: var(--ink-2); text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+button.name:hover { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 2px; }
+.star { display: grid; place-items: center; width: 22px; height: 16px; opacity: 0.6; }
+.star:hover, .star:focus-visible { opacity: 1; }
+.watch li p { display: flex; grid-column: 1 / -1; align-items: baseline; gap: 10px; color: var(--ink-1); }
+.watch li small { color: var(--ink-3); font: var(--t-caption); }
+.none { padding: 10px; color: var(--ink-3); }
+.foot { padding: 7px 10px 8px; color: var(--ink-3); font: var(--t-caption); }

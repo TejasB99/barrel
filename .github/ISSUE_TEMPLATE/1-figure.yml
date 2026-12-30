@@ -1,0 +1,40 @@
+name: A wrong or unclear figure
+description: BARREL shows something else than the source, or you cannot tell what a figure means.
+title: "Figure: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This is the most useful report there is. Please do not paste data that you pay for.
+  - type: input
+    id: figure
+    attributes:
+      label: Which figure?
+      description: Screen, product, region and date. A link to the view says all of it.
+      placeholder: Supply and demand, distillate, East Coast, September 2026, imports
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: What does BARREL show?
+      placeholder: 97.6 kb/d
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What does the source say, or what is unclear?
+      description: Please add a link to the page of the source.
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Where did you see it?
+      options:
+        - On the website
+        - On my own computer
+    validations:
+      required: true

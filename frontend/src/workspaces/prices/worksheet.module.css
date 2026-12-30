@@ -1,0 +1,69 @@
+/* A sheet of paper with boxes to fill in. A box means "yours to change". Plain figures are worked out. */
+.sheet { container: sheet / inline-size; flex: none; font: var(--t-table); }
+.move { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 34px; padding: 5px 10px; border-bottom: 1px solid var(--line-1); color: var(--ink-3); }
+.move label { white-space: nowrap; }
+.move label + label { margin-left: 4px; }
+
+.sheet table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.cSign { width: 22px; }
+.cName { width: 206px; }
+.cUnit { width: 78px; }
+.cCargo { width: 94px; }
+.sheet :is(th, td) { height: 25px; padding: 0 4px; overflow: hidden; border-bottom: 1px solid var(--line-1); font-weight: inherit; text-align: right; white-space: nowrap; }
+.sheet thead th { height: 24px; border-bottom-color: var(--line-2); background: var(--bg-2); color: var(--ink-2); }
+.sheet thead th:first-child { padding-left: 10px; text-align: left; }
+.sheet thead .unit { padding-right: 11px; color: var(--ink-1); }
+.sheet tbody th { color: var(--ink-1); text-align: left; }
+.sheet tbody th i { margin-left: 6px; color: var(--ink-3); font-style: normal; }
+.words { display: flex; align-items: center; gap: 4px; }
+.words i { overflow: hidden; text-overflow: ellipsis; }
+/* A list beside the name of a line takes the room that is left. */
+.pick { display: flex; flex: 1 1 0; min-width: 0; margin-left: 4px; }
+.pick > button { flex: 1 1 0; }
+.sheet .sign { padding: 0 0 0 10px; color: var(--ink-3); text-align: left; }
+.sheet .sum { padding-right: 11px; color: var(--ink-1); }
+.sheet[data-stale="true"] .sum { opacity: 0.55; transition: opacity var(--fast) 80ms; }
+
+/* Beside the panel of sources there is less room. Names and boxes give way, so that the source of each line stays in view. */
+@container sheet (max-width: 640px) {
+  .cSign { width: 17px; }
+  .cName { width: 191px; }
+  .cUnit { width: 66px; }
+  .cCargo { width: 84px; }
+}
+
+.under > * { color: var(--ink-3) !important; }
+.under th { padding-left: 14px; }
+.first > * { border-top: 1px solid var(--line-2); }
+.total > * { border-bottom-color: var(--line-2); font-weight: 600; }
+.margin > * { height: 28px; font-size: 13px; }
+
+.box { width: 100%; height: 19px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 2px; background: var(--bg-2); color: var(--ink-1); font: var(--t-table); text-align: right; }
+.box:hover { border-color: var(--ink-3); }
+.box:focus-visible { outline: none; border-color: var(--accent); background: var(--bg-3); }
+.box::placeholder { color: var(--ink-3); }
+.box[aria-invalid="true"] { border-color: var(--down); }
+/* A published figure that can be replaced: the box is there, but quieter than one that was filled in. */
+.given { background: none; }
+/* The same amount in a unit that nobody typed. */
+.converted:not(:focus) { color: var(--ink-2); }
+
+.sheet .source { display: table-cell; padding: 0 10px 0 6px; color: var(--ink-3); text-align: left; text-overflow: ellipsis; }
+.margin .source { font: var(--t-table); }
+.brief { display: none; }
+.from { display: flex; align-items: center; gap: 6px; }
+.from > * { flex: none; }
+.from > :is(:nth-child(2), .none) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.from > .none + * { flex: none; }
+.source > button { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.from button { color: var(--ink-2); }
+.none { color: var(--ink-3); }
+.need { color: var(--ink-1); }
+.bad { color: var(--below); }
+
+/* Beside the panel of sources there is room for one word about each line. The pointer shows the rest. */
+@container sheet (max-width: 640px) {
+  .sheet .source { padding: 0 4px; }
+  .sheet .long { display: none; }
+  .sheet .brief { display: inline; }
+}

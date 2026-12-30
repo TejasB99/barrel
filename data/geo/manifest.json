@@ -1,0 +1,1661 @@
+{
+ "generated": "2026-12-30T11:29:05+00:00",
+ "about": "Every map file BARREL serves, with its source, licence, date and accuracy. Paths are relative to /geo/. Built by tools/build_geo.py, tools/hexworld/build.py and tools/build_storms.py.",
+ "coordinates": "WGS 84 longitude and latitude, rounded to 4 decimals (about 11 metres)",
+ "total_bytes": 50458904,
+ "attribution": [
+  "Bureau of Ocean Energy Management",
+  "Made with Natural Earth",
+  "National Hurricane Center",
+  "Terrain: SRTM and GMTED2010 data courtesy of the U.S. Geological Survey, ETOPO1 data from the U.S. National Oceanic and Atmospheric Administration, tiles by Mapzen",
+  "U.S. Energy Information Administration, Enverus DrillingInfo Inc., the U.S. Geological Survey",
+  "US Army Corps of Engineers",
+  "US Bureau of Transportation Statistics",
+  "US Census Bureau",
+  "US Department of Energy",
+  "US Energy Information Administration",
+  "US Environmental Protection Agency",
+  "US Geological Survey",
+  "US Geological Survey, Multi-Resolution Land Characteristics Consortium"
+ ],
+ "layers": [
+  {
+   "id": "us_states",
+   "title": "US states and the District of Columbia",
+   "path": "base/us_states.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 51,
+   "bytes": 592574,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "US Census Bureau",
+   "vintage": "Boundaries as of 1 January 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Built from the same simplified county shapes as the states, PADD, sub-PADD and county layers, so borders match exactly. Measured against the source, 95% of outline points moved less than 0.5 km in the lower 48 states (2.5 km at worst, in narrow inlets) and less than 4 km in Alaska. Islands under about 1 square km are left out. Shapes that cross the 180th meridian (western Alaska) are split there.",
+   "fields": {
+    "postal": "Two-letter postal code",
+    "fips": "Two-digit state FIPS code, as text",
+    "name": "State name",
+    "padd": "PADD id from core/taxonomy.py (P1 to P5)",
+    "subpadd": "P1A, P1B or P1C. Absent outside PADD 1",
+    "label_lon, label_lat": "A good place for the label"
+   },
+   "checks": {
+    "states": 51
+   },
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    }
+   ],
+   "sha256": "994deb04bca08f6a1a02d1a7da669e9f30cc9051d40f5b543f6d29b504d66910",
+   "bbox": [
+    -178.8732,
+    18.9104,
+    179.7739,
+    71.3526
+   ]
+  },
+  {
+   "id": "us_counties",
+   "title": "US counties and county equivalents",
+   "path": "base/us_counties.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 3143,
+   "bytes": 2381557,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "US Census Bureau",
+   "vintage": "Boundaries as of 1 January 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Built from the same simplified county shapes as the states, PADD, sub-PADD and county layers, so borders match exactly. Measured against the source, 95% of points moved less than 0.6 km and 99% less than 1.1 km in the lower 48 states (95% less than 4 km in Alaska). The coverage check confirms that no two counties overlap and that none leave a gap. The 2021 edition is used on purpose: it is the last one with Connecticut's eight counties, which federal fuel rules name. From 2022 the Census Bureau replaced them with nine planning regions (FIPS 09110 to 09190).",
+   "fields": {
+    "id": "County FIPS code as a number, for feature state",
+    "fips": "Five-digit county FIPS code, as text",
+    "name": "County name without the word County",
+    "state": "Two-letter postal code"
+   },
+   "checks": {
+    "counties": 3143,
+    "coverage_valid": true
+   },
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    }
+   ],
+   "sha256": "e160d03b2f3cb3f714684d148d1d82f6075250a92dae2deb9d0e529e8403c98f",
+   "bbox": [
+    -178.8732,
+    18.9104,
+    179.7739,
+    71.3526
+   ]
+  },
+  {
+   "id": "padds",
+   "title": "Petroleum Administration for Defense Districts",
+   "path": "base/padds.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 5,
+   "bytes": 364025,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "US Census Bureau",
+   "vintage": "Boundaries as of 1 January 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Built from the same simplified county shapes as the states, PADD, sub-PADD and county layers, so borders match exactly. Dissolved from states with the state lists in core/taxonomy.py. EIA defines PADDs by whole states.",
+   "fields": {
+    "region": "Region id from core/taxonomy.py",
+    "name": "Full name",
+    "short": "Short name",
+    "level": "padd or subpadd",
+    "padd": "PADD that holds this region",
+    "states": "Postal codes of its states, separated by commas",
+    "label_lon, label_lat": "Label position from core/taxonomy.py"
+   },
+   "checks": {
+    "padds": 5
+   },
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    }
+   ],
+   "sha256": "269ee3ae39f2e6b418a5efe0a9de8f4cd001d772387f1052601e6bf8326b3d36",
+   "bbox": [
+    -178.8732,
+    18.9104,
+    179.7739,
+    71.3526
+   ]
+  },
+  {
+   "id": "subpadds",
+   "title": "Sub-PADD regions",
+   "path": "base/subpadds.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 7,
+   "bytes": 376888,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "US Census Bureau",
+   "vintage": "Boundaries as of 1 January 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Built from the same simplified county shapes as the states, PADD, sub-PADD and county layers, so borders match exactly. Only PADD 1 has sub-districts (1A, 1B and 1C). PADDs 2 to 5 are included whole, so the layer covers the country. Filter on level = subpadd to show only the three sub-districts.",
+   "fields": {
+    "region": "Region id from core/taxonomy.py",
+    "name": "Full name",
+    "short": "Short name",
+    "level": "padd or subpadd",
+    "padd": "PADD that holds this region",
+    "states": "Postal codes of its states, separated by commas",
+    "label_lon, label_lat": "Label position from core/taxonomy.py"
+   },
+   "checks": {
+    "regions": 7
+   },
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    }
+   ],
+   "sha256": "b3c906889f369e91bccfda07b32d6e104f81cab638ea589525d84f93b4b75a68",
+   "bbox": [
+    -178.8732,
+    18.9104,
+    179.7739,
+    71.3526
+   ]
+  },
+  {
+   "id": "us_borders",
+   "title": "Interior borders between states, sub-PADDs and PADDs",
+   "path": "base/us_borders.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 14,
+   "bytes": 144777,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "US Census Bureau",
+   "vintage": "Boundaries as of 1 January 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Built from the same simplified county shapes as the states, PADD, sub-PADD and county layers, so borders match exactly. Lines only, with no coastline and no international border. Each border appears once: a PADD border is not repeated as a state border. Draw level = padd with a heavier line.",
+   "fields": {
+    "level": "padd, subpadd or state",
+    "a": "Region on one side (for level = state, the PADD that holds the border)",
+    "b": "Region on the other side. Absent for level = state"
+   },
+   "checks": {
+    "padd_pairs": [
+     "P1|P2",
+     "P1|P3",
+     "P2|P3",
+     "P2|P4",
+     "P3|P4",
+     "P3|P5",
+     "P4|P5"
+    ]
+   },
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    }
+   ],
+   "sha256": "18cce5801664599e3e2f0e115704cdc01d851a83b15f5ffc0abe8e01586895ea",
+   "bbox": [
+    -124.2116,
+    29.6906,
+    -70.7038,
+    49.0008
+   ]
+  },
+  {
+   "id": "neighbors",
+   "title": "Canadian provinces and Mexican states",
+   "path": "base/neighbors.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 45,
+   "bytes": 439539,
+   "source": "Natural Earth 5.1.1, states and provinces at 1:10 million",
+   "source_url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
+   "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "Made with Natural Earth",
+   "vintage": "Natural Earth 5.1.1",
+   "retrieved": "2026-12-29",
+   "notes": "Trimmed and extended by up to 4 km so that it meets the Census outline of the United States without gaps. Drawn from 1:10 million data and simplified to light detail, more so in the Arctic. The Great Lakes are left open; other lakes are in the lakes layer.",
+   "fields": {
+    "code": "ISO 3166-2 code, for example CA-AB",
+    "name": "Local name",
+    "country": "CAN or MEX",
+    "label_lon, label_lat": "A good place for the label"
+   },
+   "checks": {
+    "provinces": 13,
+    "mexican_states": 32
+   },
+   "sources": [
+    {
+     "source": "Natural Earth 5.1.1, states and provinces at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.1.1"
+    }
+   ],
+   "sha256": "43bd5074ee98d1aa0d1bb3d4df01ba810503e1651525ccb3c65f5eca14a57c86",
+   "bbox": [
+    -141.0056,
+    14.5463,
+    -52.6166,
+    83.1165
+   ]
+  },
+  {
+   "id": "world_land",
+   "title": "World countries for low zoom",
+   "path": "base/world_land.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 241,
+   "bytes": 632563,
+   "source": "Natural Earth 5.1.1, countries at 1:50 million",
+   "source_url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries_lakes.zip",
+   "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "Made with Natural Earth",
+   "vintage": "Natural Earth 5.1.1",
+   "retrieved": "2026-12-29",
+   "notes": "Light detail from 1:50 million data, meant for zoom 0 to 5. It covers every country except Antarctica. The United States, Canada and Mexico carry detailed = true: hide them (filter on detailed = false) wherever the us_states and neighbors layers are drawn. Guatemala and Belize are fitted to the border of the neighbors layer.",
+   "fields": {
+    "name": "English name",
+    "iso_a2": "ISO 3166-1 two-letter code",
+    "iso_a3": "ISO 3166-1 three-letter code",
+    "continent": "Continent",
+    "detailed": "true where us_states and neighbors draw the country in more detail",
+    "label_rank": "2 for the largest countries, up to 7 or more for the smallest",
+    "label_lon, label_lat": "Label position"
+   },
+   "checks": {
+    "countries": 241
+   },
+   "sources": [
+    {
+     "source": "Natural Earth 5.1.1, countries at 1:50 million",
+     "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries_lakes.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.1.1"
+    }
+   ],
+   "sha256": "3748e3d05a1b8a8440321dc4c5a9820c2b462ba9f767a18e73d9d678febbd198",
+   "bbox": [
+    -180.0,
+    -55.785,
+    180.0,
+    83.6
+   ]
+  },
+  {
+   "id": "coastline",
+   "title": "Coastlines and Great Lakes shorelines",
+   "path": "base/coastline.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 3,
+   "bytes": 843465,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000; Natural Earth 5.1.1, states and provinces at 1:10 million; Natural Earth 5.1.1, countries at 1:50 million",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "US Census Bureau; Made with Natural Earth",
+   "vintage": "Boundaries as of 1 January 2021; Natural Earth 5.1.1",
+   "retrieved": "2026-12-29",
+   "notes": "The outer edge of the land layers, without any land border. In the United States it follows the Census shoreline. The coast of the 48 states lies within 0.5 km of the source at 95% of points. Elsewhere it has light detail. Shores of large lakes outside North America, such as the Caspian Sea, are included with kind = sea.",
+   "fields": {
+    "area": "north_america (detailed) or world (light detail)",
+    "kind": "sea or great_lakes"
+   },
+   "checks": {},
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    },
+    {
+     "source": "Natural Earth 5.1.1, states and provinces at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.1.1"
+    },
+    {
+     "source": "Natural Earth 5.1.1, countries at 1:50 million",
+     "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries_lakes.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.1.1"
+    }
+   ],
+   "sha256": "8fcef441f8ba5e5b9d07d716c2b3ec899f4dd864f9a4c615045492148799f549",
+   "bbox": [
+    -180.0,
+    -55.785,
+    180.0,
+    83.6
+   ]
+  },
+  {
+   "id": "world_borders",
+   "title": "Country borders, Canadian province borders and Mexican state borders",
+   "path": "base/world_borders.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 6,
+   "bytes": 175789,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000; Natural Earth 5.1.1, states and provinces at 1:10 million; Natural Earth 5.1.1, countries at 1:50 million",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "US Census Bureau; Made with Natural Earth",
+   "vintage": "Boundaries as of 1 January 2021; Natural Earth 5.1.1",
+   "retrieved": "2026-12-29",
+   "notes": "Lines only, with no coastline. The border of the United States follows the Census shapes, so it matches us_states. Natural Earth shows borders as they are controlled in practice; it does not take sides in disputes.",
+   "fields": {
+    "level": "country or province",
+    "area": "north_america or world",
+    "a, b": "ISO codes of the countries, where there are only one or two"
+   },
+   "checks": {},
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    },
+    {
+     "source": "Natural Earth 5.1.1, states and provinces at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.1.1"
+    },
+    {
+     "source": "Natural Earth 5.1.1, countries at 1:50 million",
+     "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries_lakes.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.1.1"
+    }
+   ],
+   "sha256": "d2879f3bdc23a051a3347d8e13546209cf20b1f7e0c429c3ba6e826247352ad7",
+   "bbox": [
+    -141.0059,
+    -54.854,
+    140.976,
+    78.6869
+   ]
+  },
+  {
+   "id": "lakes",
+   "title": "Large lakes in North America",
+   "path": "base/lakes.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 223,
+   "bytes": 372727,
+   "source": "Natural Earth 5.0.0, lakes at 1:10 million; Natural Earth 5.0.0, extra North American lakes at 1:10 million",
+   "source_url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip",
+   "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "Made with Natural Earth",
+   "vintage": "Natural Earth 5.0.0",
+   "retrieved": "2026-12-29",
+   "notes": "Draw above the land. The Great Lakes fill exactly the water that the state and province shapes leave open, so their edge matches the shoreline. Do not stroke them (kind = great_lake): the coastline layer has their shores, and a stroke would also cross the straits that join them. Other lakes come from 1:10 million data and may sit up to 2 km off.",
+   "fields": {
+    "name": "Name, where Natural Earth has one",
+    "kind": "great_lake, lake or reservoir",
+    "rank": "0 is the most important",
+    "min_zoom": "Suggested first MapLibre zoom level",
+    "label_lon, label_lat": "A good place for the label"
+   },
+   "checks": {
+    "lakes": 223
+   },
+   "sources": [
+    {
+     "source": "Natural Earth 5.0.0, lakes at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.0.0"
+    },
+    {
+     "source": "Natural Earth 5.0.0, extra North American lakes at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes_north_america.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.0.0"
+    }
+   ],
+   "sha256": "d1a05e99bdc53821242f0239b0fa57a5f4b4cfdb535544862da7d35ac0ebafb7",
+   "bbox": [
+    -156.8862,
+    24.6782,
+    -63.0655,
+    70.7579
+   ]
+  },
+  {
+   "id": "rivers",
+   "title": "Major rivers in the United States, Canada and Mexico",
+   "path": "base/rivers.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 235,
+   "bytes": 319601,
+   "source": "Natural Earth 5.0.0, rivers at 1:10 million",
+   "source_url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
+   "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "Made with Natural Earth",
+   "vintage": "Natural Earth 5.0.0",
+   "retrieved": "2026-12-29",
+   "notes": "Background rivers from 1:10 million data, within about 2 km of their true course. For commercial shipping routes use the waterways layer.",
+   "fields": {
+    "name": "River name",
+    "rank": "0 is the most important",
+    "min_zoom": "Suggested first MapLibre zoom level"
+   },
+   "checks": {
+    "rivers": 235
+   },
+   "sources": [
+    {
+     "source": "Natural Earth 5.0.0, rivers at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.0.0"
+    }
+   ],
+   "sha256": "6b518b207e86672b8bbb89db8f56d45f6acda10d14e917ec99e4f5f25bae3021",
+   "bbox": [
+    -164.9035,
+    15.4432,
+    -55.3768,
+    70.9302
+   ]
+  },
+  {
+   "id": "cities",
+   "title": "Cities",
+   "path": "base/cities.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 910,
+   "bytes": 218703,
+   "source": "US Census Bureau, City and Town Population Totals 2020 to 2025; US Geological Survey, Geographic Names Information System, populated places; US Census Bureau, 2025 Gazetteer Files, places; Natural Earth 5.1.2, populated places at 1:10 million",
+   "source_url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "US Census Bureau; US Geological Survey; Made with Natural Earth",
+   "vintage": "Population on 1 July 2025; Published 2 November 2026; 2025 edition; Natural Earth 5.1.2",
+   "retrieved": "2026-12-29",
+   "notes": "Petroleum market cities come first (market = true), then other cities by importance. min_zoom is the first zoom level at which an 11-pixel label is clear of every city with a better rank. Use rank as the symbol sort key. A city label is for orientation: it is not a pricing point. In the United States the position is the town centre recorded by the USGS. In Canada and Mexico it can be up to 10 km off.",
+   "fields": {
+    "name": "City name",
+    "state": "Postal code in the United States, province or state name elsewhere",
+    "country": "USA, CAN or MEX",
+    "population": "People. United States: the city itself on 1 July 2025. Canada and Mexico: see population_basis",
+    "population_basis": "city (Census estimate) or metro_estimate (Natural Earth, undated, for the wider urban area)",
+    "market": "true for petroleum market cities",
+    "rank": "1 is the most important",
+    "min_zoom": "First MapLibre zoom level for the label"
+   },
+   "checks": {
+    "cities": 910,
+    "market_cities": 21
+   },
+   "sources": [
+    {
+     "source": "US Census Bureau, City and Town Population Totals 2020 to 2025",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Population on 1 July 2025"
+    },
+    {
+     "source": "US Geological Survey, Geographic Names Information System, populated places",
+     "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/Topical/PopulatedPlaces_National_Text.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Published 2 November 2026"
+    },
+    {
+     "source": "US Census Bureau, 2025 Gazetteer Files, places",
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "2025 edition"
+    },
+    {
+     "source": "Natural Earth 5.1.2, populated places at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.1.2"
+    }
+   ],
+   "sha256": "de7ab41c9897c8f8a8df0cf852c54cc66c45f9fcca9219dc7ca6c412a829df73",
+   "bbox": [
+    -157.8583,
+    14.9,
+    -52.681,
+    64.8378
+   ]
+  },
+  {
+   "id": "crude_pipelines",
+   "title": "Crude oil pipelines",
+   "path": "infra/crude_pipelines.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 236,
+   "bytes": 109242,
+   "source": "US Energy Information Administration, Crude oil pipelines",
+   "source_url": "https://www.eia.gov/maps/map_data/CrudeOil_Pipelines_US_EIA.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+   "attribution": "US Energy Information Administration",
+   "vintage": "January 2020",
+   "retrieved": "2026-12-29",
+   "notes": "Major crude oil trunk lines in the United States, selected lines within states and selected Canadian lines. Gathering lines are left out. These are EIA's generalised routes, drawn from public sources of mixed accuracy. EIA does not intend them for use beyond a scale of 1:1,000,000. Do not read them as surveyed positions. Routes are as EIA published them: none has been added, joined or simplified. Coordinates are rounded to 11 m. The file is EIA's edition of January 2020, so lines built since are missing and some operators have since changed hands. EIA publishes no pipeline capacity.",
+   "fields": {
+    "system": "Pipeline system. Use it as promoteId, so that hovering over one segment lights up the whole system",
+    "name": "Pipeline name",
+    "operator": "Operator at the time of EIA's edition",
+    "product": "crude, products or hgl",
+    "miles": "Length of this segment, measured along the drawn route",
+    "system_miles": "Length of all segments of the system",
+    "source_name": "EIA's spelling, when a misspelling was corrected",
+    "source_operator": "EIA's operator name, when it was corrected or merged with another spelling"
+   },
+   "checks": {
+    "segments": 236,
+    "systems": 128,
+    "miles": 45470
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, Crude oil pipelines",
+     "url": "https://www.eia.gov/maps/map_data/CrudeOil_Pipelines_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "January 2020"
+    }
+   ],
+   "sha256": "329737878607575bb5f281d283ca68c98cef65d7382f7b68b633580150e8896d",
+   "bbox": [
+    -150.9916,
+    26.6547,
+    -70.2992,
+    70.5105
+   ]
+  },
+  {
+   "id": "product_pipelines",
+   "title": "Petroleum product pipelines",
+   "path": "infra/product_pipelines.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 329,
+   "bytes": 133524,
+   "source": "US Energy Information Administration, Petroleum product pipelines",
+   "source_url": "https://www.eia.gov/maps/map_data/PetroleumProduct_Pipelines_US_EIA.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+   "attribution": "US Energy Information Administration",
+   "vintage": "January 2020",
+   "retrieved": "2026-12-29",
+   "notes": "Major petroleum product trunk lines in the United States and selected lines within states. These are EIA's generalised routes, drawn from public sources of mixed accuracy. EIA does not intend them for use beyond a scale of 1:1,000,000. Do not read them as surveyed positions. Routes are as EIA published them: none has been added, joined or simplified. Coordinates are rounded to 11 m. The file is EIA's edition of January 2020, so lines built since are missing and some operators have since changed hands. EIA publishes no pipeline capacity.",
+   "fields": {
+    "system": "Pipeline system. Use it as promoteId, so that hovering over one segment lights up the whole system",
+    "name": "Pipeline name",
+    "operator": "Operator at the time of EIA's edition",
+    "product": "crude, products or hgl",
+    "miles": "Length of this segment, measured along the drawn route",
+    "system_miles": "Length of all segments of the system",
+    "source_name": "EIA's spelling, when a misspelling was corrected",
+    "source_operator": "EIA's operator name, when it was corrected or merged with another spelling"
+   },
+   "checks": {
+    "segments": 329,
+    "systems": 116,
+    "miles": 44367
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, Petroleum product pipelines",
+     "url": "https://www.eia.gov/maps/map_data/PetroleumProduct_Pipelines_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "January 2020"
+    }
+   ],
+   "sha256": "6a05e3d24d78b0404ec5eddf9d10321da30c2b55190c6fe352ed607474454443",
+   "bbox": [
+    -123.1111,
+    25.9587,
+    -68.7804,
+    53.5211
+   ]
+  },
+  {
+   "id": "hgl_pipelines",
+   "title": "Hydrocarbon gas liquids pipelines",
+   "path": "infra/hgl_pipelines.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 133,
+   "bytes": 65407,
+   "source": "US Energy Information Administration, Hydrocarbon gas liquids pipelines",
+   "source_url": "https://www.eia.gov/maps/map_data/HGL_Pipelines_US_EIA.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+   "attribution": "US Energy Information Administration",
+   "vintage": "January 2020",
+   "retrieved": "2026-12-29",
+   "notes": "Major lines for ethane, propane, butanes and mixed natural gas liquids in the United States, and selected Canadian lines. These are EIA's generalised routes, drawn from public sources of mixed accuracy. EIA does not intend them for use beyond a scale of 1:1,000,000. Do not read them as surveyed positions. Routes are as EIA published them: none has been added, joined or simplified. Coordinates are rounded to 11 m. The file is EIA's edition of January 2020, so lines built since are missing and some operators have since changed hands. EIA publishes no pipeline capacity.",
+   "fields": {
+    "system": "Pipeline system. Use it as promoteId, so that hovering over one segment lights up the whole system",
+    "name": "Pipeline name",
+    "operator": "Operator at the time of EIA's edition",
+    "product": "crude, products or hgl",
+    "miles": "Length of this segment, measured along the drawn route",
+    "system_miles": "Length of all segments of the system",
+    "source_name": "EIA's spelling, when a misspelling was corrected",
+    "source_operator": "EIA's operator name, when it was corrected or merged with another spelling"
+   },
+   "checks": {
+    "segments": 133,
+    "systems": 70,
+    "miles": 35885
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, Hydrocarbon gas liquids pipelines",
+     "url": "https://www.eia.gov/maps/map_data/HGL_Pipelines_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "January 2020"
+    }
+   ],
+   "sha256": "e0d5d56cae98449da2c664d8ecf1882c80c5b6d4b20aff2e5877a501361ba790",
+   "bbox": [
+    -114.4887,
+    25.274,
+    -73.7883,
+    53.7694
+   ]
+  },
+  {
+   "id": "product_terminals",
+   "title": "Petroleum product terminals",
+   "path": "infra/product_terminals.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 1474,
+   "bytes": 343140,
+   "source": "US Energy Information Administration, Petroleum product terminals; US Department of Transportation, Bureau of Transportation Statistics, National Transportation Atlas Database, pipeline terminals",
+   "source_url": "https://www.eia.gov/maps/map_data/PetroleumProduct_Terminals_US_EIA.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'. The atlas states: 'available for unrestricted public use'.",
+   "attribution": "US Energy Information Administration; US Bureau of Transportation Statistics",
+   "vintage": "September 2021; Records validated 20 February 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Every operable bulk terminal in EIA's survey (form EIA-815): 50,000 barrels of storage or more, or able to receive by tanker, barge or pipeline. EIA's file gives no capacity. For 638 terminals the capacity, products and transport links come from the Bureau of Transportation Statistics (details_from = BTS). They are filled in only when both lists name the same company within 1 km. Where capacity is missing, it is unknown, not zero. 12 points that are plainly wrong in EIA's file have been moved (position_note says why). Some operators have since changed.",
+   "fields": {
+    "name": "Site name",
+    "operator": "Company in September 2021",
+    "state": "Postal code",
+    "padd": "PADD code, P1 to P5. Absent in the territories",
+    "capacity_bbl": "Storage capacity in barrels, as listed by the Bureau of Transportation Statistics",
+    "products": "Products handled, separated by commas. The source's petrochemicals flag is left out, because it is set at many ordinary fuel racks",
+    "modes": "Transport links other than pipeline: truck, rail, water",
+    "details_from": "BTS when capacity, products and modes come from the Bureau of Transportation Statistics",
+    "position_note": "Why the point was moved from EIA's position"
+   },
+   "checks": {
+    "terminals": 1474,
+    "matched_to_bts": 638,
+    "with_capacity": 608,
+    "moved": 12
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, Petroleum product terminals",
+     "url": "https://www.eia.gov/maps/map_data/PetroleumProduct_Terminals_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "September 2021"
+    },
+    {
+     "source": "US Department of Transportation, Bureau of Transportation Statistics, National Transportation Atlas Database, pipeline terminals",
+     "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Intermodal_Freight_Facilities_Pipeline_Terminals/FeatureServer/0",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The atlas states: 'available for unrestricted public use'.",
+     "vintage": "Records validated 20 February 2021"
+    }
+   ],
+   "sha256": "366f580f42b541e924f2156dd4ffc3fe20fe30ef9c8f074be932198bc4fea895",
+   "bbox": [
+    -176.6576,
+    13.4164,
+    144.6866,
+    66.9023
+   ]
+  },
+  {
+   "id": "crude_terminals",
+   "title": "Crude oil terminals and tank farms",
+   "path": "infra/crude_terminals.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 188,
+   "bytes": 53950,
+   "source": "US Department of Transportation, Bureau of Transportation Statistics, National Transportation Atlas Database, pipeline terminals",
+   "source_url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Intermodal_Freight_Facilities_Pipeline_Terminals/FeatureServer/0",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The atlas states: 'available for unrestricted public use'.",
+   "attribution": "US Bureau of Transportation Statistics",
+   "vintage": "Records validated 20 February 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Terminals that the Bureau of Transportation Statistics marks as handling crude oil. Some also handle products, so a site can appear in the product terminals layer too. The list is partial: at Cushing it holds 10 sites with 35.4 million barrels in all, and Enbridge's terminal is not among them. One Cushing entry (Plains, 35,714 barrels) looks like a unit error and is shown as published. Do not add these capacities up.",
+   "fields": {
+    "name": "Terminal name, or the town when the source gives none",
+    "operator": "Company on 20 February 2021",
+    "town": "Town",
+    "state": "Postal code",
+    "padd": "PADD code, P1 to P5",
+    "capacity_bbl": "Storage capacity in barrels, as listed by the Bureau of Transportation Statistics",
+    "products": "Products handled, separated by commas. The source's petrochemicals flag is left out, because it is set at many ordinary fuel racks",
+    "modes": "Transport links other than pipeline: truck, rail, water"
+   },
+   "checks": {
+    "terminals": 188,
+    "with_capacity": 184,
+    "bts_records_read": 1401
+   },
+   "sources": [
+    {
+     "source": "US Department of Transportation, Bureau of Transportation Statistics, National Transportation Atlas Database, pipeline terminals",
+     "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Intermodal_Freight_Facilities_Pipeline_Terminals/FeatureServer/0",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The atlas states: 'available for unrestricted public use'.",
+     "vintage": "Records validated 20 February 2021"
+    }
+   ],
+   "sha256": "703d7339c9ebd1f7bb23b00aaac4b80e2b4a559ebda556347085d9817dc9c508",
+   "bbox": [
+    -158.1105,
+    21.3097,
+    -70.268,
+    68.8428
+   ]
+  },
+  {
+   "id": "crude_rail_terminals",
+   "title": "Crude oil rail terminals",
+   "path": "infra/crude_rail_terminals.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 94,
+   "bytes": 23352,
+   "source": "US Energy Information Administration, Crude oil rail terminals",
+   "source_url": "https://www.eia.gov/maps/map_data/CrudeOil_RailTerminals_US_EIA.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+   "attribution": "US Energy Information Administration",
+   "vintage": "2017 to 2018",
+   "retrieved": "2026-12-29",
+   "notes": "Rail terminals that loaded or unloaded crude oil at some time in 2017 or 2018. EIA has published no newer open edition. Crude by rail has shrunk since then, so many of these sites may be idle. EIA gives no operator or capacity. Its file also has five blank rows, which are left out.",
+   "fields": {
+    "name": "Site name",
+    "town": "Town",
+    "state": "Postal code",
+    "padd": "PADD code, P1 to P5",
+    "handling": "loading or unloading",
+    "station_type": "origin, destination or transload",
+    "facility": "terminal or refinery",
+    "position_note": "Why the point was moved from EIA's position"
+   },
+   "checks": {
+    "terminals": 94,
+    "blank_rows_skipped": 5
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, Crude oil rail terminals",
+     "url": "https://www.eia.gov/maps/map_data/CrudeOil_RailTerminals_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "2017 to 2018"
+    }
+   ],
+   "sha256": "b27e1e46dd5b891477baf5cf0d745dd0c70cf632a4f1635eac05dcd0f24ce7f0",
+   "bbox": [
+    -122.7207,
+    25.9582,
+    -70.2858,
+    48.8885
+   ]
+  },
+  {
+   "id": "spr_sites",
+   "title": "Strategic Petroleum Reserve sites",
+   "path": "infra/spr_sites.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 4,
+   "bytes": 1092,
+   "source": "US Energy Information Administration, Strategic Petroleum Reserve sites; US Department of Energy, SPR Distribution Brochure 2026",
+   "source_url": "https://www.eia.gov/maps/map_data/SPR_US_EIA.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+   "attribution": "US Energy Information Administration; US Department of Energy",
+   "vintage": "January 2021; March 2026",
+   "retrieved": "2026-12-29",
+   "notes": "The four storage sites. Capacity is the authorised maximum, not the oil in store: EIA's weekly data gives that. Drawdown is the design maximum of each site.",
+   "fields": {
+    "name": "Site",
+    "state": "Postal code",
+    "padd": "PADD code",
+    "capacity_mmbbl": "Authorised capacity, million barrels",
+    "caverns": "Storage caverns",
+    "max_drawdown_mbd": "Maximum drawdown, thousand barrels a day",
+    "place": "Address or location"
+   },
+   "checks": {
+    "sites": 4,
+    "capacity_mmbbl": 713.5
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, Strategic Petroleum Reserve sites",
+     "url": "https://www.eia.gov/maps/map_data/SPR_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "January 2021"
+    },
+    {
+     "source": "US Department of Energy, SPR Distribution Brochure 2026",
+     "url": "https://www.energy.gov/documents/spr-distribution-brochure-2026",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "March 2026"
+    }
+   ],
+   "sha256": "cb39bed1122970cb4bcc79ee0e3db2ab61095727be55cc3d27bc2c66e7d64490",
+   "bbox": [
+    -95.3771,
+    28.9165,
+    -91.3082,
+    30.3166
+   ]
+  },
+  {
+   "id": "ethanol_plants",
+   "title": "Ethanol plants",
+   "path": "infra/ethanol_plants.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 189,
+   "bytes": 52736,
+   "source": "US Energy Information Administration, U.S. Biofuels Operable Production Capacity; US Environmental Protection Agency, Greenhouse Gas Reporting Program, facility table; US Energy Information Administration, Ethanol plants map file, for positions; US Geological Survey, Geographic Names Information System, populated places",
+   "source_url": "https://www.eia.gov/biofuels/capacity/biofuelscapacity.xlsx",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+   "attribution": "US Energy Information Administration; US Environmental Protection Agency; US Geological Survey",
+   "vintage": "1 January 2026, released 24 September 2026; Reporting year 2023; 1 January 2021; Published 2 November 2026",
+   "retrieved": "2026-12-29",
+   "notes": "Every plant in EIA's list of operable capacity (1 January 2026, released 24 September 2026). EIA's list has no coordinates. Positions come from EPA facility records (168), EIA's older plant maps (17), USGS aerial images (3) or the town centre (1). Where EPA and EIA disagreed by more than 1 km, aerial images settled it. data/geo/reference/biofuel_plant_sites.json records the choice for each plant. Two mills on one site share a point.",
+   "fields": {
+    "name": "Site name in EIA's list",
+    "operator": "Company",
+    "town": "Nearest town",
+    "state": "Postal code",
+    "padd": "PADD code, P1 to P5",
+    "capacity_mmgal_y": "Capacity, million gallons a year",
+    "capacity_mbd": "The same capacity in thousand barrels a day (42 gallons to the barrel, 365 days)",
+    "position": "site (the plant) or town (the town centre, because no better position is public)",
+    "note": "How the position was settled, when that needs explaining"
+   },
+   "checks": {
+    "plants": 189,
+    "capacity_mbd": 1203,
+    "positions": {
+     "epa": 168,
+     "eia": 17,
+     "imagery": 3,
+     "town": 1
+    },
+    "not_placed": []
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, U.S. Biofuels Operable Production Capacity",
+     "url": "https://www.eia.gov/biofuels/capacity/biofuelscapacity.xlsx",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "1 January 2026, released 24 September 2026"
+    },
+    {
+     "source": "US Environmental Protection Agency, Greenhouse Gas Reporting Program, facility table",
+     "url": "https://data.epa.gov/efservice/PUB_DIM_FACILITY/YEAR/2023/NAICS_CODE/325193/JSON",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Reporting year 2023"
+    },
+    {
+     "source": "US Energy Information Administration, Ethanol plants map file, for positions",
+     "url": "https://www.eia.gov/maps/map_data/Ethanol_Plants_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "1 January 2021"
+    },
+    {
+     "source": "US Geological Survey, Geographic Names Information System, populated places",
+     "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/Topical/PopulatedPlaces_National_Text.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Published 2 November 2026"
+    }
+   ],
+   "sha256": "c3634720b537de83779776502b33cbdc465a15cd6e1b05ab3e7f70d89d7827dc",
+   "bbox": [
+    -120.9165,
+    33.5886,
+    -78.3654,
+    47.3714
+   ]
+  },
+  {
+   "id": "biodiesel_plants",
+   "title": "Biodiesel plants",
+   "path": "infra/biodiesel_plants.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 45,
+   "bytes": 12087,
+   "source": "US Energy Information Administration, U.S. Biofuels Operable Production Capacity; US Environmental Protection Agency, Greenhouse Gas Reporting Program, facility table; US Energy Information Administration, Biodiesel plants map file, for positions; US Geological Survey, Geographic Names Information System, populated places",
+   "source_url": "https://www.eia.gov/biofuels/capacity/biofuelscapacity.xlsx",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+   "attribution": "US Energy Information Administration; US Environmental Protection Agency; US Geological Survey",
+   "vintage": "1 January 2026, released 24 September 2026; Reporting year 2023; 1 January 2021; Published 2 November 2026",
+   "retrieved": "2026-12-29",
+   "notes": "Every plant in EIA's list of operable capacity (1 January 2026, released 24 September 2026). EIA's list has no coordinates. Positions come from EPA facility records (10), EIA's older plant maps (32), USGS aerial images (0) or the town centre (3). Where EPA and EIA disagreed by more than 1 km, aerial images settled it. data/geo/reference/biofuel_plant_sites.json records the choice for each plant.",
+   "fields": {
+    "name": "Site name in EIA's list",
+    "operator": "Company",
+    "town": "Nearest town",
+    "state": "Postal code",
+    "padd": "PADD code, P1 to P5",
+    "capacity_mmgal_y": "Capacity, million gallons a year",
+    "capacity_mbd": "The same capacity in thousand barrels a day (42 gallons to the barrel, 365 days)",
+    "position": "site (the plant) or town (the town centre, because no better position is public)",
+    "note": "How the position was settled, when that needs explaining"
+   },
+   "checks": {
+    "plants": 45,
+    "capacity_mbd": 129,
+    "positions": {
+     "eia": 32,
+     "epa": 10,
+     "town": 3
+    },
+    "not_placed": []
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, U.S. Biofuels Operable Production Capacity",
+     "url": "https://www.eia.gov/biofuels/capacity/biofuelscapacity.xlsx",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "1 January 2026, released 24 September 2026"
+    },
+    {
+     "source": "US Environmental Protection Agency, Greenhouse Gas Reporting Program, facility table",
+     "url": "https://data.epa.gov/efservice/PUB_DIM_FACILITY/YEAR/2023/NAICS_CODE/325193/JSON",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Reporting year 2023"
+    },
+    {
+     "source": "US Energy Information Administration, Biodiesel plants map file, for positions",
+     "url": "https://www.eia.gov/maps/map_data/Biodiesel_Plants_US_EIA.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. EIA's file states: 'None (public use)'.",
+     "vintage": "1 January 2021"
+    },
+    {
+     "source": "US Geological Survey, Geographic Names Information System, populated places",
+     "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/Topical/PopulatedPlaces_National_Text.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Published 2 November 2026"
+    }
+   ],
+   "sha256": "157911f1eb000e3b6135aaab3db56107056c0afaffd5c8da576ad0ca2fa3371d",
+   "bbox": [
+    -155.0504,
+    19.6336,
+    -70.3281,
+    48.0225
+   ]
+  },
+  {
+   "id": "renewable_diesel_plants",
+   "title": "Renewable diesel and other biofuel plants",
+   "path": "infra/renewable_diesel_plants.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 19,
+   "bytes": 6127,
+   "source": "US Energy Information Administration, U.S. Biofuels Operable Production Capacity; US Environmental Protection Agency, Greenhouse Gas Reporting Program, facility table; US Geological Survey, Geographic Names Information System, populated places",
+   "source_url": "https://www.eia.gov/biofuels/capacity/biofuelscapacity.xlsx",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "US Energy Information Administration; US Environmental Protection Agency; US Geological Survey",
+   "vintage": "1 January 2026, released 24 September 2026; Reporting year 2023; Published 2 November 2026",
+   "retrieved": "2026-12-29",
+   "notes": "Every plant in EIA's list of operable capacity (1 January 2026, released 24 September 2026). EIA's list has no coordinates. Positions come from EPA facility records (15), EIA's older plant maps (0), USGS aerial images (2) or the town centre (2). Where EPA and EIA disagreed by more than 1 km, aerial images settled it. data/geo/reference/biofuel_plant_sites.json records the choice for each plant. This group holds every biofuel that is not ethanol or biodiesel, such as renewable diesel, heating oil, jet fuel and naphtha.",
+   "fields": {
+    "name": "Site name in EIA's list",
+    "operator": "Company",
+    "town": "Nearest town",
+    "state": "Postal code",
+    "padd": "PADD code, P1 to P5",
+    "capacity_mmgal_y": "Capacity, million gallons a year",
+    "capacity_mbd": "The same capacity in thousand barrels a day (42 gallons to the barrel, 365 days)",
+    "position": "site (the plant) or town (the town centre, because no better position is public)",
+    "note": "How the position was settled, when that needs explaining"
+   },
+   "checks": {
+    "plants": 19,
+    "capacity_mbd": 324,
+    "positions": {
+     "epa": 15,
+     "town": 2,
+     "imagery": 2
+    },
+    "not_placed": []
+   },
+   "sources": [
+    {
+     "source": "US Energy Information Administration, U.S. Biofuels Operable Production Capacity",
+     "url": "https://www.eia.gov/biofuels/capacity/biofuelscapacity.xlsx",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "1 January 2026, released 24 September 2026"
+    },
+    {
+     "source": "US Environmental Protection Agency, Greenhouse Gas Reporting Program, facility table",
+     "url": "https://data.epa.gov/efservice/PUB_DIM_FACILITY/YEAR/2023/NAICS_CODE/325193/JSON",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Reporting year 2023"
+    },
+    {
+     "source": "US Geological Survey, Geographic Names Information System, populated places",
+     "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/Topical/PopulatedPlaces_National_Text.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Published 2 November 2026"
+    }
+   ],
+   "sha256": "048f777b857f1b65de4b37646310b4997fc029f2a303f9ef975ed3234486305b",
+   "bbox": [
+    -122.735,
+    29.8504,
+    -87.905,
+    48.884
+   ]
+  },
+  {
+   "id": "waterways",
+   "title": "Waterways that carry petroleum",
+   "path": "water/waterways.geojson",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 539,
+   "bytes": 207777,
+   "source": "US Army Corps of Engineers, National Waterway Network; US Army Corps of Engineers, tonnage by waterway link",
+   "source_url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Waterway_Networks/FeatureServer/1",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+   "attribution": "US Army Corps of Engineers",
+   "vintage": "Last changed on 30 September 2025; Calendar year 2023",
+   "retrieved": "2026-12-29",
+   "notes": "Every waterway link that carried at least one million short tons of crude oil and petroleum products in 2023, about 20 thousand barrels a day. Lines with path = defined follow real rivers, channels and sea lanes. Lines with path = representative cross open water or the Great Lakes: the Corps draws them to join places, and ships need not follow them. Draw those fainter or dashed. Neighbouring links count the same cargo again, so do not add tonnages together. The Corps' petroleum group covers crude oil and all products.",
+   "fields": {
+    "name": "Waterway",
+    "kind": "harbor, intracoastal, sea lane, open water, river, estuary, channel, canal, great lakes or lock",
+    "path": "defined (a real channel or lane) or representative (a line drawn across open water)",
+    "petroleum_mst": "Petroleum both ways in 2023, million short tons",
+    "petroleum_up_mst": "Upbound part",
+    "petroleum_down_mst": "Downbound part",
+    "all_cargo_mst": "All cargo both ways, million short tons"
+   },
+   "checks": {
+    "links_with_cargo": 2818,
+    "links_kept": 1023,
+    "features": 539
+   },
+   "sources": [
+    {
+     "source": "US Army Corps of Engineers, National Waterway Network",
+     "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Waterway_Networks/FeatureServer/1",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+     "vintage": "Last changed on 30 September 2025"
+    },
+    {
+     "source": "US Army Corps of Engineers, tonnage by waterway link",
+     "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Link_Tonnages/FeatureServer/0",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+     "vintage": "Calendar year 2023"
+    }
+   ],
+   "sha256": "c761a7d3004f92b2987e831a433b6107d63f6293cadd1a6e206822aa711c0323",
+   "bbox": [
+    -158.7042,
+    10.0,
+    -52.2716,
+    61.2378
+   ]
+  },
+  {
+   "id": "petroleum_docks",
+   "title": "Docks that handle petroleum",
+   "path": "water/petroleum_docks.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 1180,
+   "bytes": 376426,
+   "source": "US Army Corps of Engineers, Navigation Facilities (docks)",
+   "source_url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Docks/FeatureServer/0",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+   "attribution": "US Army Corps of Engineers",
+   "vintage": "Last changed on 19 November 2026; records are of mixed age",
+   "retrieved": "2026-12-29",
+   "notes": "Every dock whose stated purpose names crude oil or a petroleum product, or that the Corps classes under petroleum. One terminal can have several docks. The Corps checks records at different times: some still name a former owner or a trade that has ended. Treat names and trades as background, and check them before you rely on them. No throughput is published by dock.",
+   "fields": {
+    "name": "Dock, as the Corps names it",
+    "town": "Nearest town",
+    "state": "Postal code",
+    "padd": "PADD code",
+    "port": "Port it belongs to",
+    "crude": "true when the record names crude oil",
+    "products": "true when the record names petroleum products",
+    "trade": "What the dock receives and ships, taken from the Corps' record",
+    "depth_ft": "Deepest water alongside, feet",
+    "berth_ft": "Longest berth, feet"
+   },
+   "checks": {
+    "docks_listed": 9491,
+    "petroleum_docks": 1180,
+    "crude_docks": 291
+   },
+   "sources": [
+    {
+     "source": "US Army Corps of Engineers, Navigation Facilities (docks)",
+     "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Docks/FeatureServer/0",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+     "vintage": "Last changed on 19 November 2026; records are of mixed age"
+    }
+   ],
+   "sha256": "91208fd9338633ce5020a112c9a2150bc23d426a1f8811ea415b34c353a39719",
+   "bbox": [
+    -166.5606,
+    19.7301,
+    -68.7725,
+    66.9039
+   ]
+  },
+  {
+   "id": "principal_ports",
+   "title": "Principal cargo ports",
+   "path": "water/principal_ports.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 150,
+   "bytes": 48921,
+   "source": "US Army Corps of Engineers, Principal Ports; US Army Corps of Engineers, tonnage by waterway link; US Army Corps of Engineers, Navigation Facilities (docks)",
+   "source_url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Principal_Ports/FeatureServer/0",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+   "attribution": "US Army Corps of Engineers",
+   "vintage": "Calendar year 2023; Last changed on 19 November 2026",
+   "retrieved": "2026-12-29",
+   "notes": "The 150 largest US ports by total cargo in 2023. Tonnage covers every kind of cargo, not only petroleum. To pick out the ports that matter for oil, filter on petroleum_channel_mst, the petroleum on the busiest channel inside the port limits, including cargo that only passes through, or on petroleum_docks. The Corps publishes port limits, often a whole county. Each point sits on the dock in the middle of the port's docks, so it marks the port, not one berth.",
+   "fields": {
+    "name": "Port",
+    "state": "Postal code or codes",
+    "padd": "PADD code of the first state",
+    "rank": "1 is the largest by total cargo",
+    "type": "coastal, internal or great lakes",
+    "total_mst": "All cargo, million short tons",
+    "domestic_mst": "Domestic part",
+    "foreign_mst": "Foreign part",
+    "imports_mst": "Imports",
+    "exports_mst": "Exports",
+    "petroleum_channel_mst": "Petroleum on the busiest channel within the port limits, million short tons, through traffic included",
+    "petroleum_docks": "Docks within the port limits that handle petroleum"
+   },
+   "checks": {
+    "ports": 150,
+    "without_docks": []
+   },
+   "sources": [
+    {
+     "source": "US Army Corps of Engineers, Principal Ports",
+     "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Principal_Ports/FeatureServer/0",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+     "vintage": "Calendar year 2023"
+    },
+    {
+     "source": "US Army Corps of Engineers, tonnage by waterway link",
+     "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Link_Tonnages/FeatureServer/0",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+     "vintage": "Calendar year 2023"
+    },
+    {
+     "source": "US Army Corps of Engineers, Navigation Facilities (docks)",
+     "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Docks/FeatureServer/0",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. The Corps states: 'publicly available without any use restrictions'.",
+     "vintage": "Last changed on 19 November 2026"
+    }
+   ],
+   "sha256": "abe011fbe2c10f45e415cdc07c28192384acd6139f1b71323b70dad2d7577120",
+   "bbox": [
+    -166.5344,
+    17.7001,
+    -64.7531,
+    61.2329
+   ]
+  },
+  {
+   "id": "shores",
+   "title": "Fine shores of the lower 48 states and Hawaii",
+   "path": "base/shores.bin",
+   "format": "binary",
+   "geometry_type": "Polygon",
+   "feature_count": 210,
+   "bytes": 2138388,
+   "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000; US Census Bureau, TIGER/Line Shapefiles 2021, area hydrography by county; Natural Earth 5.0.0, lakes at 1:10 million; Natural Earth 5.0.0, rivers at 1:10 million",
+   "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency. Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+   "attribution": "US Census Bureau; Made with Natural Earth",
+   "vintage": "Boundaries as of 1 January 2021; Natural Earth 5.0.0",
+   "retrieved": "2026-12-30",
+   "notes": "The land around every coast and every petroleum dock, for close views, in 210 squares of 160 km on the map plane (EPSG:5070). Bends smaller than about 60 metres, waters narrower than 80 metres, islands under 0.03 square km and ponds under 1 square km are left out, and more than that in broken marshes. Rivers and inner harbours are cut out in 575 counties: those within 3 km of a petroleum dock, and those that share a wide water with them. Elsewhere the land runs across rivers, and lakes keep the lighter shapes of the lakes layer. Lines of the rivers layer follow, except where they run beside such water within 2.5 km. Regions are cut along the borders of us_states. Alaska keeps the lighter shapes of us_states. tools/geo_shores.py describes the format.",
+   "fields": {
+    "region": "1 to 7: P1A, P1B, P1C, P2, P3, P4, P5",
+    "shore": "Whether an edge is a shore, and not a border or the side of a square",
+    "bank": "Whether that shore is the bank of an inner water",
+    "rank": "Rank of a river, 1 for the Mississippi to 9"
+   },
+   "checks": {
+    "counties_with_water": 575,
+    "points": 533752,
+    "rivers": 231
+   },
+   "sources": [
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, counties at 1:500,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    },
+    {
+     "source": "US Census Bureau, TIGER/Line Shapefiles 2021, area hydrography by county",
+     "url": "https://www2.census.gov/geo/tiger/TIGER2021/AREAWATER/",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    },
+    {
+     "source": "Natural Earth 5.0.0, lakes at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.0.0"
+    },
+    {
+     "source": "Natural Earth 5.0.0, rivers at 1:10 million",
+     "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
+     "licence": "Public domain. Natural Earth's terms say: \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+     "vintage": "Natural Earth 5.0.0"
+    }
+   ],
+   "files": {
+    "base/shores.bin": "9c2ecbca06cca6915fc06760ed5fa0ad5e34239f24f7c44f7f82b83b998d1dfb"
+   }
+  },
+  {
+   "id": "terrain",
+   "title": "Terrain shading",
+   "path": "terrain/{z}/{x}/{y}.webp",
+   "format": "raster_tiles",
+   "geometry_type": "Raster",
+   "feature_count": 1994,
+   "bytes": 37562964,
+   "source": "Terrain Tiles on AWS Open Data, made by Mapzen from USGS, NASA and NOAA height data",
+   "source_url": "https://registry.opendata.aws/terrain-tiles/",
+   "licence": "Public domain. The height tiles used here come only from SRTM, GMTED2010 and ETOPO1, all in the public domain in the United States. The makers of the tiles ask users to show the attribution text.",
+   "attribution": "Terrain: SRTM and GMTED2010 data courtesy of the U.S. Geological Survey, ETOPO1 data from the U.S. National Oceanic and Atmospheric Administration, tiles by Mapzen",
+   "vintage": "Height tiles made in 2017 from surveys of 2000 to 2010",
+   "retrieved": "2026-12-29",
+   "notes": "Shaded relief for land and, more faintly, the sea floor. Black pixels are shade and white pixels are light; the opacity of the pixel carries the strength, so land and water colours show through. Shallow sea is slightly lighter than deep sea, which marks the edge of the continental shelf. Heights are stretched to show relief, more at low zooms: read the shading as a picture, not as a measurement. Lakes are blank. Every tile inside the bounds exists.",
+   "fields": {},
+   "checks": {
+    "tiles_by_zoom": {
+     "2": 4,
+     "3": 9,
+     "4": 30,
+     "5": 108,
+     "6": 391,
+     "7": 1452
+    },
+    "largest_tile_bytes": 49020
+   },
+   "sources": [
+    {
+     "source": "Terrain Tiles on AWS Open Data, made by Mapzen from USGS, NASA and NOAA height data",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licence": "Public domain. The height tiles used here come only from SRTM, GMTED2010 and ETOPO1, all in the public domain in the United States. The makers of the tiles ask users to show the attribution text.",
+     "vintage": "Height tiles made in 2017 from surveys of 2000 to 2010"
+    }
+   ],
+   "tile_size": 256,
+   "min_zoom": 2,
+   "max_zoom": 7,
+   "scheme": "xyz",
+   "bounds": [
+    -170.0,
+    15.0,
+    -50.0,
+    72.0
+   ],
+   "attribution_full": "ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich; Canada terrain data contains information licensed under the Open Government Licence – Canada; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain data © Kartverket; United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey."
+  },
+  {
+   "id": "hex",
+   "title": "Hex World",
+   "path": "hex/",
+   "format": "hexagons",
+   "geometry_type": "Hexagon",
+   "feature_count": 78676,
+   "bytes": 1816714,
+   "source": "US Geological Survey, Multi-Resolution Land Characteristics Consortium, National Land Cover Database: NLCD 2021 Land Cover L48; US Geological Survey, Multi-Resolution Land Characteristics Consortium, National Land Cover Database: NLCD 2016 Land Cover AK; US Geological Survey, Multi-Resolution Land Characteristics Consortium, National Land Cover Database: NLCD 2001 Land Cover HI; US Geological Survey, Multi-Resolution Land Characteristics Consortium, Rangeland Condition Monitoring Assessment and Projection (RCMAP): bare ground, 2025; US Geological Survey, NASA and NOAA; tiles by Mapzen, Terrain Tiles on AWS Open Data: SRTM, GMTED2010 and ETOPO1 heights and depths; US Census Bureau, Cartographic Boundary Files 2021 (states and coast), as simplified for data/geo/base; Natural Earth, 1:10 million lakes, Canada, Mexico and other land, as prepared for data/geo/base",
+   "source_url": "https://www.mrlc.gov/data/nlcd-2021-land-cover-conus",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.; Public domain: every tile used here names only SRTM, GMTED2010 and ETOPO1 as its sources.; Public domain (Natural Earth terms of use)",
+   "attribution": "US Geological Survey, Multi-Resolution Land Characteristics Consortium; Terrain: SRTM and GMTED2010 data courtesy of the U.S. Geological Survey, ETOPO1 data from the U.S. National Oceanic and Atmospheric Administration, tiles by Mapzen; US Census Bureau; Made with Natural Earth",
+   "vintage": "Land cover of 2021; Land cover of 2016; Land cover of 2001; Bare ground of 2025; Height tiles made in 2017 from surveys of 2000 to 2010; Boundaries as of 1 January 2021; Natural Earth 5.0.0; Natural Earth 5.1.1",
+   "retrieved": "2026-12-29",
+   "notes": "The ground of the hexagon map: height, land cover, relief and region of every hexagon. hex/manifest.json gives the rules.",
+   "fields": {
+    "cell": "Number of the hexagon in its grid: row x cols + column. Row 0 is the southernmost row.",
+    "elev": "Mean height of the land in metres. The surface for a lake. The mean depth, below zero, for the sea.",
+    "rough": "Standard deviation of the heights of the land, in metres.",
+    "cover": "Place in the list `cover`: the class with the most land after grouping.",
+    "relief": "Place in the list `relief`, from the local relief at the middle of the land.",
+    "region": "Place in the list `regions`. 0 for sea, the Great Lakes and foreign land.",
+    "state": "Place in the list `states` (postal codes). 0 as for `region`.",
+    "forest": "Forest as a share of the land, 0 to 100.",
+    "urban": "Developed land (low, medium and high intensity) as a share of the land, 0 to 100.",
+    "coast": "Bit k is set when neighbour k is water and this hexagon is land. Neighbours run anticlockwise from the east."
+   },
+   "checks": {},
+   "sources": [
+    {
+     "source": "US Geological Survey, Multi-Resolution Land Characteristics Consortium, National Land Cover Database: NLCD 2021 Land Cover L48",
+     "url": "https://www.mrlc.gov/data/nlcd-2021-land-cover-conus",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Land cover of 2021",
+     "citation": "Dewitz, J., 2023, National Land Cover Database (NLCD) 2021 Products, https://doi.org/10.5066/P9JZ7AO3",
+     "download": [
+      "https://www.mrlc.gov/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&format=image/tiff&geotiff:compression=Deflate&coverageId=mrlc_download__NLCD_2021_Land_Cover_L48&scalesize=i(4836),j(3133)&interpolation=http://www.opengis.net/def/interpolation/OGC/1/nearest-neighbor"
+     ]
+    },
+    {
+     "source": "US Geological Survey, Multi-Resolution Land Characteristics Consortium, National Land Cover Database: NLCD 2016 Land Cover AK",
+     "url": "https://www.mrlc.gov/data/nlcd-2016-land-cover-alaska",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Land cover of 2016",
+     "citation": "Dewitz, J., 2019, National Land Cover Database (NLCD) 2016 Products, https://doi.org/10.5066/P96HHBIE",
+     "download": [
+      "https://www.mrlc.gov/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&format=image/tiff&geotiff:compression=Deflate&coverageId=mrlc_download__NLCD_2016_Land_Cover_AK&scalesize=i(2485),j(1357)&interpolation=http://www.opengis.net/def/interpolation/OGC/1/nearest-neighbor"
+     ]
+    },
+    {
+     "source": "US Geological Survey, Multi-Resolution Land Characteristics Consortium, National Land Cover Database: NLCD 2001 Land Cover HI",
+     "url": "https://www.mrlc.gov/data/nlcd-2001-land-cover-hawaii",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Land cover of 2001",
+     "citation": "U.S. Geological Survey, National Land Cover Database (NLCD) 2001 Land Cover, Hawaii",
+     "download": [
+      "https://www.mrlc.gov/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&format=image/tiff&geotiff:compression=Deflate&coverageId=mrlc_download__NLCD_2001_Land_Cover_HI&scalesize=i(1166),j(757)&interpolation=http://www.opengis.net/def/interpolation/OGC/1/nearest-neighbor"
+     ]
+    },
+    {
+     "source": "US Geological Survey, Multi-Resolution Land Characteristics Consortium, Rangeland Condition Monitoring Assessment and Projection (RCMAP): bare ground, 2025",
+     "url": "https://www.mrlc.gov/data/type/rcmap-time-series-cover",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Bare ground of 2025",
+     "citation": "Rigge, M., Bunde, B., and Postma, K., 2026, Rangeland Condition Monitoring Assessment and Projection (RCMAP) Fractional Component Time-Series Across Western North America from 1985-2025: U.S. Geological Survey data release, https://doi.org/10.5066/P138CYEL",
+     "download": [
+      "https://www.mrlc.gov/geoserver/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=mrlc_bare_westernconus_year_data:bare_westernconus_year_data&crs=EPSG:3857&bbox=-15010687.9,2509009.5,-9745027.9,6926419.5&width=3510&height=2945&format=GeoTIFF&time=2025-01-01T00:00:00.000Z"
+     ]
+    },
+    {
+     "source": "US Geological Survey, NASA and NOAA; tiles by Mapzen, Terrain Tiles on AWS Open Data: SRTM, GMTED2010 and ETOPO1 heights and depths",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licence": "Public domain: every tile used here names only SRTM, GMTED2010 and ETOPO1 as its sources.",
+     "vintage": "Height tiles made in 2017 from surveys of 2000 to 2010"
+    },
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021 (states and coast), as simplified for data/geo/base",
+     "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    },
+    {
+     "source": "Natural Earth, 1:10 million lakes, Canada, Mexico and other land, as prepared for data/geo/base",
+     "url": "https://www.naturalearthdata.com/",
+     "licence": "Public domain (Natural Earth terms of use)",
+     "vintage": "Natural Earth 5.0.0; Natural Earth 5.1.1"
+    }
+   ],
+   "files": {
+    "hex/level0.bin": "f55a9b63af0c897e51b2a5bd2579e4855f1d3518726e69f8ad114edab4f4c774",
+    "hex/level1.bin": "5efc5653c1c904b1fc667ea943c557f1f025f1d83e0f10eb1cb579bc90995327",
+    "hex/relief.webp": "94a25c42b2b3ebd60e9885de96754e4cf07b376ab8d9c8f97a2ccda18b50732c",
+    "hex/heights.webp": "c57bece5ef059eed032a524ec5eb0568ff26a6f92e45358faaac7d9821e25c6e"
+   }
+  },
+  {
+   "id": "offshore_platforms",
+   "title": "Offshore oil and gas platforms in federal waters",
+   "path": "infra/offshore_platforms.geojson",
+   "format": "geojson",
+   "geometry_type": "Point",
+   "feature_count": 688,
+   "bytes": 224984,
+   "source": "Bureau of Ocean Energy Management, Platform structures, Gulf of America (raw data); Bureau of Ocean Energy Management, Platform structures, masters and locations, Pacific",
+   "source_url": "https://www.data.boem.gov/Main/RawData.aspx",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "Bureau of Ocean Energy Management",
+   "vintage": "Published 29 December 2026; Published 1 December 2026",
+   "retrieved": "2026-12-29",
+   "notes": "Structures without a removal date that BOEM marks as major (at least 6 completions, or more than 2 pieces of production equipment), and every structure in 1,000 feet of water or more. The table does not say what a platform produces, or whether it produces today. Platforms in state waters are not in it.",
+   "fields": {
+    "id": "BOEM's complex number and structure number.",
+    "name": "Name in BOEM's table. Without one: area, block and structure letter.",
+    "named": "True when BOEM's table gives a name. Left out otherwise.",
+    "waters": "Gulf or Pacific.",
+    "area": "BOEM's code of the lease area. SM means South Marsh Island in the Gulf, and another area in the Pacific.",
+    "area_name": "Name of the lease area. Gulf only.",
+    "block": "Lease block.",
+    "structure": "Letter of the structure in its block. Gulf only.",
+    "type": "Kind of structure in BOEM's words.",
+    "floating": "True for a floating platform. Left out for one that stands on the sea floor.",
+    "water_depth_ft": "Depth of the water in feet.",
+    "installed": "Year of installation.",
+    "operator": "Company in BOEM's table. Gulf only."
+   },
+   "checks": {},
+   "sources": [
+    {
+     "source": "Bureau of Ocean Energy Management, Platform structures, Gulf of America (raw data)",
+     "url": "https://www.data.boem.gov/Main/RawData.aspx",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Published 29 December 2026",
+     "download": [
+      "https://www.data.boem.gov/Platform/Files/PlatStrucRawData.zip"
+     ]
+    },
+    {
+     "source": "Bureau of Ocean Energy Management, Platform structures, masters and locations, Pacific",
+     "url": "https://www.data.boem.gov/Main/Platform.aspx",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Published 1 December 2026",
+     "download": [
+      "https://www.data.boem.gov/Platform/Files/platstrupacdelimit.zip",
+      "https://www.data.boem.gov/Platform/Files/platmastpacdelimit.zip",
+      "https://www.data.boem.gov/Platform/Files/platlocpacdelimit.zip"
+     ]
+    }
+   ],
+   "files": {
+    "infra/offshore_platforms.geojson": "4a629f928c9df456b6a9ccfe529e0dbcafc0d3f2a76144b3a86e8bf42404577f"
+   }
+  },
+  {
+   "id": "oil_fields",
+   "title": "Producing shale plays and sedimentary basins of the lower 48 states",
+   "path": "infra/oil_fields.geojson",
+   "format": "geojson",
+   "geometry_type": "Polygon",
+   "feature_count": 61,
+   "bytes": 78153,
+   "source": "US Energy Information Administration, Tight oil and shale gas plays, lower 48 states; US Energy Information Administration, Sedimentary basins, lower 48 states",
+   "source_url": "https://www.eia.gov/maps/maps.htm",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "U.S. Energy Information Administration, Enverus DrillingInfo Inc., the U.S. Geological Survey; US Energy Information Administration",
+   "vintage": "December 2021; May 2011",
+   "retrieved": "2026-12-29",
+   "notes": "Plays: only those whose output EIA reports each month, and the Monterey plays, which EIA lists as tight oil. Basins: all that EIA draws. Not every basin yields oil today. EIA draws no outline for Alaska, Nevada or Florida, and none for the Austin Chalk or Mississippian plays. Outlines are simplified to about 1.5 km.",
+   "fields": {
+    "id": "EIA's number for a play. For a basin, its name.",
+    "name": "Name of the play or basin.",
+    "kind": "play or basin.",
+    "basin": "Basin that holds the play.",
+    "states": "States that hold at least 1% of the outline, largest share first. For an outline at sea, the nearest state.",
+    "output_area": "Producing area with crude output in /api/map/basins. Matched by name for this map.",
+    "oil_series": "Monthly tight oil output of the whole formation in EIA's Short-Term Energy Outlook. Several outlines share one series: never add them up.",
+    "gas_series": "The same for shale gas.",
+    "area_km2": "Area in EIA's table.",
+    "label": "Longitude and latitude of a good place for the name."
+   },
+   "checks": {},
+   "sources": [
+    {
+     "source": "US Energy Information Administration, Tight oil and shale gas plays, lower 48 states",
+     "url": "https://www.eia.gov/maps/maps.htm",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "December 2021",
+     "download": [
+      "https://www.eia.gov/maps/map_data/TightOil_ShaleGas_Plays_Lower48_EIA.zip"
+     ]
+    },
+    {
+     "source": "US Energy Information Administration, Sedimentary basins, lower 48 states",
+     "url": "https://www.eia.gov/maps/maps.htm",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "May 2011",
+     "download": [
+      "https://www.eia.gov/maps/map_data/SedimentaryBasins_US_EIA.zip"
+     ]
+    }
+   ],
+   "files": {
+    "infra/oil_fields.geojson": "1ce2d600aa8938b310ff5bc652624d1d3270defd3375e8f088100d1243681a90"
+   }
+  },
+  {
+   "id": "storms",
+   "title": "Atlantic storms near the US Gulf and East Coasts, 2000 to 2025",
+   "path": "storms.json",
+   "format": "geojson",
+   "geometry_type": "LineString",
+   "feature_count": 155,
+   "bytes": 341712,
+   "source": "National Hurricane Center, Atlantic hurricane database (HURDAT2); US Census Bureau, Cartographic Boundary Files 2021, states at 1:5,000,000",
+   "source_url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+   "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+   "attribution": "National Hurricane Center; US Census Bureau",
+   "vintage": "Seasons 2000 to 2025; Boundaries as of 1 January 2021",
+   "retrieved": "2026-12-29",
+   "notes": "Wind of 34 knots or more while the centre was within 150 nautical miles of a Gulf or Atlantic state. Every track is drawn in full. The source ends with the 2025 season. NHC adds each season in the following spring, so later storms are missing here. NHC corrects these tracks after each storm. They are not what was known at the time. A track shows where the centre was. Wind, rain and flooding reach much further, and a track says nothing about any refinery.",
+   "fields": {
+    "id": "Basin, storm number and season. BARREL's live storm feed uses the same id",
+    "year": "Hurricane season",
+    "max_wind_kt": "Highest one-minute wind of the whole storm, in knots",
+    "max_category": "Highest Saffir-Simpson category. Null if the storm never was a hurricane",
+    "min_pressure_mb": "Lowest central pressure, in millibars",
+    "near": "One entry for each EIA region with a Gulf or Atlantic state that the storm came near. closest_nm is in nautical miles, and 0 means over land. max_wind_kt is the highest wind while near. from and to are the first and last hour near. BARREL works all four out along straight lines between the recorded positions",
+    "landfalls": "Rows that NHC marks L, for landfall. state is a US postal code, PR and VI included, or null outside the United States. category is null when the storm was not a hurricane at that moment",
+    "times, wind_kt, pressure_mb, status": "One value for each point of the line, in the same order. Times are UTC"
+   },
+   "checks": {},
+   "sources": [
+    {
+     "source": "National Hurricane Center, Atlantic hurricane database (HURDAT2)",
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Seasons 2000 to 2025"
+    },
+    {
+     "source": "US Census Bureau, Cartographic Boundary Files 2021, states at 1:5,000,000",
+     "url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_state_5m.zip",
+     "licence": "Public domain: a work of the United States government (17 U.S.C. 105). Credit the agency.",
+     "vintage": "Boundaries as of 1 January 2021"
+    }
+   ],
+   "files": {
+    "storms.json": "d78a6090207f0560efacfb7521dd47e384d64953e2d731373ed22858a5bc56e0"
+   }
+  }
+ ],
+ "unavailable": [
+  {
+   "what": "Current EIA layers of pipelines, terminals, plants and ports",
+   "why": "EIA closed its ArcGIS map services to the public. They answer 'Token Required' (code 499). BARREL does not try to get round that.",
+   "instead": "EIA still offers older copies of the same layers as open downloads at www.eia.gov/maps/map_data/. BARREL uses those. Each layer states its date.",
+   "checked": "2026-12-29"
+  },
+  {
+   "what": "Pipeline capacity",
+   "why": "EIA's layers name the pipeline and its operator, but give no capacity. No open source lists capacity for every line.",
+   "instead": "Length in miles is given. Capacity stays blank.",
+   "checked": "2026-12-29"
+  },
+  {
+   "what": "EIA's petroleum ports layer with import and export volumes",
+   "why": "It exists only in the closed map services. The file names EIA might use for an open copy all answer 'not found'.",
+   "instead": "The Army Corps of Engineers gives total tonnage by port, petroleum tonnage by waterway, and a list of docks that handle petroleum. BARREL uses those.",
+   "checked": "2026-12-29"
+  },
+  {
+   "what": "A crude oil rail terminal list newer than 2018",
+   "why": "EIA has not published a newer open file.",
+   "instead": "The 2018 list. Several of these terminals have closed or handle little crude oil now.",
+   "checked": "2026-12-29"
+  },
+  {
+   "what": "Exact sites for six biofuel plants",
+   "why": "They appear in EIA's capacity list, but no open federal dataset gives a position that could be confirmed.",
+   "instead": "They are placed at the centre of their town and marked position = town.",
+   "checked": "2026-12-29"
+  },
+  {
+   "what": "The Northeast Home Heating Oil Reserve and other product reserves",
+   "why": "EIA offers no open map file for these terminals.",
+   "instead": "Not shown.",
+   "checked": "2026-12-29"
+  }
+ ],
+ "not_listed": {
+  "reference/": "Facts that the tools read. Each file names its sources.",
+  "hex/manifest.json": "Describes the files of Hex World.",
+  "build_state.json": "What each step was built from."
+ }
+}

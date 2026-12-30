@@ -1,0 +1,10 @@
+/* The map takes everything that the drawer leaves. */
+.screen { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+.map { flex: 1; min-height: 0; }
+.drawer { display: flex; flex: 0 0 clamp(212px, 31%, 330px); flex-direction: column; min-height: 0; border-top: 1px solid var(--line-2); background: var(--bg-1); }
+.tabs { display: flex; flex: none; align-items: center; }
+.tabs > :first-child { flex: 1; border-bottom-color: var(--line-1); }
+.body { flex: 1; min-height: 0; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 1px; height: 100%; background: var(--line-1); }
+.columns > * { min-width: 0; min-height: 0; }
+.words { display: grid; gap: 8px; align-content: start; font: var(--t-table); }

@@ -1,0 +1,26 @@
+# Text has LF line ends in Git and on disk. The Windows scripts get CRLF, because cmd.exe needs it.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# BARREL compares its data files by fingerprint, and the ledger is a chain of fingerprints. Git must not change a byte of them.
+data/** -text
+
+*.parquet binary
+*.npz binary
+*.bin binary
+*.webp binary
+*.png binary
+*.woff2 binary
+*.whl binary
+*.zip binary
+
+# A program writes these. GitHub then folds them in a pull request and leaves them out of the language statistics.
+frontend/src/api/schema.d.ts linguist-generated=true
+**/package-lock.json linguist-generated=true
+**/*.fixture.json linguist-generated=true
+THIRD_PARTY_NOTICES.md linguist-generated=true
+DATA_COVERAGE.md linguist-generated=true
+DATA_DICTIONARY.md linguist-generated=true
+MODEL_VALIDATION.md linguist-generated=true
+data/** linguist-generated=true

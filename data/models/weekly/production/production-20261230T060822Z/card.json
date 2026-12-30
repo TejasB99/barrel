@@ -1,0 +1,5713 @@
+{
+ "name": "production",
+ "version": "production-20261230T060822Z",
+ "created_at": "2026-12-30T06:08:23+00:00",
+ "measure": "production",
+ "label": "Production",
+ "quick": false,
+ "dataset_version": "v20261230T001625Z",
+ "data_fingerprint": "f462013b",
+ "trained_through": "2026-12-18",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "release_times": "1a08ef94",
+ "train_start": "1996-01-01",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "horizons": [
+  1,
+  4,
+  8,
+  12
+ ],
+ "weather": true,
+ "features": [
+  "normal_move",
+  "median_move",
+  "last_year_move",
+  "season_s1",
+  "season_c1",
+  "season_s2",
+  "season_c2",
+  "season_s3",
+  "season_c3",
+  "holidays",
+  "holiday_last_week",
+  "level_vs_normal",
+  "level_vs_year",
+  "level_vs_last_year",
+  "move_1w",
+  "move_1w_lag1",
+  "move_1w_lag2",
+  "move_1w_lag3",
+  "move_4w",
+  "move_13w",
+  "production",
+  "production_last",
+  "imports",
+  "imports_last",
+  "runs",
+  "runs_last",
+  "outflow",
+  "outflow_last",
+  "us_demand",
+  "us_demand_last",
+  "us_exports",
+  "us_exports_last",
+  "us_stocks",
+  "gulf_stocks",
+  "east_stocks",
+  "margin",
+  "east_gulf",
+  "brent_wti",
+  "price_trend",
+  "heat_last_week",
+  "heat_last_4w",
+  "cool_last_4w",
+  "heat_known",
+  "cool_known",
+  "heat_season",
+  "cool_season"
+ ],
+ "tree_settings": {
+  "boosting": {
+   "objective": "quantile",
+   "alpha": 0.5,
+   "num_leaves": 15,
+   "learning_rate": 0.04,
+   "min_child_samples": 60,
+   "feature_fraction": 0.4,
+   "bagging_fraction": 0.7,
+   "bagging_freq": 1,
+   "lambda_l2": 5.0,
+   "rounds": 200
+  },
+  "forest": {
+   "objective": "l2",
+   "boosting": "rf",
+   "num_leaves": 63,
+   "min_child_samples": 20,
+   "feature_fraction": 0.3,
+   "bagging_fraction": 0.632,
+   "bagging_freq": 1,
+   "rounds": 100
+  }
+ },
+ "ridge_penalties": [
+  0.1,
+  0.3,
+  1.0,
+  3.0,
+  10.0,
+  30.0,
+  100.0
+ ],
+ "min_gain_pct": 2.0,
+ "sarimax_order": [
+  2,
+  1,
+  1
+ ],
+ "error_weeks": 260,
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.10.0",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.15.0"
+ },
+ "seconds": 407.7,
+ "unavailable": {},
+ "models": [
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.US",
+   "name": "Finished gasoline production, refiners and blenders, United States",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 188.6003039092236,
+    "rmse": 294.87948452960444,
+    "bias": 10.774090122824429,
+    "direction": 0.7252747252747253,
+    "cover80": 0.8146964856230032,
+    "width80": 589.692513121839,
+    "cover95": 0.952076677316294,
+    "width95": 1077.891284729472,
+    "rule_mae": 212.13972578930986
+   },
+   "test": {
+    "n": 256,
+    "mae": 163.7998308145137,
+    "rmse": 227.9829977642107,
+    "bias": 21.733073186401356,
+    "direction": 0.6705882352941176,
+    "cover80": 0.80859375,
+    "width80": 541.5048838890347,
+    "cover95": 0.96484375,
+    "width95": 1025.9292428605554,
+    "rule_mae": 200.42890623882607
+   },
+   "against": {
+    "last_value": {
+     "mae": 190.6875,
+     "gain_pct": 14.100383709202902,
+     "p_value": 2.7909066816883822e-08
+    },
+    "seasonal_naive": {
+     "mae": 205.4453125,
+     "gain_pct": 20.27083566848783,
+     "p_value": 0.001025464060265451
+    },
+    "average_change": {
+     "mae": 200.42890623882607,
+     "gain_pct": 18.275345663297728,
+     "p_value": 6.776716302307859e-05
+    },
+    "rolling_mean": {
+     "mae": 184.8486328125,
+     "gain_pct": 11.387047703694408,
+     "p_value": 0.010197302940349099
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 9157.180798747246
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.US",
+   "name": "Finished gasoline production, refiners and blenders, United States",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 243.33347242295187,
+    "rmse": 490.22245180427933,
+    "bias": 19.19474913787462,
+    "direction": 0.7154696132596685,
+    "cover80": 0.7654723127035831,
+    "width80": 607.1308804129042,
+    "cover95": 0.9283387622149837,
+    "width95": 1254.072916385921,
+    "rule_mae": 276.73646430508353
+   },
+   "test": {
+    "n": 255,
+    "mae": 181.27921653488488,
+    "rmse": 233.02103290899473,
+    "bias": 46.15747759511517,
+    "direction": 0.6901960784313725,
+    "cover80": 0.8431372549019608,
+    "width80": 662.0827011093292,
+    "cover95": 0.996078431372549,
+    "width95": 1396.9523561374087,
+    "rule_mae": 251.67764668960612
+   },
+   "against": {
+    "last_value": {
+     "mae": 250.90980392156862,
+     "gain_pct": 27.751242198750205,
+     "p_value": 4.6414595486246545e-08
+    },
+    "seasonal_naive": {
+     "mae": 205.52941176470588,
+     "gain_pct": 11.798892928075478,
+     "p_value": 0.07560105391809288
+    },
+    "average_change": {
+     "mae": 251.67764668960612,
+     "gain_pct": 27.971665771948185,
+     "p_value": 2.7710519848088355e-06
+    },
+    "rolling_mean": {
+     "mae": 235.98921568627452,
+     "gain_pct": 23.183262418279927,
+     "p_value": 3.4249937857664444e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 8961.395427033362
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.US",
+   "name": "Finished gasoline production, refiners and blenders, United States",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 308.17206984431925,
+    "rmse": 634.8266451027673,
+    "bias": 28.906956655554414,
+    "direction": 0.770949720670391,
+    "cover80": 0.7525083612040134,
+    "width80": 693.837051874827,
+    "cover95": 0.9230769230769231,
+    "width95": 1602.194213852853,
+    "rule_mae": 378.2106148719598
+   },
+   "test": {
+    "n": 251,
+    "mae": 184.2831962243871,
+    "rmse": 241.89698262038263,
+    "bias": 52.5736421564053,
+    "direction": 0.788,
+    "cover80": 0.8924302788844621,
+    "width80": 755.8472692081909,
+    "cover95": 0.9880478087649402,
+    "width95": 2154.219532232184,
+    "rule_mae": 307.0430282227389
+   },
+   "against": {
+    "last_value": {
+     "mae": 301.9561752988048,
+     "gain_pct": 38.97021776685733,
+     "p_value": 1.0092156287752748e-07
+    },
+    "seasonal_naive": {
+     "mae": 197.09163346613545,
+     "gain_pct": 6.498721948006548,
+     "p_value": 0.4023732240452193
+    },
+    "average_change": {
+     "mae": 307.0430282227389,
+     "gain_pct": 39.981312296496064,
+     "p_value": 2.894437377637549e-06
+    },
+    "rolling_mean": {
+     "mae": 281.4671314741036,
+     "gain_pct": 34.527631962120566,
+     "p_value": 3.7980809535741388e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 9014.454898076709
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.US",
+   "name": "Finished gasoline production, refiners and blenders, United States",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 358.9126717337515,
+    "rmse": 712.4492139398278,
+    "bias": 37.5304072461338,
+    "direction": 0.7853107344632768,
+    "cover80": 0.7285223367697594,
+    "width80": 712.0205532052734,
+    "cover95": 0.9037800687285223,
+    "width95": 1929.7329103015068,
+    "rule_mae": 437.2180790668593
+   },
+   "test": {
+    "n": 247,
+    "mae": 185.89345163779092,
+    "rmse": 244.3223460081342,
+    "bias": 48.47610519831903,
+    "direction": 0.8299595141700404,
+    "cover80": 0.9109311740890689,
+    "width80": 856.0463461025436,
+    "cover95": 0.979757085020243,
+    "width95": 3112.639249750558,
+    "rule_mae": 321.3983801665634
+   },
+   "against": {
+    "last_value": {
+     "mae": 339.0404858299595,
+     "gain_pct": 45.17072166684456,
+     "p_value": 1.6682937544664924e-09
+    },
+    "seasonal_naive": {
+     "mae": 190.50607287449392,
+     "gain_pct": 2.4212462978761895,
+     "p_value": 0.7780886945117138
+    },
+    "average_change": {
+     "mae": 321.3983801665634,
+     "gain_pct": 42.16104899425679,
+     "p_value": 0.0002020000929791087
+    },
+    "rolling_mean": {
+     "mae": 332.67712550607285,
+     "gain_pct": 44.12196169033042,
+     "p_value": 1.0586209834719588e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 9134.628939378725
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P1",
+   "name": "Finished gasoline production, refiners and blenders, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 72.23312444029298,
+    "rmse": 109.26445667986751,
+    "bias": 2.9608911610720745,
+    "direction": 0.6804407713498623,
+    "cover80": 0.7987220447284346,
+    "width80": 215.42125081395912,
+    "cover95": 0.952076677316294,
+    "width95": 410.7469031949837,
+    "rule_mae": 81.03178084027039
+   },
+   "test": {
+    "n": 256,
+    "mae": 58.42290760888776,
+    "rmse": 79.49321903150953,
+    "bias": 3.6969103618828534,
+    "direction": 0.6640625,
+    "cover80": 0.77734375,
+    "width80": 174.19625168970953,
+    "cover95": 0.94921875,
+    "width95": 333.64336646590687,
+    "rule_mae": 64.86953115065904
+   },
+   "against": {
+    "last_value": {
+     "mae": 68.015625,
+     "gain_pct": 14.103696600762305,
+     "p_value": 1.1965875511091831e-08
+    },
+    "seasonal_naive": {
+     "mae": 65.1875,
+     "gain_pct": 10.37713118483181,
+     "p_value": 0.12044335103924794
+    },
+    "average_change": {
+     "mae": 64.86953115065904,
+     "gain_pct": 9.937829713612455,
+     "p_value": 0.04213625233123605
+    },
+    "rolling_mean": {
+     "mae": 68.0244140625,
+     "gain_pct": 14.11479479233807,
+     "p_value": 0.0018883764598678745
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3085.5620589109826
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P1",
+   "name": "Finished gasoline production, refiners and blenders, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 90.43541623303976,
+    "rmse": 183.533109748197,
+    "bias": 6.574006715287586,
+    "direction": 0.7472222222222222,
+    "cover80": 0.7719869706840391,
+    "width80": 230.7898259823483,
+    "cover95": 0.9055374592833876,
+    "width95": 435.84719212666005,
+    "rule_mae": 104.95635363484683
+   },
+   "test": {
+    "n": 255,
+    "mae": 64.01453200711053,
+    "rmse": 79.28067000805149,
+    "bias": 6.036584323937044,
+    "direction": 0.7764705882352941,
+    "cover80": 0.8274509803921568,
+    "width80": 217.43966979905406,
+    "cover95": 0.984313725490196,
+    "width95": 436.44595938093846,
+    "rule_mae": 84.7576474073811
+   },
+   "against": {
+    "last_value": {
+     "mae": 92.68235294117648,
+     "gain_pct": 30.931261480015294,
+     "p_value": 2.8669281539749067e-11
+    },
+    "seasonal_naive": {
+     "mae": 65.32549019607843,
+     "gain_pct": 2.0068095700973454,
+     "p_value": 0.7763464506452542
+    },
+    "average_change": {
+     "mae": 84.7576474073811,
+     "gain_pct": 24.47344403103874,
+     "p_value": 0.001008877200012079
+    },
+    "rolling_mean": {
+     "mae": 89.40294117647059,
+     "gain_pct": 28.39773371576938,
+     "p_value": 1.2237406199920797e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3011.763478388555
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P1",
+   "name": "Finished gasoline production, refiners and blenders, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 117.10598647240504,
+    "rmse": 239.0054373215718,
+    "bias": 10.046463267089083,
+    "direction": 0.7960893854748603,
+    "cover80": 0.7692307692307693,
+    "width80": 259.6380939279757,
+    "cover95": 0.9096989966555183,
+    "width95": 573.1427465092163,
+    "rule_mae": 137.60502807562062
+   },
+   "test": {
+    "n": 251,
+    "mae": 66.93261361353572,
+    "rmse": 87.02307183397787,
+    "bias": 7.162224577498167,
+    "direction": 0.804,
+    "cover80": 0.8804780876494024,
+    "width80": 270.7091027262659,
+    "cover95": 0.9960159362549801,
+    "width95": 733.7465127374819,
+    "rule_mae": 102.07649401550418
+   },
+   "against": {
+    "last_value": {
+     "mae": 108.50996015936255,
+     "gain_pct": 38.31661764944387,
+     "p_value": 1.8751347462375315e-10
+    },
+    "seasonal_naive": {
+     "mae": 62.418326693227094,
+     "gain_pct": -7.23231005934426,
+     "p_value": 0.27792659833052785
+    },
+    "average_change": {
+     "mae": 102.07649401550418,
+     "gain_pct": 34.428965004059144,
+     "p_value": 0.0004934836083690739
+    },
+    "rolling_mean": {
+     "mae": 102.36852589641434,
+     "gain_pct": 34.61602281812268,
+     "p_value": 3.0134442623654235e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 3031.0427682486065
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P1",
+   "name": "Finished gasoline production, refiners and blenders, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 134.92239291438838,
+    "rmse": 265.890075056028,
+    "bias": 12.796407857218933,
+    "direction": 0.8050847457627118,
+    "cover80": 0.7147766323024055,
+    "width80": 249.83952219090864,
+    "cover95": 0.8934707903780069,
+    "width95": 722.6270027919676,
+    "rule_mae": 155.41242934842646
+   },
+   "test": {
+    "n": 247,
+    "mae": 69.27174488280966,
+    "rmse": 88.09141005725867,
+    "bias": 5.286143186425303,
+    "direction": 0.7918367346938775,
+    "cover80": 0.8987854251012146,
+    "width80": 287.38252488733656,
+    "cover95": 0.9959514170040485,
+    "width95": 1062.1054231584767,
+    "rule_mae": 115.46639681850881
+   },
+   "against": {
+    "last_value": {
+     "mae": 120.99595141700405,
+     "gain_pct": 42.74870847201371,
+     "p_value": 2.5374226958253696e-10
+    },
+    "seasonal_naive": {
+     "mae": 60.95141700404859,
+     "gain_pct": -13.650753809724247,
+     "p_value": 0.032352231610415
+    },
+    "average_change": {
+     "mae": 115.46639681850881,
+     "gain_pct": 40.00700914596681,
+     "p_value": 0.00018987439396099705
+    },
+    "rolling_mean": {
+     "mae": 116.01012145748987,
+     "gain_pct": 40.288188640339264,
+     "p_value": 1.0683200359310087e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 3078.102122416795
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P2",
+   "name": "Finished gasoline production, refiners and blenders, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 58.851944837606574,
+    "rmse": 87.0518752219297,
+    "bias": 2.8652287610486775,
+    "direction": 0.7123287671232876,
+    "cover80": 0.7891373801916933,
+    "width80": 184.3155324643311,
+    "cover95": 0.9456869009584664,
+    "width95": 314.3259211366917,
+    "rule_mae": 68.36821914917026
+   },
+   "test": {
+    "n": 256,
+    "mae": 50.396604508242184,
+    "rmse": 71.58282480486848,
+    "bias": 1.6374786899571205,
+    "direction": 0.6745098039215687,
+    "cover80": 0.80859375,
+    "width80": 155.82054466996786,
+    "cover95": 0.95703125,
+    "width95": 293.13522715624265,
+    "rule_mae": 56.79765625528394
+   },
+   "against": {
+    "last_value": {
+     "mae": 58.6796875,
+     "gain_pct": 14.115758526760757,
+     "p_value": 8.77702881689765e-09
+    },
+    "seasonal_naive": {
+     "mae": 51.6640625,
+     "gain_pct": 2.453268152805088,
+     "p_value": 0.7335028591878529
+    },
+    "average_change": {
+     "mae": 56.79765625528394,
+     "gain_pct": 11.269922333188276,
+     "p_value": 0.01372800391711663
+    },
+    "rolling_mean": {
+     "mae": 59.943359375,
+     "gain_pct": 15.926292697468314,
+     "p_value": 0.00023306890460165436
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 2448.037044486232
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P2",
+   "name": "Finished gasoline production, refiners and blenders, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 76.03870616862083,
+    "rmse": 132.5090200383277,
+    "bias": 5.734388837546472,
+    "direction": 0.7166666666666667,
+    "cover80": 0.7980456026058632,
+    "width80": 205.51339688968986,
+    "cover95": 0.9283387622149837,
+    "width95": 366.61249313334133,
+    "rule_mae": 87.74751387732576
+   },
+   "test": {
+    "n": 255,
+    "mae": 52.94032436883306,
+    "rmse": 69.83268876275595,
+    "bias": 4.110482294895455,
+    "direction": 0.8385826771653543,
+    "cover80": 0.8627450980392157,
+    "width80": 185.95551941858545,
+    "cover95": 0.9803921568627451,
+    "width95": 382.9906595451649,
+    "rule_mae": 70.82509806273853
+   },
+   "against": {
+    "last_value": {
+     "mae": 79.40392156862745,
+     "gain_pct": 33.3278214438343,
+     "p_value": 4.1764167206351887e-14
+    },
+    "seasonal_naive": {
+     "mae": 51.77647058823529,
+     "gain_pct": -2.2478430209227573,
+     "p_value": 0.7910483028400196
+    },
+    "average_change": {
+     "mae": 70.82509806273853,
+     "gain_pct": 25.252028141299178,
+     "p_value": 0.0001359549053827858
+    },
+    "rolling_mean": {
+     "mae": 76.11078431372549,
+     "gain_pct": 30.443070786637485,
+     "p_value": 1.1467407037518196e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 2372.4054083257615
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P2",
+   "name": "Finished gasoline production, refiners and blenders, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 96.18012546593573,
+    "rmse": 169.73404441629478,
+    "bias": 9.52685457226517,
+    "direction": 0.8011204481792717,
+    "cover80": 0.7625418060200669,
+    "width80": 240.3310086256913,
+    "cover95": 0.9130434782608695,
+    "width95": 453.62425335848366,
+    "rule_mae": 117.40391038428861
+   },
+   "test": {
+    "n": 251,
+    "mae": 53.68641307350095,
+    "rmse": 76.28918943096355,
+    "bias": 2.8533398290962353,
+    "direction": 0.8565737051792829,
+    "cover80": 0.896414342629482,
+    "width80": 232.9266343666489,
+    "cover95": 0.9880478087649402,
+    "width95": 556.9997074015323,
+    "rule_mae": 85.6215140415279
+   },
+   "against": {
+    "last_value": {
+     "mae": 100.11952191235059,
+     "gain_pct": 46.377677351974775,
+     "p_value": 4.0011014459765066e-14
+    },
+    "seasonal_naive": {
+     "mae": 50.06374501992032,
+     "gain_pct": -7.236110786636463,
+     "p_value": 0.524630071809988
+    },
+    "average_change": {
+     "mae": 85.6215140415279,
+     "gain_pct": 37.297986756620396,
+     "p_value": 7.412682492481149e-06
+    },
+    "rolling_mean": {
+     "mae": 98.42231075697211,
+     "gain_pct": 45.45300485164856,
+     "p_value": 1.1012916874673775e-11
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 2391.682160977213
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P2",
+   "name": "Finished gasoline production, refiners and blenders, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 108.65553158931753,
+    "rmse": 186.9392715505761,
+    "bias": 14.97810114416845,
+    "direction": 0.8107344632768362,
+    "cover80": 0.7216494845360825,
+    "width80": 244.87353859794618,
+    "cover95": 0.9072164948453608,
+    "width95": 563.4920613029551,
+    "rule_mae": 128.29322045491222
+   },
+   "test": {
+    "n": 247,
+    "mae": 60.3379122108704,
+    "rmse": 84.67830372389832,
+    "bias": 1.4165157495144611,
+    "direction": 0.9135802469135802,
+    "cover80": 0.9109311740890689,
+    "width80": 290.0618667288097,
+    "cover95": 0.9919028340080972,
+    "width95": 751.8085970628749,
+    "rule_mae": 89.88582973829514
+   },
+   "against": {
+    "last_value": {
+     "mae": 120.52226720647774,
+     "gain_pct": 49.936295085206126,
+     "p_value": 8.23337654770399e-14
+    },
+    "seasonal_naive": {
+     "mae": 48.62348178137652,
+     "gain_pct": -24.0921258624895,
+     "p_value": 0.08501168022494769
+    },
+    "average_change": {
+     "mae": 89.88582973829514,
+     "gain_pct": 32.87272044264847,
+     "p_value": 0.0032693208864730057
+    },
+    "rolling_mean": {
+     "mae": 123.34514170040485,
+     "gain_pct": 51.08205205404344,
+     "p_value": 6.439344817689438e-13
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 2403.592071108068
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P3",
+   "name": "Finished gasoline production, refiners and blenders, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "rolling_mean",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": true,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 104.96964638295178,
+    "rmse": 136.86838566835146,
+    "bias": 0.4934617669302136,
+    "direction": 0.6785714285714286,
+    "cover80": 0.8115015974440895,
+    "width80": 340.0025713513307,
+    "cover95": 0.9616613418530351,
+    "width95": 535.8673026931172,
+    "rule_mae": 102.58150684931506
+   },
+   "test": {
+    "n": 256,
+    "mae": 93.2972016618148,
+    "rmse": 119.44983964347252,
+    "bias": 11.754712946968422,
+    "direction": 0.6771653543307087,
+    "cover80": 0.82421875,
+    "width80": 313.22339212209397,
+    "cover95": 0.94921875,
+    "width95": 484.860704225542,
+    "rule_mae": 89.1328125
+   },
+   "against": {
+    "last_value": {
+     "mae": 108.8515625,
+     "gain_pct": 14.289515447410505,
+     "p_value": 3.4505578954146586e-09
+    },
+    "seasonal_naive": {
+     "mae": 134.16796875,
+     "gain_pct": 30.462387907460364,
+     "p_value": 1.7989596755568494e-09
+    },
+    "average_change": {
+     "mae": 123.72578117095672,
+     "gain_pct": 24.59356426862852,
+     "p_value": 5.09853058511984e-11
+    },
+    "rolling_mean": {
+     "mae": 89.1328125,
+     "gain_pct": -4.672116861357645,
+     "p_value": 0.2307992145395635
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1909.25
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P3",
+   "name": "Finished gasoline production, refiners and blenders, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "rolling_mean",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": true,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 116.9409661027991,
+    "rmse": 164.14387740572766,
+    "bias": -2.5165714689460463,
+    "direction": 0.6638888888888889,
+    "cover80": 0.7980456026058632,
+    "width80": 341.3653351031685,
+    "cover95": 0.9446254071661238,
+    "width95": 613.7665468432734,
+    "rule_mae": 129.2472375690608
+   },
+   "test": {
+    "n": 255,
+    "mae": 97.28133569434225,
+    "rmse": 123.90744565722699,
+    "bias": 21.400985732787003,
+    "direction": 0.6627450980392157,
+    "cover80": 0.8313725490196079,
+    "width80": 326.8501661142014,
+    "cover95": 0.9764705882352941,
+    "width95": 601.2775987742881,
+    "rule_mae": 98.74607843137255
+   },
+   "against": {
+    "last_value": {
+     "mae": 116.8,
+     "gain_pct": 16.71118519320013,
+     "p_value": 7.903549084336425e-06
+    },
+    "seasonal_naive": {
+     "mae": 134.10588235294117,
+     "gain_pct": 27.459307535581267,
+     "p_value": 3.325674396755662e-06
+    },
+    "average_change": {
+     "mae": 131.4886272690003,
+     "gain_pct": 26.01539941905131,
+     "p_value": 2.832114140046477e-10
+    },
+    "rolling_mean": {
+     "mae": 98.74607843137255,
+     "gain_pct": 1.483342690969025,
+     "p_value": 0.7519009248469661
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1909.25
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P3",
+   "name": "Finished gasoline production, refiners and blenders, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "rolling_mean",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": true,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 131.24186118056707,
+    "rmse": 188.77576067415953,
+    "bias": 0.6364686759617478,
+    "direction": 0.711484593837535,
+    "cover80": 0.7859531772575251,
+    "width80": 401.6100275783293,
+    "cover95": 0.9331103678929766,
+    "width95": 660.5857229465074,
+    "rule_mae": 155.78631284916202
+   },
+   "test": {
+    "n": 251,
+    "mae": 101.33595240618713,
+    "rmse": 128.11270868893328,
+    "bias": 26.667077203155888,
+    "direction": 0.701195219123506,
+    "cover80": 0.8565737051792829,
+    "width80": 362.6275339094248,
+    "cover95": 0.9920318725099602,
+    "width95": 697.3751110089905,
+    "rule_mae": 100.33864541832669
+   },
+   "against": {
+    "last_value": {
+     "mae": 125.56175298804781,
+     "gain_pct": 19.293933069066604,
+     "p_value": 0.001906313983923392
+    },
+    "seasonal_naive": {
+     "mae": 131.996015936255,
+     "gain_pct": 23.228021931263864,
+     "p_value": 0.00017462764877866302
+    },
+    "average_change": {
+     "mae": 137.71553786040494,
+     "gain_pct": 26.416471241679275,
+     "p_value": 9.080428017598634e-06
+    },
+    "rolling_mean": {
+     "mae": 100.33864541832669,
+     "gain_pct": -0.993941052026881,
+     "p_value": 0.8832788393678015
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1909.25
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P3",
+   "name": "Finished gasoline production, refiners and blenders, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "rolling_mean",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": true,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 143.30485348829163,
+    "rmse": 201.37206775592145,
+    "bias": -1.7258438179251294,
+    "direction": 0.7033898305084746,
+    "cover80": 0.7697594501718213,
+    "width80": 425.6737543618101,
+    "cover95": 0.9312714776632303,
+    "width95": 730.561145217629,
+    "rule_mae": 170.7132768361582
+   },
+   "test": {
+    "n": 247,
+    "mae": 102.15671868282816,
+    "rmse": 128.8078463527238,
+    "bias": 29.373796948472535,
+    "direction": 0.6747967479674797,
+    "cover80": 0.8663967611336032,
+    "width80": 390.4094873354743,
+    "cover95": 0.9919028340080972,
+    "width95": 848.3097445129015,
+    "rule_mae": 104.89676113360323
+   },
+   "against": {
+    "last_value": {
+     "mae": 118.51821862348179,
+     "gain_pct": 13.805050506734462,
+     "p_value": 0.056661726732214465
+    },
+    "seasonal_naive": {
+     "mae": 130.80566801619435,
+     "gain_pct": 21.901917377020176,
+     "p_value": 0.0005223437233511122
+    },
+    "average_change": {
+     "mae": 140.46072866561073,
+     "gain_pct": 27.270262903143127,
+     "p_value": 0.0009038404185753016
+    },
+    "rolling_mean": {
+     "mae": 104.89676113360323,
+     "gain_pct": 2.6121325588739475,
+     "p_value": 0.7559081335612837
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1909.25
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P4",
+   "name": "Finished gasoline production, refiners and blenders, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 12.368934273537636,
+    "rmse": 16.339612768390623,
+    "bias": 0.5546461115926384,
+    "direction": 0.7067039106145251,
+    "cover80": 0.7603833865814696,
+    "width80": 35.51612121792742,
+    "cover95": 0.9329073482428115,
+    "width95": 57.83066430553467,
+    "rule_mae": 13.478767123287671
+   },
+   "test": {
+    "n": 256,
+    "mae": 10.696999815433045,
+    "rmse": 13.489744191751294,
+    "bias": -0.7963981309995312,
+    "direction": 0.659919028340081,
+    "cover80": 0.83203125,
+    "width80": 36.51577342823249,
+    "cover95": 0.9609375,
+    "width95": 62.021194945968666,
+    "rule_mae": 11.9169921875
+   },
+   "against": {
+    "last_value": {
+     "mae": 11.62890625,
+     "gain_pct": 8.013706659359766,
+     "p_value": 0.0071236169135645
+    },
+    "seasonal_naive": {
+     "mae": 20.90625,
+     "gain_pct": 48.83348369299589,
+     "p_value": 1.4537128360397914e-19
+    },
+    "average_change": {
+     "mae": 12.904687498241344,
+     "gain_pct": 17.107641569074516,
+     "p_value": 1.1940446411669111e-05
+    },
+    "rolling_mean": {
+     "mae": 11.9169921875,
+     "gain_pct": 10.237418577370827,
+     "p_value": 0.00738248890221808
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 351.03153406045874
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P4",
+   "name": "Finished gasoline production, refiners and blenders, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 15.036282182651613,
+    "rmse": 21.762352601725198,
+    "bias": 1.2775097174972168,
+    "direction": 0.6515580736543909,
+    "cover80": 0.7263843648208469,
+    "width80": 39.55875794199472,
+    "cover95": 0.9120521172638436,
+    "width95": 71.5211275601491,
+    "rule_mae": 17.84254143646409
+   },
+   "test": {
+    "n": 255,
+    "mae": 12.885961521392614,
+    "rmse": 16.51062221681033,
+    "bias": -1.2016454205446738,
+    "direction": 0.7044534412955465,
+    "cover80": 0.8156862745098039,
+    "width80": 45.09047981153149,
+    "cover95": 0.9725490196078431,
+    "width95": 72.68712344751098,
+    "rule_mae": 15.24313725490196
+   },
+   "against": {
+    "last_value": {
+     "mae": 15.60392156862745,
+     "gain_pct": 17.418442122263965,
+     "p_value": 0.0006849916532881232
+    },
+    "seasonal_naive": {
+     "mae": 20.67450980392157,
+     "gain_pct": 37.672227087346045,
+     "p_value": 2.744117226082068e-07
+    },
+    "average_change": {
+     "mae": 16.14901961850533,
+     "gain_pct": 20.205920694860914,
+     "p_value": 3.2736301388337904e-05
+    },
+    "rolling_mean": {
+     "mae": 15.24313725490196,
+     "gain_pct": 15.46384903640039,
+     "p_value": 0.010767997630899301
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 349.45358691460825
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P4",
+   "name": "Finished gasoline production, refiners and blenders, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 18.50360720379611,
+    "rmse": 25.49282941929759,
+    "bias": 2.0162552353274066,
+    "direction": 0.6837606837606838,
+    "cover80": 0.7357859531772575,
+    "width80": 49.53721310075657,
+    "cover95": 0.9163879598662207,
+    "width95": 83.18063319947593,
+    "rule_mae": 22.424581005586592
+   },
+   "test": {
+    "n": 251,
+    "mae": 14.60240177336481,
+    "rmse": 18.08132451715365,
+    "bias": -1.6363564489629674,
+    "direction": 0.7355371900826446,
+    "cover80": 0.848605577689243,
+    "width80": 53.6924658826867,
+    "cover95": 0.9800796812749004,
+    "width95": 88.75894847274667,
+    "rule_mae": 19.72410358565737
+   },
+   "against": {
+    "last_value": {
+     "mae": 20.274900398406373,
+     "gain_pct": 27.977935839760903,
+     "p_value": 1.1189790884045697e-05
+    },
+    "seasonal_naive": {
+     "mae": 20.298804780876495,
+     "gain_pct": 28.062750831902505,
+     "p_value": 0.0004206101523765223
+    },
+    "average_change": {
+     "mae": 18.98247009630493,
+     "gain_pct": 23.074280115909307,
+     "p_value": 3.138071841866921e-07
+    },
+    "rolling_mean": {
+     "mae": 19.72410358565737,
+     "gain_pct": 25.966715242850736,
+     "p_value": 0.00041284250461366635
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 346.4821782267346
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P4",
+   "name": "Finished gasoline production, refiners and blenders, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 20.62084969094365,
+    "rmse": 27.480744253163046,
+    "bias": 3.0842069974325805,
+    "direction": 0.7053824362606232,
+    "cover80": 0.6872852233676976,
+    "width80": 51.907868377386514,
+    "cover95": 0.8969072164948454,
+    "width95": 87.0391163628233,
+    "rule_mae": 25.320338984036404
+   },
+   "test": {
+    "n": 247,
+    "mae": 15.115422535712492,
+    "rmse": 19.00072193356766,
+    "bias": -2.362152542798323,
+    "direction": 0.7682926829268293,
+    "cover80": 0.8744939271255061,
+    "width80": 60.18565420374919,
+    "cover95": 1.0,
+    "width95": 106.0173306513272,
+    "rule_mae": 20.576518246301596
+   },
+   "against": {
+    "last_value": {
+     "mae": 23.39271255060729,
+     "gain_pct": 35.3840538885257,
+     "p_value": 2.580203170257083e-06
+    },
+    "seasonal_naive": {
+     "mae": 20.05668016194332,
+     "gain_pct": 24.63646818084405,
+     "p_value": 0.0036551152007422475
+    },
+    "average_change": {
+     "mae": 20.576518246301596,
+     "gain_pct": 26.54042654456702,
+     "p_value": 9.411895066115031e-07
+    },
+    "rolling_mean": {
+     "mae": 23.247975708502025,
+     "gain_pct": 34.98176905705977,
+     "p_value": 3.0720698149870825e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 352.44315988889986
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P5",
+   "name": "Finished gasoline production, refiners and blenders, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 33.19508902594163,
+    "rmse": 51.11464694780987,
+    "bias": 3.264953559260643,
+    "direction": 0.6648199445983379,
+    "cover80": 0.7476038338658147,
+    "width80": 94.6632985888163,
+    "cover95": 0.9361022364217252,
+    "width95": 183.2651959171187,
+    "rule_mae": 37.94794520547945
+   },
+   "test": {
+    "n": 256,
+    "mae": 29.34376172490888,
+    "rmse": 38.05818444732111,
+    "bias": 5.5691503491101235,
+    "direction": 0.7137254901960784,
+    "cover80": 0.828125,
+    "width80": 95.55030626003311,
+    "cover95": 0.95703125,
+    "width95": 181.69350983672163,
+    "rule_mae": 34.796875
+   },
+   "against": {
+    "last_value": {
+     "mae": 34.796875,
+     "gain_pct": 15.671272995322482,
+     "p_value": 4.4157590907730574e-10
+    },
+    "seasonal_naive": {
+     "mae": 44.578125,
+     "gain_pct": 34.1745268000642,
+     "p_value": 8.563010343949203e-10
+    },
+    "average_change": {
+     "mae": 37.433593662344634,
+     "gain_pct": 21.611154970604684,
+     "p_value": 2.5359399658142366e-07
+    },
+    "rolling_mean": {
+     "mae": 32.9423828125,
+     "gain_pct": 10.923985396179726,
+     "p_value": 0.00880347036831047
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1285.866422769897
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P5",
+   "name": "Finished gasoline production, refiners and blenders, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 46.035304315380394,
+    "rmse": 82.98828799660104,
+    "bias": 6.176318992588036,
+    "direction": 0.7142857142857143,
+    "cover80": 0.762214983713355,
+    "width80": 114.26415066316822,
+    "cover95": 0.9283387622149837,
+    "width95": 204.7196753530956,
+    "rule_mae": 50.951933654105616
+   },
+   "test": {
+    "n": 255,
+    "mae": 34.152089589425344,
+    "rmse": 43.13315423957219,
+    "bias": 11.384761470783019,
+    "direction": 0.7333333333333333,
+    "cover80": 0.8274509803921568,
+    "width80": 131.30758084579062,
+    "cover95": 0.9882352941176471,
+    "width95": 231.75337084139466,
+    "rule_mae": 43.575686293063036
+   },
+   "against": {
+    "last_value": {
+     "mae": 44.69803921568627,
+     "gain_pct": 23.593763420745194,
+     "p_value": 1.6307035884875994e-06
+    },
+    "seasonal_naive": {
+     "mae": 44.811764705882354,
+     "gain_pct": 23.787670908344605,
+     "p_value": 5.949189224144866e-05
+    },
+    "average_change": {
+     "mae": 43.575686293063036,
+     "gain_pct": 21.625813625195544,
+     "p_value": 0.0006539609106557636
+    },
+    "rolling_mean": {
+     "mae": 38.97941176470588,
+     "gain_pct": 12.384286875389595,
+     "p_value": 0.037958619000502514
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1269.05163540723
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P5",
+   "name": "Finished gasoline production, refiners and blenders, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 57.19877396215029,
+    "rmse": 104.8744446725784,
+    "bias": 9.284834119682174,
+    "direction": 0.7338935574229691,
+    "cover80": 0.7525083612040134,
+    "width80": 130.18139230058975,
+    "cover95": 0.9130434782608695,
+    "width95": 264.1860566267427,
+    "rule_mae": 63.16368726521177
+   },
+   "test": {
+    "n": 251,
+    "mae": 36.76146556491068,
+    "rmse": 46.01057549281005,
+    "bias": 15.638270141867032,
+    "direction": 0.752,
+    "cover80": 0.8565737051792829,
+    "width80": 148.8489893211315,
+    "cover95": 0.9721115537848606,
+    "width95": 384.1791837986929,
+    "rule_mae": 50.776892456180235
+   },
+   "against": {
+    "last_value": {
+     "mae": 50.84860557768924,
+     "gain_pct": 27.704083234407417,
+     "p_value": 6.384579072627246e-05
+    },
+    "seasonal_naive": {
+     "mae": 43.35856573705179,
+     "gain_pct": 15.215217708420647,
+     "p_value": 0.0062406105609157155
+    },
+    "average_change": {
+     "mae": 50.776892456180235,
+     "gain_pct": 27.601978406545214,
+     "p_value": 0.006592057245870312
+    },
+    "rolling_mean": {
+     "mae": 47.342629482071715,
+     "gain_pct": 22.350182135886733,
+     "p_value": 0.013023462877023682
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1303.0885265836848
+  },
+  {
+   "key": "W.refinery_production.GASOLINE_FIN.P5",
+   "name": "Finished gasoline production, refiners and blenders, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 67.58524636933628,
+    "rmse": 118.0271228992116,
+    "bias": 13.85757906286832,
+    "direction": 0.7818696883852692,
+    "cover80": 0.7250859106529209,
+    "width80": 146.6393139592016,
+    "cover95": 0.8797250859106529,
+    "width95": 326.60452532424677,
+    "rule_mae": 74.59378530570801
+   },
+   "test": {
+    "n": 247,
+    "mae": 38.262347856947486,
+    "rmse": 48.04366177082707,
+    "bias": 17.64564853072675,
+    "direction": 0.7418032786885246,
+    "cover80": 0.854251012145749,
+    "width80": 177.50827387250897,
+    "cover95": 0.9838056680161943,
+    "width95": 563.4750822434237,
+    "rule_mae": 53.412145725475206
+   },
+   "against": {
+    "last_value": {
+     "mae": 56.906882591093115,
+     "gain_pct": 32.76323334756667,
+     "p_value": 0.0004654512381657773
+    },
+    "seasonal_naive": {
+     "mae": 42.91902834008097,
+     "gain_pct": 10.849920567248095,
+     "p_value": 0.05619634976172758
+    },
+    "average_change": {
+     "mae": 53.412145725475206,
+     "gain_pct": 28.363956667073086,
+     "p_value": 0.019188284180382587
+    },
+    "rolling_mean": {
+     "mae": 54.74493927125506,
+     "gain_pct": 30.107972780165447,
+     "p_value": 0.005228355420418328
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1323.7962198792395
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.US",
+   "name": "Distillate fuel oil production, United States",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 117.4088675292983,
+    "rmse": 165.88664357848015,
+    "bias": 13.589896123286175,
+    "direction": 0.6301369863013698,
+    "cover80": 0.7667731629392971,
+    "width80": 349.3497557277867,
+    "cover95": 0.9329073482428115,
+    "width95": 636.7481847180547,
+    "rule_mae": 129.96986301369864
+   },
+   "test": {
+    "n": 256,
+    "mae": 116.53570298034349,
+    "rmse": 160.72235638566258,
+    "bias": 4.426609696368878,
+    "direction": 0.6470588235294118,
+    "cover80": 0.80859375,
+    "width80": 394.1364108837704,
+    "cover95": 0.96875,
+    "width95": 722.3959629421116,
+    "rule_mae": 132.70703125
+   },
+   "against": {
+    "last_value": {
+     "mae": 132.70703125,
+     "gain_pct": 12.185735840320454,
+     "p_value": 2.931248646474465e-06
+    },
+    "seasonal_naive": {
+     "mae": 247.08984375,
+     "gain_pct": 52.83670861913219,
+     "p_value": 1.0622815062748709e-17
+    },
+    "average_change": {
+     "mae": 143.2210934555572,
+     "gain_pct": 18.632304663624446,
+     "p_value": 1.4157569691840405e-07
+    },
+    "rolling_mean": {
+     "mae": 149.6923828125,
+     "gain_pct": 22.149877775469395,
+     "p_value": 1.0732840722954725e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 5442.969586671192
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.US",
+   "name": "Distillate fuel oil production, United States",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 174.7577861516256,
+    "rmse": 251.72152639560622,
+    "bias": 30.748519793477946,
+    "direction": 0.7237569060773481,
+    "cover80": 0.7133550488599348,
+    "width80": 499.64511073586567,
+    "cover95": 0.9022801302931596,
+    "width95": 788.485090749218,
+    "rule_mae": 205.65082861552307
+   },
+   "test": {
+    "n": 255,
+    "mae": 156.66512079398734,
+    "rmse": 210.32495207962685,
+    "bias": 8.362262335190472,
+    "direction": 0.7254901960784313,
+    "cover80": 0.8745098039215686,
+    "width80": 597.1602780229133,
+    "cover95": 0.9725490196078431,
+    "width95": 1032.9300927664196,
+    "rule_mae": 211.98588284244568
+   },
+   "against": {
+    "last_value": {
+     "mae": 209.27058823529413,
+     "gain_pct": 25.13753503772811,
+     "p_value": 4.996927179324162e-07
+    },
+    "seasonal_naive": {
+     "mae": 248.03529411764706,
+     "gain_pct": 36.83756928573294,
+     "p_value": 2.363022455205269e-05
+    },
+    "average_change": {
+     "mae": 211.98588284244568,
+     "gain_pct": 26.096436850738026,
+     "p_value": 2.2360977089289737e-08
+    },
+    "rolling_mean": {
+     "mae": 205.70098039215685,
+     "gain_pct": 23.838418030232777,
+     "p_value": 0.00013220675059100943
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 5113.69908898746
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.US",
+   "name": "Distillate fuel oil production, United States",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 187.63066378341432,
+    "rmse": 261.1327332299781,
+    "bias": 47.684964329243336,
+    "direction": 0.8631284916201117,
+    "cover80": 0.705685618729097,
+    "width80": 539.2174662547848,
+    "cover95": 0.9130434782608695,
+    "width95": 907.3875803769024,
+    "rule_mae": 219.24469338807737
+   },
+   "test": {
+    "n": 251,
+    "mae": 167.11318679319152,
+    "rmse": 218.20483974893787,
+    "bias": 6.834743461871068,
+    "direction": 0.7768924302788844,
+    "cover80": 0.8764940239043825,
+    "width80": 643.5162416515376,
+    "cover95": 0.9840637450199203,
+    "width95": 1145.4825142710881,
+    "rule_mae": 224.16015921892975
+   },
+   "against": {
+    "last_value": {
+     "mae": 259.52589641434264,
+     "gain_pct": 35.60828067562508,
+     "p_value": 3.8653709242808686e-07
+    },
+    "seasonal_naive": {
+     "mae": 239.85657370517927,
+     "gain_pct": 30.327868771026722,
+     "p_value": 0.0005881912374040673
+    },
+    "average_change": {
+     "mae": 224.16015921892975,
+     "gain_pct": 25.44920231343267,
+     "p_value": 1.0941681730094806e-05
+    },
+    "rolling_mean": {
+     "mae": 251.82370517928288,
+     "gain_pct": 33.63881820648407,
+     "p_value": 3.458852816699496e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 5031.181769597208
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.US",
+   "name": "Distillate fuel oil production, United States",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 191.11846204893854,
+    "rmse": 267.7359503642247,
+    "bias": 62.58217867154396,
+    "direction": 0.8389830508474576,
+    "cover80": 0.6907216494845361,
+    "width80": 522.6091645817535,
+    "cover95": 0.9003436426116839,
+    "width95": 919.7193080636413,
+    "rule_mae": 228.6587573444498
+   },
+   "test": {
+    "n": 247,
+    "mae": 168.5626229829499,
+    "rmse": 218.01893894876395,
+    "bias": 8.316638862882497,
+    "direction": 0.8016194331983806,
+    "cover80": 0.9190283400809717,
+    "width80": 664.1317701950325,
+    "cover95": 0.9919028340080972,
+    "width95": 1239.0577202096001,
+    "rule_mae": 227.0688257938684
+   },
+   "against": {
+    "last_value": {
+     "mae": 285.01214574898785,
+     "gain_pct": 40.857740451733534,
+     "p_value": 3.6650926377924613e-09
+    },
+    "seasonal_naive": {
+     "mae": 234.05668016194332,
+     "gain_pct": 27.982135409969167,
+     "p_value": 0.010001475875920856
+    },
+    "average_change": {
+     "mae": 227.0688257938684,
+     "gain_pct": 25.76584549040213,
+     "p_value": 2.3865691539100526e-06
+    },
+    "rolling_mean": {
+     "mae": 265.7338056680162,
+     "gain_pct": 36.56711363493705,
+     "p_value": 1.4744470170948732e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 5063.099706148537
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P1",
+   "name": "Distillate fuel oil production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 18.328795162715092,
+    "rmse": 24.326546008415345,
+    "bias": 3.483334053971035,
+    "direction": 0.6295264623955432,
+    "cover80": 0.8242811501597445,
+    "width80": 61.62819728381727,
+    "cover95": 0.9616613418530351,
+    "width95": 104.38020580466033,
+    "rule_mae": 19.791780821917808
+   },
+   "test": {
+    "n": 256,
+    "mae": 14.670841765921587,
+    "rmse": 18.4948869851699,
+    "bias": -0.7703527759738257,
+    "direction": 0.5783132530120482,
+    "cover80": 0.77734375,
+    "width80": 47.11794754178938,
+    "cover95": 0.9453125,
+    "width95": 76.26085710671656,
+    "rule_mae": 15.98828125
+   },
+   "against": {
+    "last_value": {
+     "mae": 15.98828125,
+     "gain_pct": 8.240031955144733,
+     "p_value": 0.002395866962935564
+    },
+    "seasonal_naive": {
+     "mae": 31.78125,
+     "gain_pct": 53.8380593402664,
+     "p_value": 1.2177801055267687e-25
+    },
+    "average_change": {
+     "mae": 17.832031248208033,
+     "gain_pct": 17.72759052676132,
+     "p_value": 2.423467792983942e-07
+    },
+    "rolling_mean": {
+     "mae": 16.583984375,
+     "gain_pct": 11.536085453399458,
+     "p_value": 0.0018681326709844655
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 272.30453911071737
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P1",
+   "name": "Distillate fuel oil production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 25.255609850213368,
+    "rmse": 33.32351700144638,
+    "bias": 8.598424613982198,
+    "direction": 0.699438202247191,
+    "cover80": 0.7850162866449512,
+    "width80": 76.7737328463551,
+    "cover95": 0.9543973941368078,
+    "width95": 133.4476314975268,
+    "rule_mae": 30.02279005524862
+   },
+   "test": {
+    "n": 255,
+    "mae": 19.557365606335043,
+    "rmse": 24.714068494995878,
+    "bias": -2.028800333567418,
+    "direction": 0.6811023622047244,
+    "cover80": 0.7725490196078432,
+    "width80": 62.740980855457266,
+    "cover95": 0.9490196078431372,
+    "width95": 105.49108542539594,
+    "rule_mae": 22.56078431372549
+   },
+   "against": {
+    "last_value": {
+     "mae": 23.254901960784313,
+     "gain_pct": 15.900029854714393,
+     "p_value": 5.2203806776450674e-05
+    },
+    "seasonal_naive": {
+     "mae": 31.933333333333334,
+     "gain_pct": 38.75564006366897,
+     "p_value": 1.2850832610969724e-07
+    },
+    "average_change": {
+     "mae": 25.130196145419966,
+     "gain_pct": 22.17583383287911,
+     "p_value": 3.872769145294118e-05
+    },
+    "rolling_mean": {
+     "mae": 22.56078431372549,
+     "gain_pct": 13.312563364932462,
+     "p_value": 0.0026350885308774516
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 263.5024610518095
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P1",
+   "name": "Distillate fuel oil production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 27.846800931932847,
+    "rmse": 36.502561539794215,
+    "bias": 12.219872593995891,
+    "direction": 0.7195467422096318,
+    "cover80": 0.7491638795986622,
+    "width80": 81.93255364798163,
+    "cover95": 0.9264214046822743,
+    "width95": 132.54462031925607,
+    "rule_mae": 35.468715135018115
+   },
+   "test": {
+    "n": 251,
+    "mae": 21.238630786555206,
+    "rmse": 27.41298097743356,
+    "bias": -3.575802720668832,
+    "direction": 0.724,
+    "cover80": 0.7928286852589641,
+    "width80": 72.13033743691754,
+    "cover95": 0.9601593625498008,
+    "width95": 118.4606780253328,
+    "rule_mae": 27.54103586046505
+   },
+   "against": {
+    "last_value": {
+     "mae": 27.40239043824701,
+     "gain_pct": 22.493510796374572,
+     "p_value": 3.4418980840259186e-05
+    },
+    "seasonal_naive": {
+     "mae": 32.103585657370516,
+     "gain_pct": 33.84343103219959,
+     "p_value": 0.00013046549015523519
+    },
+    "average_change": {
+     "mae": 27.54103586046505,
+     "gain_pct": 22.883689291283705,
+     "p_value": 0.0012591057510102609
+    },
+    "rolling_mean": {
+     "mae": 24.78585657370518,
+     "gain_pct": 14.311491622658522,
+     "p_value": 0.02857215358985759
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 253.79567521479248
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P1",
+   "name": "Distillate fuel oil production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 30.404349417612245,
+    "rmse": 39.15803799744164,
+    "bias": 14.65840872130893,
+    "direction": 0.7371428571428571,
+    "cover80": 0.7491408934707904,
+    "width80": 88.28929505944446,
+    "cover95": 0.9037800687285223,
+    "width95": 131.80289854984062,
+    "rule_mae": 37.68008474576271
+   },
+   "test": {
+    "n": 247,
+    "mae": 21.583206309997326,
+    "rmse": 27.10938920639231,
+    "bias": -4.8761915339263355,
+    "direction": 0.7061224489795919,
+    "cover80": 0.8178137651821862,
+    "width80": 74.00780973323462,
+    "cover95": 0.9635627530364372,
+    "width95": 110.38089334461053,
+    "rule_mae": 24.809716599190285
+   },
+   "against": {
+    "last_value": {
+     "mae": 26.793522267206477,
+     "gain_pct": 19.4461777188072,
+     "p_value": 0.025281526190957766
+    },
+    "seasonal_naive": {
+     "mae": 32.39676113360324,
+     "gain_pct": 33.378505891410406,
+     "p_value": 0.00042269784933180745
+    },
+    "average_change": {
+     "mae": 28.881781459923975,
+     "gain_pct": 25.27051580960844,
+     "p_value": 0.002181745180263805
+    },
+    "rolling_mean": {
+     "mae": 24.809716599190285,
+     "gain_pct": 13.005026785748386,
+     "p_value": 0.1443337899472108
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 238.44432103190508
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P2",
+   "name": "Distillate fuel oil production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 39.94315290245513,
+    "rmse": 50.60672568472228,
+    "bias": 1.5013876369503052,
+    "direction": 0.6481994459833795,
+    "cover80": 0.8146964856230032,
+    "width80": 126.12795454519969,
+    "cover95": 0.9456869009584664,
+    "width95": 194.90861281335572,
+    "rule_mae": 43.983561643835614
+   },
+   "test": {
+    "n": 256,
+    "mae": 47.65021044296417,
+    "rmse": 61.211157145545265,
+    "bias": -0.04011735280879103,
+    "direction": 0.6956521739130435,
+    "cover80": 0.83203125,
+    "width80": 149.9369509453578,
+    "cover95": 0.95703125,
+    "width95": 239.73649778280765,
+    "rule_mae": 53.13671875
+   },
+   "against": {
+    "last_value": {
+     "mae": 53.13671875,
+     "gain_pct": 10.32526741601979,
+     "p_value": 4.396962915576394e-05
+    },
+    "seasonal_naive": {
+     "mae": 77.5625,
+     "gain_pct": 38.5654015239785,
+     "p_value": 9.888491919506503e-12
+    },
+    "average_change": {
+     "mae": 55.68593749845154,
+     "gain_pct": 14.430442256109654,
+     "p_value": 1.3451929974454223e-05
+    },
+    "rolling_mean": {
+     "mae": 60.3828125,
+     "gain_pct": 21.086467373535843,
+     "p_value": 1.0582711962991705e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1324.424919895774
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P2",
+   "name": "Distillate fuel oil production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 56.60888529574052,
+    "rmse": 73.58282014897411,
+    "bias": 1.5275775404453975,
+    "direction": 0.675,
+    "cover80": 0.7687296416938111,
+    "width80": 168.3735035276691,
+    "cover95": 0.9283387622149837,
+    "width95": 265.4853585911575,
+    "rule_mae": 70.09116022099448
+   },
+   "test": {
+    "n": 255,
+    "mae": 63.96086106886832,
+    "rmse": 79.37988643452479,
+    "bias": -1.4474163410075365,
+    "direction": 0.7450980392156863,
+    "cover80": 0.8470588235294118,
+    "width80": 218.26911896448445,
+    "cover95": 0.9764705882352941,
+    "width95": 324.78624487937947,
+    "rule_mae": 84.4578431372549
+   },
+   "against": {
+    "last_value": {
+     "mae": 87.06666666666666,
+     "gain_pct": 26.538061559492743,
+     "p_value": 1.9586114317146855e-10
+    },
+    "seasonal_naive": {
+     "mae": 77.83921568627451,
+     "gain_pct": 17.829514975256078,
+     "p_value": 0.010991837910666978
+    },
+    "average_change": {
+     "mae": 82.73176492022316,
+     "gain_pct": 22.68887152287311,
+     "p_value": 1.8988816040538217e-07
+    },
+    "rolling_mean": {
+     "mae": 84.4578431372549,
+     "gain_pct": 24.268891208926966,
+     "p_value": 1.1693500056172854e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1287.0444365713502
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P2",
+   "name": "Distillate fuel oil production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 61.37820165905955,
+    "rmse": 79.35181825631794,
+    "bias": 3.2846411612850765,
+    "direction": 0.7402234636871509,
+    "cover80": 0.7959866220735786,
+    "width80": 192.33181336315715,
+    "cover95": 0.9331103678929766,
+    "width95": 303.10191782113327,
+    "rule_mae": 80.50279329608938
+   },
+   "test": {
+    "n": 251,
+    "mae": 67.54454188676365,
+    "rmse": 85.07227912793651,
+    "bias": -3.7108139666033035,
+    "direction": 0.7991967871485943,
+    "cover80": 0.8167330677290837,
+    "width80": 234.73678989243413,
+    "cover95": 0.9760956175298805,
+    "width95": 357.317036801321,
+    "rule_mae": 100.52988047808765
+   },
+   "against": {
+    "last_value": {
+     "mae": 104.42629482071713,
+     "gain_pct": 35.31845403236169,
+     "p_value": 3.715526568059e-11
+    },
+    "seasonal_naive": {
+     "mae": 75.37450199203187,
+     "gain_pct": 10.388075407909092,
+     "p_value": 0.10137315410219809
+    },
+    "average_change": {
+     "mae": 91.16573722839672,
+     "gain_pct": 25.91016763507884,
+     "p_value": 2.8932603248169876e-10
+    },
+    "rolling_mean": {
+     "mae": 100.52988047808765,
+     "gain_pct": 32.811476980233515,
+     "p_value": 2.3425928145326532e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1233.7791713449533
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P2",
+   "name": "Distillate fuel oil production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "seasonal_naive",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 64.74777003280516,
+    "rmse": 81.33601455943278,
+    "bias": 5.976303337854846,
+    "direction": 0.7264957264957265,
+    "cover80": 0.8144329896907216,
+    "width80": 205.54551229979353,
+    "cover95": 0.9415807560137457,
+    "width95": 316.0271624555128,
+    "rule_mae": 81.53389830508475
+   },
+   "test": {
+    "n": 247,
+    "mae": 65.79232821569379,
+    "rmse": 82.39260531274351,
+    "bias": -4.186916151229755,
+    "direction": 0.8414634146341463,
+    "cover80": 0.8421052631578947,
+    "width80": 229.44933380366953,
+    "cover95": 0.979757085020243,
+    "width95": 349.9251811563725,
+    "rule_mae": 74.64372469635627
+   },
+   "against": {
+    "last_value": {
+     "mae": 111.75708502024291,
+     "gain_pct": 41.12916581192449,
+     "p_value": 4.619294070179461e-14
+    },
+    "seasonal_naive": {
+     "mae": 74.64372469635627,
+     "gain_pct": 11.858192388803134,
+     "p_value": 0.05287796662728765
+    },
+    "average_change": {
+     "mae": 91.50445354862693,
+     "gain_pct": 28.09931575545589,
+     "p_value": 2.31213326910868e-12
+    },
+    "rolling_mean": {
+     "mae": 101.20141700404858,
+     "gain_pct": 34.98872825756803,
+     "p_value": 3.937327861958253e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1200.0007731156736
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P3",
+   "name": "Distillate fuel oil production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 94.12497353135005,
+    "rmse": 136.87001497568,
+    "bias": 8.696327705423254,
+    "direction": 0.6703601108033241,
+    "cover80": 0.8210862619808307,
+    "width80": 289.5292997036478,
+    "cover95": 0.9329073482428115,
+    "width95": 482.47082434098166,
+    "rule_mae": 104.01095890410959
+   },
+   "test": {
+    "n": 256,
+    "mae": 91.5023077106942,
+    "rmse": 127.27186450330709,
+    "bias": 2.9616933268520107,
+    "direction": 0.6181102362204725,
+    "cover80": 0.81640625,
+    "width80": 296.54059784068545,
+    "cover95": 0.95703125,
+    "width95": 529.8773136274426,
+    "rule_mae": 101.34375
+   },
+   "against": {
+    "last_value": {
+     "mae": 101.34375,
+     "gain_pct": 9.710951380135235,
+     "p_value": 0.0002841050494543324
+    },
+    "seasonal_naive": {
+     "mae": 200.78515625,
+     "gain_pct": 54.42775281815974,
+     "p_value": 6.779281158615914e-20
+    },
+    "average_change": {
+     "mae": 114.59765634348157,
+     "gain_pct": 20.153421430857264,
+     "p_value": 1.0871712026609425e-07
+    },
+    "rolling_mean": {
+     "mae": 109.1572265625,
+     "gain_pct": 16.17384337050479,
+     "p_value": 0.00016311910243898983
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3193.1096707894108
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P3",
+   "name": "Distillate fuel oil production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 141.42013126745601,
+    "rmse": 210.8032061363667,
+    "bias": 20.53517894249522,
+    "direction": 0.7340720221606648,
+    "cover80": 0.7882736156351792,
+    "width80": 421.0547214115348,
+    "cover95": 0.9250814332247557,
+    "width95": 681.2535930279194,
+    "rule_mae": 167.0232045768452
+   },
+   "test": {
+    "n": 255,
+    "mae": 117.28235132106077,
+    "rmse": 162.41158735684627,
+    "bias": 5.010287271422946,
+    "direction": 0.7176470588235294,
+    "cover80": 0.8352941176470589,
+    "width80": 428.92308939010746,
+    "cover95": 0.9882352941176471,
+    "width95": 852.952962831868,
+    "rule_mae": 168.41019617694678
+   },
+   "against": {
+    "last_value": {
+     "mae": 155.85882352941175,
+     "gain_pct": 24.750906836577848,
+     "p_value": 2.628931549896846e-07
+    },
+    "seasonal_naive": {
+     "mae": 200.09019607843138,
+     "gain_pct": 41.38525843860514,
+     "p_value": 8.766016851283491e-08
+    },
+    "average_change": {
+     "mae": 168.41019617694678,
+     "gain_pct": 30.35911483777771,
+     "p_value": 1.7968730695939433e-11
+    },
+    "rolling_mean": {
+     "mae": 151.82450980392156,
+     "gain_pct": 22.751371651040607,
+     "p_value": 6.593997560191332e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 2986.9941383218793
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P3",
+   "name": "Distillate fuel oil production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 147.3222071343542,
+    "rmse": 217.03450391462803,
+    "bias": 31.72834860604211,
+    "direction": 0.8044692737430168,
+    "cover80": 0.7759197324414716,
+    "width80": 416.7863521147271,
+    "cover95": 0.9297658862876255,
+    "width95": 805.8996874565674,
+    "rule_mae": 180.03016748458475
+   },
+   "test": {
+    "n": 251,
+    "mae": 122.27733642822304,
+    "rmse": 163.99822898774477,
+    "bias": 0.03423279563464866,
+    "direction": 0.788,
+    "cover80": 0.8446215139442231,
+    "width80": 459.57096559793035,
+    "cover95": 0.9840637450199203,
+    "width95": 901.1816200560577,
+    "rule_mae": 171.13545773455004
+   },
+   "against": {
+    "last_value": {
+     "mae": 187.3585657370518,
+     "gain_pct": 34.736191031781786,
+     "p_value": 2.905511713877082e-07
+    },
+    "seasonal_naive": {
+     "mae": 194.09163346613545,
+     "gain_pct": 37.000202304156694,
+     "p_value": 2.0808141353822865e-06
+    },
+    "average_change": {
+     "mae": 171.13545773455004,
+     "gain_pct": 28.549385354209488,
+     "p_value": 5.544023797969874e-06
+    },
+    "rolling_mean": {
+     "mae": 175.38645418326692,
+     "gain_pct": 30.281197029930528,
+     "p_value": 1.0850308220172974e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 2924.642428510225
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P3",
+   "name": "Distillate fuel oil production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 148.84413734885962,
+    "rmse": 216.9910338268445,
+    "bias": 40.26912187415468,
+    "direction": 0.8361581920903954,
+    "cover80": 0.7560137457044673,
+    "width80": 414.2045183697256,
+    "cover95": 0.9175257731958762,
+    "width95": 747.9671988546595,
+    "rule_mae": 183.98305072027782
+   },
+   "test": {
+    "n": 247,
+    "mae": 128.65765071419364,
+    "rmse": 169.28593804544508,
+    "bias": 4.528448077733376,
+    "direction": 0.8259109311740891,
+    "cover80": 0.8744939271255061,
+    "width80": 454.4285272263982,
+    "cover95": 0.9878542510121457,
+    "width95": 1036.1993528980774,
+    "rule_mae": 182.35303636054527
+   },
+   "against": {
+    "last_value": {
+     "mae": 203.15384615384616,
+     "gain_pct": 36.669842510998976,
+     "p_value": 2.846176509986805e-06
+    },
+    "seasonal_naive": {
+     "mae": 189.50202429149797,
+     "gain_pct": 32.107505872186145,
+     "p_value": 0.00012074829701021104
+    },
+    "average_change": {
+     "mae": 182.35303636054527,
+     "gain_pct": 29.445841274716177,
+     "p_value": 5.823340414353432e-10
+    },
+    "rolling_mean": {
+     "mae": 182.8734817813765,
+     "gain_pct": 29.646633584631687,
+     "p_value": 0.00029249908537899
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 2980.5581709271246
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P4",
+   "name": "Distillate fuel oil production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 10.25627492181331,
+    "rmse": 13.031059361584616,
+    "bias": 1.0197078780008262,
+    "direction": 0.6628895184135978,
+    "cover80": 0.8274760383386581,
+    "width80": 35.1685072799249,
+    "cover95": 0.9616613418530351,
+    "width95": 60.01933437550155,
+    "rule_mae": 11.438356164383562
+   },
+   "test": {
+    "n": 256,
+    "mae": 11.51934864053285,
+    "rmse": 14.431299901890942,
+    "bias": 0.8754327695035824,
+    "direction": 0.6088709677419355,
+    "cover80": 0.7734375,
+    "width80": 35.847832619334255,
+    "cover95": 0.94140625,
+    "width95": 57.308601315026046,
+    "rule_mae": 12.6015625
+   },
+   "against": {
+    "last_value": {
+     "mae": 12.6015625,
+     "gain_pct": 8.587933912696533,
+     "p_value": 0.004124041553129694
+    },
+    "seasonal_naive": {
+     "mae": 19.3125,
+     "gain_pct": 40.35288729821178,
+     "p_value": 9.410642361234892e-17
+    },
+    "average_change": {
+     "mae": 13.07265624866648,
+     "gain_pct": 11.88211162740609,
+     "p_value": 0.002932432322526112
+    },
+    "rolling_mean": {
+     "mae": 12.388671875,
+     "gain_pct": 7.0170817601636575,
+     "p_value": 0.05714396273066594
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 205.2741783578242
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P4",
+   "name": "Distillate fuel oil production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 13.009824061944153,
+    "rmse": 16.602301176875635,
+    "bias": 2.2107049714468876,
+    "direction": 0.6732954545454546,
+    "cover80": 0.8371335504885994,
+    "width80": 45.600227091832366,
+    "cover95": 0.9576547231270358,
+    "width95": 71.05484418452181,
+    "rule_mae": 15.075276243093922
+   },
+   "test": {
+    "n": 255,
+    "mae": 14.382812681491794,
+    "rmse": 18.08254621772169,
+    "bias": 1.4848774549350552,
+    "direction": 0.708,
+    "cover80": 0.7529411764705882,
+    "width80": 42.2136990065865,
+    "cover95": 0.9490196078431372,
+    "width95": 69.69212120691853,
+    "rule_mae": 15.690196078431372
+   },
+   "against": {
+    "last_value": {
+     "mae": 16.91764705882353,
+     "gain_pct": 14.983374274909423,
+     "p_value": 0.0006223590048666552
+    },
+    "seasonal_naive": {
+     "mae": 19.309803921568626,
+     "gain_pct": 25.51549078431341,
+     "p_value": 4.958973648253102e-06
+    },
+    "average_change": {
+     "mae": 18.164705903058177,
+     "gain_pct": 20.82000799654934,
+     "p_value": 1.0073122301681584e-05
+    },
+    "rolling_mean": {
+     "mae": 15.690196078431372,
+     "gain_pct": 8.332486033981311,
+     "p_value": 0.07377425138177705
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 202.6359407810528
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P4",
+   "name": "Distillate fuel oil production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 13.66195787412581,
+    "rmse": 17.034539925062845,
+    "bias": 3.1303812096414823,
+    "direction": 0.7386363636363636,
+    "cover80": 0.8127090301003345,
+    "width80": 47.02819561309862,
+    "cover95": 0.9531772575250836,
+    "width95": 68.71077457931388,
+    "rule_mae": 16.212988826815643
+   },
+   "test": {
+    "n": 251,
+    "mae": 15.648664150612968,
+    "rmse": 19.551229223239588,
+    "bias": 1.6055116027498733,
+    "direction": 0.7213114754098361,
+    "cover80": 0.7450199203187251,
+    "width80": 48.20311880475098,
+    "cover95": 0.9243027888446215,
+    "width95": 72.19517653407956,
+    "rule_mae": 18.62350597609562
+   },
+   "against": {
+    "last_value": {
+     "mae": 19.792828685258964,
+     "gain_pct": 20.93770729058263,
+     "p_value": 0.00045579200879494725
+    },
+    "seasonal_naive": {
+     "mae": 19.422310756972113,
+     "gain_pct": 19.429442014279907,
+     "p_value": 0.0011656266490679766
+    },
+    "average_change": {
+     "mae": 21.520318731811884,
+     "gain_pct": 27.284236141536724,
+     "p_value": 2.0339694207420965e-08
+    },
+    "rolling_mean": {
+     "mae": 18.62350597609562,
+     "gain_pct": 15.973586441248166,
+     "p_value": 0.022125615739833217
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 199.29364255312893
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P4",
+   "name": "Distillate fuel oil production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 13.928794303901864,
+    "rmse": 17.305002128050127,
+    "bias": 3.661512105662645,
+    "direction": 0.7478510028653295,
+    "cover80": 0.8109965635738832,
+    "width80": 46.12866320922712,
+    "cover95": 0.9621993127147767,
+    "width95": 71.42651237761365,
+    "rule_mae": 17.09463276836158
+   },
+   "test": {
+    "n": 247,
+    "mae": 16.641090079563508,
+    "rmse": 20.786499317959247,
+    "bias": 1.6211338968311315,
+    "direction": 0.71900826446281,
+    "cover80": 0.757085020242915,
+    "width80": 48.73304872166072,
+    "cover95": 0.9190283400809717,
+    "width95": 75.96379527159127,
+    "rule_mae": 21.280364372469634
+   },
+   "against": {
+    "last_value": {
+     "mae": 22.129554655870447,
+     "gain_pct": 24.801513910497874,
+     "p_value": 0.0004924602341711651
+    },
+    "seasonal_naive": {
+     "mae": 19.408906882591094,
+     "gain_pct": 14.26054965264526,
+     "p_value": 0.009568984018595537
+    },
+    "average_change": {
+     "mae": 23.631578957321587,
+     "gain_pct": 29.581133323265608,
+     "p_value": 8.685177764516503e-09
+    },
+    "rolling_mean": {
+     "mae": 21.280364372469634,
+     "gain_pct": 21.800727711730094,
+     "p_value": 0.003370555098823419
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 194.90603038349812
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P5",
+   "name": "Distillate fuel oil production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 27.311606734117245,
+    "rmse": 34.01126172860383,
+    "bias": 2.617313103651096,
+    "direction": 0.6274509803921569,
+    "cover80": 0.7571884984025559,
+    "width80": 80.80904173020708,
+    "cover95": 0.9424920127795527,
+    "width95": 134.42260671851278,
+    "rule_mae": 30.534246575342465
+   },
+   "test": {
+    "n": 256,
+    "mae": 25.410474147983592,
+    "rmse": 31.408520148642083,
+    "bias": 5.427641109933252,
+    "direction": 0.6338582677165354,
+    "cover80": 0.81640625,
+    "width80": 86.37787786118375,
+    "cover95": 0.98046875,
+    "width95": 127.25663894973147,
+    "rule_mae": 28.2421875
+   },
+   "against": {
+    "last_value": {
+     "mae": 28.2421875,
+     "gain_pct": 10.026536903405258,
+     "p_value": 0.0004438665569685958
+    },
+    "seasonal_naive": {
+     "mae": 41.44921875,
+     "gain_pct": 38.69492619089813,
+     "p_value": 9.479771588047929e-15
+    },
+    "average_change": {
+     "mae": 30.275000033827283,
+     "gain_pct": 16.067798118607403,
+     "p_value": 1.3128105507777608e-05
+    },
+    "rolling_mean": {
+     "mae": 29.28125,
+     "gain_pct": 13.219298534100854,
+     "p_value": 0.00043506941019820055
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 446.4752627695807
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P5",
+   "name": "Distillate fuel oil production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 32.31770759581188,
+    "rmse": 40.94283377507709,
+    "bias": 6.31544514746437,
+    "direction": 0.7247191011235955,
+    "cover80": 0.755700325732899,
+    "width80": 98.47518823487286,
+    "cover95": 0.9153094462540716,
+    "width95": 153.14637845742294,
+    "rule_mae": 38.36878453038674
+   },
+   "test": {
+    "n": 255,
+    "mae": 33.15567631121511,
+    "rmse": 41.17440683571201,
+    "bias": 11.018082588401155,
+    "direction": 0.6733067729083665,
+    "cover80": 0.8196078431372549,
+    "width80": 116.6078420832059,
+    "cover95": 0.9607843137254902,
+    "width95": 178.39266615479525,
+    "rule_mae": 36.93333333333333
+   },
+   "against": {
+    "last_value": {
+     "mae": 38.666666666666664,
+     "gain_pct": 14.252561264098851,
+     "p_value": 0.0024511259824291014
+    },
+    "seasonal_naive": {
+     "mae": 41.713725490196076,
+     "gain_pct": 20.516146851933314,
+     "p_value": 0.0020688099356648676
+    },
+    "average_change": {
+     "mae": 41.799215667908356,
+     "gain_pct": 20.67871183365143,
+     "p_value": 2.163769014507764e-05
+    },
+    "rolling_mean": {
+     "mae": 36.93333333333333,
+     "gain_pct": 10.228313236782183,
+     "p_value": 0.04314818779605208
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 416.9538699194003
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P5",
+   "name": "Distillate fuel oil production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 35.057092114761026,
+    "rmse": 45.24133403312985,
+    "bias": 9.122930343202345,
+    "direction": 0.7331460674157303,
+    "cover80": 0.7658862876254181,
+    "width80": 101.62925667369097,
+    "cover95": 0.919732441471572,
+    "width95": 170.57198350406017,
+    "rule_mae": 42.39385474860335
+   },
+   "test": {
+    "n": 251,
+    "mae": 36.7259413140365,
+    "rmse": 45.51423411850808,
+    "bias": 15.71401942230579,
+    "direction": 0.7016129032258065,
+    "cover80": 0.8127490039840638,
+    "width80": 118.2839835972188,
+    "cover95": 0.9601593625498008,
+    "width95": 189.57512659211466,
+    "rule_mae": 41.31772908366534
+   },
+   "against": {
+    "last_value": {
+     "mae": 46.05577689243028,
+     "gain_pct": 20.257687977308304,
+     "p_value": 0.0013367379314577195
+    },
+    "seasonal_naive": {
+     "mae": 41.9601593625498,
+     "gain_pct": 12.474256837987463,
+     "p_value": 0.09313366534735831
+    },
+    "average_change": {
+     "mae": 48.68764941659967,
+     "gain_pct": 24.568259601550867,
+     "p_value": 9.74910440942176e-06
+    },
+    "rolling_mean": {
+     "mae": 41.31772908366534,
+     "gain_pct": 11.11335949836646,
+     "p_value": 0.13115310869434732
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 415.077965156397
+  },
+  {
+   "key": "W.refinery_production.DISTILLATE.P5",
+   "name": "Distillate fuel oil production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 37.13570154325952,
+    "rmse": 47.20578756056479,
+    "bias": 10.461141591593757,
+    "direction": 0.7057142857142857,
+    "cover80": 0.7869415807560137,
+    "width80": 108.35040556966486,
+    "cover95": 0.9209621993127147,
+    "width95": 170.540204943542,
+    "rule_mae": 42.92867231638418
+   },
+   "test": {
+    "n": 247,
+    "mae": 37.67921410251273,
+    "rmse": 46.32483088571496,
+    "bias": 17.566893254542865,
+    "direction": 0.6979591836734694,
+    "cover80": 0.7813765182186235,
+    "width80": 123.40585919176867,
+    "cover95": 0.9635627530364372,
+    "width95": 196.94032322817162,
+    "rule_mae": 42.89777327935223
+   },
+   "against": {
+    "last_value": {
+     "mae": 45.77732793522267,
+     "gain_pct": 17.69022832474888,
+     "p_value": 0.030679347399237857
+    },
+    "seasonal_naive": {
+     "mae": 42.24696356275304,
+     "gain_pct": 10.812018367794495,
+     "p_value": 0.1173136646912497
+    },
+    "average_change": {
+     "mae": 49.14655875021307,
+     "gain_pct": 23.332955428238645,
+     "p_value": 0.000539733378122027
+    },
+    "rolling_mean": {
+     "mae": 42.89777327935223,
+     "gain_pct": 12.165105034370916,
+     "p_value": 0.15579490003756521
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 410.07881722545284
+  },
+  {
+   "key": "W.refinery_production.JET.US",
+   "name": "Kerosene-type jet fuel production, United States",
+   "measure": "production",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 49.60549625309122,
+    "rmse": 68.21030417319135,
+    "bias": 0.2099562001694354,
+    "direction": 0.649171270718232,
+    "cover80": 0.7987220447284346,
+    "width80": 145.28209085499336,
+    "cover95": 0.9329073482428115,
+    "width95": 235.71216832331777,
+    "rule_mae": 52.989041095890414
+   },
+   "test": {
+    "n": 256,
+    "mae": 53.319790607131864,
+    "rmse": 67.25296125310125,
+    "bias": -7.185610081142563,
+    "direction": 0.6705882352941176,
+    "cover80": 0.83984375,
+    "width80": 188.14030382118318,
+    "cover95": 0.97265625,
+    "width95": 300.717629299657,
+    "rule_mae": 60.078125
+   },
+   "against": {
+    "last_value": {
+     "mae": 60.078125,
+     "gain_pct": 11.249243202693382,
+     "p_value": 1.5213312202652436e-07
+    },
+    "seasonal_naive": {
+     "mae": 145.953125,
+     "gain_pct": 63.467866407703255,
+     "p_value": 3.442342263179192e-27
+    },
+    "average_change": {
+     "mae": 63.73203116189826,
+     "gain_pct": 16.33753132442338,
+     "p_value": 4.753958250009857e-07
+    },
+    "rolling_mean": {
+     "mae": 63.0458984375,
+     "gain_pct": 15.427027088859758,
+     "p_value": 7.981156711467194e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1976.0625469809245
+  },
+  {
+   "key": "W.refinery_production.JET.US",
+   "name": "Kerosene-type jet fuel production, United States",
+   "measure": "production",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 82.45731833521548,
+    "rmse": 140.87819330616995,
+    "bias": 1.6263786282781052,
+    "direction": 0.7119113573407202,
+    "cover80": 0.7263843648208469,
+    "width80": 206.8183263730608,
+    "cover95": 0.8925081433224755,
+    "width95": 330.40990228636167,
+    "rule_mae": 87.20110502153705
+   },
+   "test": {
+    "n": 255,
+    "mae": 73.61425917685938,
+    "rmse": 90.34948488994671,
+    "bias": -18.57295946294744,
+    "direction": 0.6941176470588235,
+    "cover80": 0.9019607843137255,
+    "width80": 272.1394357635284,
+    "cover95": 0.984313725490196,
+    "width95": 538.2015356288673,
+    "rule_mae": 94.27529403103873
+   },
+   "against": {
+    "last_value": {
+     "mae": 92.28235294117647,
+     "gain_pct": 20.229321391725563,
+     "p_value": 1.4624664970123812e-08
+    },
+    "seasonal_naive": {
+     "mae": 144.70980392156864,
+     "gain_pct": 49.12973607734441,
+     "p_value": 4.14522711992719e-08
+    },
+    "average_change": {
+     "mae": 94.27529403103873,
+     "gain_pct": 21.915640854301678,
+     "p_value": 2.0325181862786626e-05
+    },
+    "rolling_mean": {
+     "mae": 98.40196078431373,
+     "gain_pct": 25.190251708282794,
+     "p_value": 1.0553498131316794e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1904.986948907373
+  },
+  {
+   "key": "W.refinery_production.JET.US",
+   "name": "Kerosene-type jet fuel production, United States",
+   "measure": "production",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 107.24606833492189,
+    "rmse": 203.85921346273625,
+    "bias": 9.175924451048873,
+    "direction": 0.7541899441340782,
+    "cover80": 0.68561872909699,
+    "width80": 223.19289363063848,
+    "cover95": 0.8963210702341137,
+    "width95": 395.8846852540559,
+    "rule_mae": 114.85195523115473
+   },
+   "test": {
+    "n": 251,
+    "mae": 81.03094826568913,
+    "rmse": 101.83381050023432,
+    "bias": -30.63708888203681,
+    "direction": 0.7848605577689243,
+    "cover80": 0.9123505976095617,
+    "width80": 329.9429316137942,
+    "cover95": 0.9960159362549801,
+    "width95": 679.1893932475243,
+    "rule_mae": 113.89322678395051
+   },
+   "against": {
+    "last_value": {
+     "mae": 120.60159362549801,
+     "gain_pct": 32.81104682802691,
+     "p_value": 1.3145765847703328e-10
+    },
+    "seasonal_naive": {
+     "mae": 138.91235059760956,
+     "gain_pct": 41.66757101360034,
+     "p_value": 3.455460746239321e-05
+    },
+    "average_change": {
+     "mae": 113.89322678395051,
+     "gain_pct": 28.85358457759687,
+     "p_value": 0.00020298681799417126
+    },
+    "rolling_mean": {
+     "mae": 118.5996015936255,
+     "gain_pct": 31.67687987406832,
+     "p_value": 5.356572461137004e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1888.340626920917
+  },
+  {
+   "key": "W.refinery_production.JET.US",
+   "name": "Kerosene-type jet fuel production, United States",
+   "measure": "production",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 122.46709838741079,
+    "rmse": 243.99294528977185,
+    "bias": 13.151452999257055,
+    "direction": 0.8135593220338984,
+    "cover80": 0.6804123711340206,
+    "width80": 230.08547489624215,
+    "cover95": 0.8969072164948454,
+    "width95": 600.8971888876973,
+    "rule_mae": 137.0050848501766
+   },
+   "test": {
+    "n": 247,
+    "mae": 86.52187055287463,
+    "rmse": 108.57742695101109,
+    "bias": -42.04644767813459,
+    "direction": 0.7967479674796748,
+    "cover80": 0.8744939271255061,
+    "width80": 363.29544447185407,
+    "cover95": 1.0,
+    "width95": 1251.0268476804727,
+    "rule_mae": 131.7748988147792
+   },
+   "against": {
+    "last_value": {
+     "mae": 130.40890688259108,
+     "gain_pct": 33.653404034149716,
+     "p_value": 8.51601901657217e-13
+    },
+    "seasonal_naive": {
+     "mae": 134.8178137651822,
+     "gain_pct": 35.82311703735726,
+     "p_value": 0.0008538947982972935
+    },
+    "average_change": {
+     "mae": 131.7748988147792,
+     "gain_pct": 34.341159559918566,
+     "p_value": 0.0005224655307560159
+    },
+    "rolling_mean": {
+     "mae": 122.11740890688259,
+     "gain_pct": 29.14861908112577,
+     "p_value": 2.7899209133603634e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1903.2115174372818
+  },
+  {
+   "key": "W.refinery_production.JET.P1",
+   "name": "Kerosene-type jet fuel production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 8.78425386597885,
+    "rmse": 11.378467010695092,
+    "bias": 0.786076139533434,
+    "direction": 0.6120689655172413,
+    "cover80": 0.8498402555910544,
+    "width80": 32.61371965239641,
+    "cover95": 0.9648562300319489,
+    "width95": 51.62074252276775,
+    "rule_mae": 8.994520547945205
+   },
+   "test": {
+    "n": 256,
+    "mae": 7.51097598468398,
+    "rmse": 9.722615500846695,
+    "bias": -0.10616360539670522,
+    "direction": 0.5870445344129555,
+    "cover80": 0.79296875,
+    "width80": 23.391703505821717,
+    "cover95": 0.9375,
+    "width95": 40.75680879501192,
+    "rule_mae": 8.03515625
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.03515625,
+     "gain_pct": 6.523585217350569,
+     "p_value": 0.01395083957752967
+    },
+    "seasonal_naive": {
+     "mae": 18.49609375,
+     "gain_pct": 59.39155539431682,
+     "p_value": 2.7491978544163057e-25
+    },
+    "average_change": {
+     "mae": 8.82968751066608,
+     "gain_pct": 14.93497390920261,
+     "p_value": 3.624103370735842e-05
+    },
+    "rolling_mean": {
+     "mae": 8.7763671875,
+     "gain_pct": 14.418166147586565,
+     "p_value": 0.00044220996731399805
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 85.94452535951048
+  },
+  {
+   "key": "W.refinery_production.JET.P1",
+   "name": "Kerosene-type jet fuel production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 12.8207989156973,
+    "rmse": 17.65313872621865,
+    "bias": 2.5229948961213644,
+    "direction": 0.6723646723646723,
+    "cover80": 0.8143322475570033,
+    "width80": 39.319904442693314,
+    "cover95": 0.9478827361563518,
+    "width95": 72.06159235167274,
+    "rule_mae": 13.7292817679558
+   },
+   "test": {
+    "n": 255,
+    "mae": 11.106912790884927,
+    "rmse": 14.89811618509545,
+    "bias": -0.23060260106484967,
+    "direction": 0.6829268292682927,
+    "cover80": 0.7803921568627451,
+    "width80": 31.949149776939475,
+    "cover95": 0.9411764705882353,
+    "width95": 68.1670473590597,
+    "rule_mae": 12.596078431372549
+   },
+   "against": {
+    "last_value": {
+     "mae": 12.596078431372549,
+     "gain_pct": 11.822454493285917,
+     "p_value": 0.0021017399863159786
+    },
+    "seasonal_naive": {
+     "mae": 18.537254901960786,
+     "gain_pct": 40.08329253912299,
+     "p_value": 2.7477147547049986e-06
+    },
+    "average_change": {
+     "mae": 14.15529410481341,
+     "gain_pct": 21.535273596978133,
+     "p_value": 7.2439852639343265e-06
+    },
+    "rolling_mean": {
+     "mae": 12.368627450980393,
+     "gain_pct": 10.200927023599993,
+     "p_value": 0.02475614815136063
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 81.36218133383255
+  },
+  {
+   "key": "W.refinery_production.JET.P1",
+   "name": "Kerosene-type jet fuel production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 15.328444072024503,
+    "rmse": 22.114547590411142,
+    "bias": 3.532848688939256,
+    "direction": 0.7034883720930233,
+    "cover80": 0.782608695652174,
+    "width80": 43.97729993079193,
+    "cover95": 0.9297658862876255,
+    "width95": 84.69770923281715,
+    "rule_mae": 17.51675977653631
+   },
+   "test": {
+    "n": 251,
+    "mae": 13.64844337964438,
+    "rmse": 17.476982110329217,
+    "bias": -0.28615693692594474,
+    "direction": 0.657258064516129,
+    "cover80": 0.7888446215139442,
+    "width80": 41.41014846622791,
+    "cover95": 0.9482071713147411,
+    "width95": 77.5072264879249,
+    "rule_mae": 15.707171314741036
+   },
+   "against": {
+    "last_value": {
+     "mae": 16.16733067729084,
+     "gain_pct": 15.580106252076419,
+     "p_value": 0.001233058555096727
+    },
+    "seasonal_naive": {
+     "mae": 18.231075697211157,
+     "gain_pct": 25.13637918945063,
+     "p_value": 0.02387326033249228
+    },
+    "average_change": {
+     "mae": 17.737051830302878,
+     "gain_pct": 23.051229086861614,
+     "p_value": 3.8059777250912214e-05
+    },
+    "rolling_mean": {
+     "mae": 15.707171314741036,
+     "gain_pct": 13.106929910190502,
+     "p_value": 0.011195554558687579
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 78.34717007791615
+  },
+  {
+   "key": "W.refinery_production.JET.P1",
+   "name": "Kerosene-type jet fuel production, East Coast (PADD 1)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 16.678669194615523,
+    "rmse": 24.58831654518933,
+    "bias": 3.887409159820158,
+    "direction": 0.7319884726224783,
+    "cover80": 0.7628865979381443,
+    "width80": 45.83151257194431,
+    "cover95": 0.9209621993127147,
+    "width95": 82.44525677774172,
+    "rule_mae": 18.74576271186441
+   },
+   "test": {
+    "n": 247,
+    "mae": 14.394771575496655,
+    "rmse": 17.952228134478435,
+    "bias": -0.33414586115742007,
+    "direction": 0.6885245901639344,
+    "cover80": 0.7813765182186235,
+    "width80": 43.92754748244221,
+    "cover95": 0.9595141700404858,
+    "width95": 85.87825788921819,
+    "rule_mae": 17.029352226720647
+   },
+   "against": {
+    "last_value": {
+     "mae": 17.979757085020243,
+     "gain_pct": 19.939009701696154,
+     "p_value": 0.00026103253673923034
+    },
+    "seasonal_naive": {
+     "mae": 18.13765182186235,
+     "gain_pct": 20.63596921545371,
+     "p_value": 0.10669790694355294
+    },
+    "average_change": {
+     "mae": 19.92955464928031,
+     "gain_pct": 27.771734848994857,
+     "p_value": 9.442225659639407e-06
+    },
+    "rolling_mean": {
+     "mae": 17.029352226720647,
+     "gain_pct": 15.47082129812365,
+     "p_value": 0.0007754310531322542
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 79.09850376994407
+  },
+  {
+   "key": "W.refinery_production.JET.P2",
+   "name": "Kerosene-type jet fuel production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 14.569866572337963,
+    "rmse": 18.63924250102334,
+    "bias": -0.36135658096249934,
+    "direction": 0.6582633053221288,
+    "cover80": 0.7412140575079872,
+    "width80": 42.207325392679046,
+    "cover95": 0.9361022364217252,
+    "width95": 71.60642626967012,
+    "rule_mae": 15.608219178082193
+   },
+   "test": {
+    "n": 256,
+    "mae": 16.726865476537576,
+    "rmse": 21.070750682571894,
+    "bias": -1.990572224020899,
+    "direction": 0.6679841897233202,
+    "cover80": 0.8125,
+    "width80": 56.94310282643579,
+    "cover95": 0.94921875,
+    "width95": 81.44561503544926,
+    "rule_mae": 18.65625
+   },
+   "against": {
+    "last_value": {
+     "mae": 18.65625,
+     "gain_pct": 10.341759589748333,
+     "p_value": 0.00013642292704237546
+    },
+    "seasonal_naive": {
+     "mae": 30.65625,
+     "gain_pct": 45.437339933822386,
+     "p_value": 2.742490472071461e-17
+    },
+    "average_change": {
+     "mae": 20.384375041795717,
+     "gain_pct": 17.942711305884316,
+     "p_value": 4.400026387869234e-07
+    },
+    "rolling_mean": {
+     "mae": 18.6455078125,
+     "gain_pct": 10.290105022916896,
+     "p_value": 0.002244336981275455
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 335.5179443278728
+  },
+  {
+   "key": "W.refinery_production.JET.P2",
+   "name": "Kerosene-type jet fuel production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 19.95548080973274,
+    "rmse": 28.394221950037466,
+    "bias": -0.5060862130602649,
+    "direction": 0.6675977653631285,
+    "cover80": 0.7752442996742671,
+    "width80": 55.299923521859085,
+    "cover95": 0.9315960912052117,
+    "width95": 93.90007708422097,
+    "rule_mae": 23.488950276243095
+   },
+   "test": {
+    "n": 255,
+    "mae": 20.00383035544271,
+    "rmse": 25.43979448216916,
+    "bias": -3.8488171413151453,
+    "direction": 0.7103174603174603,
+    "cover80": 0.8313725490196079,
+    "width80": 69.15368986617402,
+    "cover95": 0.9686274509803922,
+    "width95": 114.24675764578691,
+    "rule_mae": 25.105882352941176
+   },
+   "against": {
+    "last_value": {
+     "mae": 25.105882352941176,
+     "gain_pct": 20.322137759483116,
+     "p_value": 3.091047721407657e-08
+    },
+    "seasonal_naive": {
+     "mae": 30.376470588235293,
+     "gain_pct": 34.146956614537935,
+     "p_value": 3.972662029772866e-06
+    },
+    "average_change": {
+     "mae": 25.759215743719174,
+     "gain_pct": 22.34301480890307,
+     "p_value": 3.185753374398893e-07
+    },
+    "rolling_mean": {
+     "mae": 23.544117647058822,
+     "gain_pct": 15.036822975009102,
+     "p_value": 0.00026394976172381817
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 320.1310668967389
+  },
+  {
+   "key": "W.refinery_production.JET.P2",
+   "name": "Kerosene-type jet fuel production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 23.11337326577393,
+    "rmse": 35.43916656332015,
+    "bias": -0.010258701123707943,
+    "direction": 0.7301136363636364,
+    "cover80": 0.745819397993311,
+    "width80": 55.858142053569,
+    "cover95": 0.9163879598662207,
+    "width95": 99.14546620867964,
+    "rule_mae": 28.43575416844297
+   },
+   "test": {
+    "n": 251,
+    "mae": 22.26194874855931,
+    "rmse": 28.191660720682517,
+    "bias": -5.477253309501029,
+    "direction": 0.7590361445783133,
+    "cover80": 0.848605577689243,
+    "width80": 75.94232603834196,
+    "cover95": 0.9800796812749004,
+    "width95": 154.52308411627166,
+    "rule_mae": 29.586454209177933
+   },
+   "against": {
+    "last_value": {
+     "mae": 30.282868525896415,
+     "gain_pct": 26.486657862276196,
+     "p_value": 2.644553458879338e-07
+    },
+    "seasonal_naive": {
+     "mae": 29.358565737051794,
+     "gain_pct": 24.172219624258563,
+     "p_value": 0.0011729795342241885
+    },
+    "average_change": {
+     "mae": 29.586454209177933,
+     "gain_pct": 24.75628004908581,
+     "p_value": 9.112418683510576e-07
+    },
+    "rolling_mean": {
+     "mae": 28.67828685258964,
+     "gain_pct": 22.373505561929818,
+     "p_value": 4.8983897618603376e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 317.8012713912993
+  },
+  {
+   "key": "W.refinery_production.JET.P2",
+   "name": "Kerosene-type jet fuel production, Midwest (PADD 2)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 25.27263911292767,
+    "rmse": 40.311823589297944,
+    "bias": 0.5290288424351817,
+    "direction": 0.7606837606837606,
+    "cover80": 0.6907216494845361,
+    "width80": 55.24644261888898,
+    "cover95": 0.9209621993127147,
+    "width95": 115.76192721441018,
+    "rule_mae": 31.75254238162441
+   },
+   "test": {
+    "n": 247,
+    "mae": 22.9057010023605,
+    "rmse": 29.008421640200716,
+    "bias": -7.676947591815764,
+    "direction": 0.7894736842105263,
+    "cover80": 0.8785425101214575,
+    "width80": 86.37704823956705,
+    "cover95": 0.9838056680161943,
+    "width95": 182.30319902559665,
+    "rule_mae": 30.471255007417614
+   },
+   "against": {
+    "last_value": {
+     "mae": 32.469635627530366,
+     "gain_pct": 29.455010628640355,
+     "p_value": 6.921466860948952e-06
+    },
+    "seasonal_naive": {
+     "mae": 29.234817813765183,
+     "gain_pct": 21.649243213086223,
+     "p_value": 0.004034786063324974
+    },
+    "average_change": {
+     "mae": 30.471255007417614,
+     "gain_pct": 24.828494931421208,
+     "p_value": 6.291703228902735e-05
+    },
+    "rolling_mean": {
+     "mae": 30.48076923076923,
+     "gain_pct": 24.85195885660908,
+     "p_value": 0.0012761690723505437
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 312.5981050471814
+  },
+  {
+   "key": "W.refinery_production.JET.P3",
+   "name": "Kerosene-type jet fuel production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 37.3684382491985,
+    "rmse": 51.54851329527568,
+    "bias": 0.29930595723770814,
+    "direction": 0.6260387811634349,
+    "cover80": 0.805111821086262,
+    "width80": 115.40007366384154,
+    "cover95": 0.9424920127795527,
+    "width95": 184.2573981773596,
+    "rule_mae": 40.12054794520548
+   },
+   "test": {
+    "n": 256,
+    "mae": 38.91403330644787,
+    "rmse": 49.09357604449021,
+    "bias": -6.3615505674204815,
+    "direction": 0.6679841897233202,
+    "cover80": 0.85546875,
+    "width80": 141.11015325150862,
+    "cover95": 0.98046875,
+    "width95": 246.09283513123825,
+    "rule_mae": 43.73828125
+   },
+   "against": {
+    "last_value": {
+     "mae": 43.73828125,
+     "gain_pct": 11.029806854955304,
+     "p_value": 5.284576702929143e-06
+    },
+    "seasonal_naive": {
+     "mae": 102.48828125,
+     "gain_pct": 62.03074846037788,
+     "p_value": 9.465720757852292e-32
+    },
+    "average_change": {
+     "mae": 46.5992187199965,
+     "gain_pct": 16.492090693037287,
+     "p_value": 3.884008717070066e-06
+    },
+    "rolling_mean": {
+     "mae": 44.298828125,
+     "gain_pct": 12.155614598556896,
+     "p_value": 0.000690350414605838
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1095.676202157977
+  },
+  {
+   "key": "W.refinery_production.JET.P3",
+   "name": "Kerosene-type jet fuel production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 55.82790067984366,
+    "rmse": 90.28508274823008,
+    "bias": 2.267542225392317,
+    "direction": 0.6777777777777778,
+    "cover80": 0.7687296416938111,
+    "width80": 146.75933278908113,
+    "cover95": 0.9120521172638436,
+    "width95": 255.00775808970525,
+    "rule_mae": 63.3359115207247
+   },
+   "test": {
+    "n": 255,
+    "mae": 51.1424096499592,
+    "rmse": 64.16303628374747,
+    "bias": -14.475527535097678,
+    "direction": 0.6496062992125984,
+    "cover80": 0.8627450980392157,
+    "width80": 193.1986334993891,
+    "cover95": 0.996078431372549,
+    "width95": 429.9530678724375,
+    "rule_mae": 67.1380392441151
+   },
+   "against": {
+    "last_value": {
+     "mae": 62.63921568627451,
+     "gain_pct": 18.354007007202178,
+     "p_value": 4.493141767916174e-07
+    },
+    "seasonal_naive": {
+     "mae": 102.70196078431373,
+     "gain_pct": 50.20308350551913,
+     "p_value": 5.954631705528536e-10
+    },
+    "average_change": {
+     "mae": 67.1380392441151,
+     "gain_pct": 23.824987703313038,
+     "p_value": 2.760530642777612e-06
+    },
+    "rolling_mean": {
+     "mae": 62.51176470588236,
+     "gain_pct": 18.187544551679093,
+     "p_value": 3.102684734079123e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1048.1384919542986
+  },
+  {
+   "key": "W.refinery_production.JET.P3",
+   "name": "Kerosene-type jet fuel production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 70.00851456412151,
+    "rmse": 121.68795218849988,
+    "bias": 6.928409967529099,
+    "direction": 0.7486033519553073,
+    "cover80": 0.7424749163879598,
+    "width80": 162.56181362547943,
+    "cover95": 0.9096989966555183,
+    "width95": 279.556463058593,
+    "rule_mae": 82.5497207670106
+   },
+   "test": {
+    "n": 251,
+    "mae": 57.3860746649731,
+    "rmse": 72.2406654978009,
+    "bias": -24.083440669962904,
+    "direction": 0.716,
+    "cover80": 0.896414342629482,
+    "width80": 222.52164386568316,
+    "cover95": 0.9960159362549801,
+    "width95": 479.9787276473914,
+    "rule_mae": 79.860557800141
+   },
+   "against": {
+    "last_value": {
+     "mae": 73.85258964143426,
+     "gain_pct": 22.296462529491023,
+     "p_value": 0.00028087181687767474
+    },
+    "seasonal_naive": {
+     "mae": 100.09561752988049,
+     "gain_pct": 42.66874406580064,
+     "p_value": 1.3979628939885922e-06
+    },
+    "average_change": {
+     "mae": 79.860557800141,
+     "gain_pct": 28.142156471549484,
+     "p_value": 1.4737731333410445e-05
+    },
+    "rolling_mean": {
+     "mae": 71.32768924302789,
+     "gain_pct": 19.54586602483768,
+     "p_value": 0.0020875132126908134
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1028.971733575088
+  },
+  {
+   "key": "W.refinery_production.JET.P3",
+   "name": "Kerosene-type jet fuel production, Gulf Coast (PADD 3)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 77.46047352866333,
+    "rmse": 139.84610156575204,
+    "bias": 9.145297506919269,
+    "direction": 0.7478753541076487,
+    "cover80": 0.7216494845360825,
+    "width80": 172.17952612277873,
+    "cover95": 0.9140893470790378,
+    "width95": 368.8174915716853,
+    "rule_mae": 93.16101692246662
+   },
+   "test": {
+    "n": 247,
+    "mae": 60.64548160656558,
+    "rmse": 77.42507263457813,
+    "bias": -32.813349473437576,
+    "direction": 0.7651821862348178,
+    "cover80": 0.8906882591093117,
+    "width80": 264.14356270318285,
+    "cover95": 0.9959514170040485,
+    "width95": 699.4520260418074,
+    "rule_mae": 87.63400807579734
+   },
+   "against": {
+    "last_value": {
+     "mae": 82.27125506072875,
+     "gain_pct": 26.28594086500813,
+     "p_value": 1.1584394505309398e-05
+    },
+    "seasonal_naive": {
+     "mae": 97.5748987854251,
+     "gain_pct": 37.84725133056015,
+     "p_value": 4.8660054447365993e-05
+    },
+    "average_change": {
+     "mae": 87.63400807579734,
+     "gain_pct": 30.796864210397125,
+     "p_value": 0.0003393884234454371
+    },
+    "rolling_mean": {
+     "mae": 75.29757085020243,
+     "gain_pct": 19.45891358538754,
+     "p_value": 0.004293757748148082
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1048.1115659195866
+  },
+  {
+   "key": "W.refinery_production.JET.P4",
+   "name": "Kerosene-type jet fuel production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 3.276527221966515,
+    "rmse": 4.133955395978517,
+    "bias": -0.108410209595543,
+    "direction": 0.6706586826347305,
+    "cover80": 0.7891373801916933,
+    "width80": 9.83282991481859,
+    "cover95": 0.9744408945686901,
+    "width95": 18.004144785218568,
+    "rule_mae": 3.5
+   },
+   "test": {
+    "n": 256,
+    "mae": 3.598370573614018,
+    "rmse": 4.430102676588293,
+    "bias": 0.40964605392264064,
+    "direction": 0.6923076923076923,
+    "cover80": 0.81640625,
+    "width80": 11.906844729022016,
+    "cover95": 0.953125,
+    "width95": 18.748213694924296,
+    "rule_mae": 3.74609375
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.17578125,
+     "gain_pct": 13.82760834001977,
+     "p_value": 9.443086239291789e-07
+    },
+    "seasonal_naive": {
+     "mae": 5.1953125,
+     "gain_pct": 30.73813031239183,
+     "p_value": 2.8500137554178487e-09
+    },
+    "average_change": {
+     "mae": 4.1078125035758655,
+     "gain_pct": 12.401781471729212,
+     "p_value": 0.0008604687118997721
+    },
+    "rolling_mean": {
+     "mae": 3.74609375,
+     "gain_pct": 3.9433924040470636,
+     "p_value": 0.2293363593641412
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 27.949868617716973
+  },
+  {
+   "key": "W.refinery_production.JET.P4",
+   "name": "Kerosene-type jet fuel production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 3.9929565042361705,
+    "rmse": 5.2883274176571895,
+    "bias": -0.0745129181941651,
+    "direction": 0.7360703812316716,
+    "cover80": 0.7785016286644951,
+    "width80": 12.364615751637546,
+    "cover95": 0.9218241042345277,
+    "width95": 22.050495110782386,
+    "rule_mae": 4.574585635359116
+   },
+   "test": {
+    "n": 255,
+    "mae": 3.8379344424664006,
+    "rmse": 4.993334791219378,
+    "bias": 0.7375141019064579,
+    "direction": 0.7219917012448133,
+    "cover80": 0.8549019607843137,
+    "width80": 13.980256667327481,
+    "cover95": 0.9725490196078431,
+    "width95": 25.67682224868875,
+    "rule_mae": 4.487254901960784
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.784313725490196,
+     "gain_pct": 19.780878456644903,
+     "p_value": 5.992905174444705e-07
+    },
+    "seasonal_naive": {
+     "mae": 5.180392156862745,
+     "gain_pct": 25.91421023248054,
+     "p_value": 8.236598071515208e-06
+    },
+    "average_change": {
+     "mae": 4.858039216780032,
+     "gain_pct": 20.998281998015024,
+     "p_value": 7.291905632049774e-06
+    },
+    "rolling_mean": {
+     "mae": 4.487254901960784,
+     "gain_pct": 14.470327041386744,
+     "p_value": 0.00015207778311889536
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 27.602219081825304
+  },
+  {
+   "key": "W.refinery_production.JET.P4",
+   "name": "Kerosene-type jet fuel production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 4.585465021628354,
+    "rmse": 6.12841543969666,
+    "bias": -0.06597521719165941,
+    "direction": 0.7470238095238095,
+    "cover80": 0.7692307692307693,
+    "width80": 12.971352902648055,
+    "cover95": 0.9096989966555183,
+    "width95": 22.086794838061586,
+    "rule_mae": 5.46159217877095
+   },
+   "test": {
+    "n": 251,
+    "mae": 4.0615416421135135,
+    "rmse": 5.214449326390187,
+    "bias": 0.8187679155542351,
+    "direction": 0.7426160337552743,
+    "cover80": 0.8725099601593626,
+    "width80": 15.636648143538777,
+    "cover95": 0.9760956175298805,
+    "width95": 31.2623793352409,
+    "rule_mae": 5.1563745019920315
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.410358565737051,
+     "gain_pct": 24.9302686177841,
+     "p_value": 1.314906133379393e-05
+    },
+    "seasonal_naive": {
+     "mae": 5.199203187250996,
+     "gain_pct": 21.88145960379372,
+     "p_value": 0.001823250682352953
+    },
+    "average_change": {
+     "mae": 5.473306768927982,
+     "gain_pct": 25.793641511728758,
+     "p_value": 9.395522044503594e-06
+    },
+    "rolling_mean": {
+     "mae": 5.1563745019920315,
+     "gain_pct": 21.23260945176806,
+     "p_value": 2.36179674153459e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 27.558979392717166
+  },
+  {
+   "key": "W.refinery_production.JET.P4",
+   "name": "Kerosene-type jet fuel production, Rocky Mountain (PADD 4)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 4.767261964701946,
+    "rmse": 6.627518506252045,
+    "bias": -0.06126468991136557,
+    "direction": 0.7374631268436578,
+    "cover80": 0.7285223367697594,
+    "width80": 12.631652480593045,
+    "cover95": 0.9037800687285223,
+    "width95": 22.46395774124364,
+    "rule_mae": 5.9689265566580465
+   },
+   "test": {
+    "n": 247,
+    "mae": 4.053759331259996,
+    "rmse": 5.361773120577709,
+    "bias": 0.8515836684317972,
+    "direction": 0.7725321888412017,
+    "cover80": 0.8785425101214575,
+    "width80": 16.70360690632646,
+    "cover95": 0.9919028340080972,
+    "width95": 35.71530524612836,
+    "rule_mae": 5.779757074757228
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.882591093117409,
+     "gain_pct": 31.088881292414385,
+     "p_value": 7.352175809377357e-07
+    },
+    "seasonal_naive": {
+     "mae": 5.230769230769231,
+     "gain_pct": 22.501659843558908,
+     "p_value": 0.0039243370849653
+    },
+    "average_change": {
+     "mae": 5.779757074757228,
+     "gain_pct": 29.862807747326137,
+     "p_value": 3.843890863470766e-05
+    },
+    "rolling_mean": {
+     "mae": 5.463562753036437,
+     "gain_pct": 25.80373806437799,
+     "p_value": 1.8201866420766842e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 26.894753281843137
+  },
+  {
+   "key": "W.refinery_production.JET.P5",
+   "name": "Kerosene-type jet fuel production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 22.021390171815167,
+    "rmse": 28.28646108696919,
+    "bias": 1.2969215787513286,
+    "direction": 0.6325966850828729,
+    "cover80": 0.7731629392971247,
+    "width80": 69.46568654580624,
+    "cover95": 0.9361022364217252,
+    "width95": 105.55240134559587,
+    "rule_mae": 23.67945205479452
+   },
+   "test": {
+    "n": 256,
+    "mae": 22.70253671176821,
+    "rmse": 28.995141348165,
+    "bias": -1.9987163781284694,
+    "direction": 0.7086614173228346,
+    "cover80": 0.8125,
+    "width80": 77.6423180994538,
+    "cover95": 0.9453125,
+    "width95": 139.9380653720353,
+    "rule_mae": 26.828125
+   },
+   "against": {
+    "last_value": {
+     "mae": 26.828125,
+     "gain_pct": 15.377848016705563,
+     "p_value": 1.2944679316807051e-09
+    },
+    "seasonal_naive": {
+     "mae": 43.12890625,
+     "gain_pct": 47.36120461722071,
+     "p_value": 7.932316329751046e-19
+    },
+    "average_change": {
+     "mae": 28.549218717590414,
+     "gain_pct": 20.47930650452374,
+     "p_value": 5.595572896990877e-10
+    },
+    "rolling_mean": {
+     "mae": 24.0166015625,
+     "gain_pct": 5.471485411089949,
+     "p_value": 0.1081205684089759
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 427.36153167067283
+  },
+  {
+   "key": "W.refinery_production.JET.P5",
+   "name": "Kerosene-type jet fuel production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 31.57857438808074,
+    "rmse": 45.34652247749718,
+    "bias": 4.227300911723189,
+    "direction": 0.6997167138810199,
+    "cover80": 0.7328990228013029,
+    "width80": 87.24379925110432,
+    "cover95": 0.8990228013029316,
+    "width95": 138.1851090562941,
+    "rule_mae": 35.86740331491713
+   },
+   "test": {
+    "n": 255,
+    "mae": 26.319845610212944,
+    "rmse": 33.11315431902246,
+    "bias": -3.7201812434683084,
+    "direction": 0.7509881422924901,
+    "cover80": 0.8745098039215686,
+    "width80": 103.74558714011653,
+    "cover95": 0.9764705882352941,
+    "width95": 163.85674511402692,
+    "rule_mae": 33.89019607843137
+   },
+   "against": {
+    "last_value": {
+     "mae": 33.89019607843137,
+     "gain_pct": 22.337877451928946,
+     "p_value": 5.709871769671387e-09
+    },
+    "seasonal_naive": {
+     "mae": 42.62352941176471,
+     "gain_pct": 38.25043122086392,
+     "p_value": 7.585777989449102e-09
+    },
+    "average_change": {
+     "mae": 35.32862749491311,
+     "gain_pct": 25.499948691743878,
+     "p_value": 7.750029377667332e-08
+    },
+    "rolling_mean": {
+     "mae": 31.813725490196077,
+     "gain_pct": 17.26889823600245,
+     "p_value": 8.981173954969782e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 423.1718524629956
+  },
+  {
+   "key": "W.refinery_production.JET.P5",
+   "name": "Kerosene-type jet fuel production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 37.446930861865575,
+    "rmse": 57.30463398093617,
+    "bias": 7.4499982499013715,
+    "direction": 0.7613636363636364,
+    "cover80": 0.6989966555183946,
+    "width80": 93.50267380037698,
+    "cover95": 0.9096989966555183,
+    "width95": 163.50490558860488,
+    "rule_mae": 44.30055873327524
+   },
+   "test": {
+    "n": 251,
+    "mae": 28.70757762784976,
+    "rmse": 35.96103794710671,
+    "bias": -5.510191565936038,
+    "direction": 0.7611336032388664,
+    "cover80": 0.8844621513944223,
+    "width80": 117.7272014891351,
+    "cover95": 0.9920318725099602,
+    "width95": 209.67999172943837,
+    "rule_mae": 40.34900391058531
+   },
+   "against": {
+    "last_value": {
+     "mae": 40.78486055776892,
+     "gain_pct": 29.612171685158838,
+     "p_value": 1.6426757370970716e-08
+    },
+    "seasonal_naive": {
+     "mae": 41.601593625498005,
+     "gain_pct": 30.994043434301,
+     "p_value": 1.5167657280508192e-06
+    },
+    "average_change": {
+     "mae": 40.34900391058531,
+     "gain_pct": 28.851830663610244,
+     "p_value": 9.619847510305639e-06
+    },
+    "rolling_mean": {
+     "mae": 38.02091633466136,
+     "gain_pct": 24.495303124299493,
+     "p_value": 5.6539603087610784e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 421.33742746761925
+  },
+  {
+   "key": "W.refinery_production.JET.P5",
+   "name": "Kerosene-type jet fuel production, West Coast (PADD 5)",
+   "measure": "production",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 41.27513584916361,
+    "rmse": 66.58183862436901,
+    "bias": 8.285092745095504,
+    "direction": 0.7457142857142857,
+    "cover80": 0.7147766323024055,
+    "width80": 102.08566448198185,
+    "cover95": 0.8865979381443299,
+    "width95": 213.7079048269222,
+    "rule_mae": 50.1909604674117
+   },
+   "test": {
+    "n": 247,
+    "mae": 28.05599088673815,
+    "rmse": 35.30883559972266,
+    "bias": -7.393055859551761,
+    "direction": 0.7723577235772358,
+    "cover80": 0.902834008097166,
+    "width80": 122.07419542225412,
+    "cover95": 1.0,
+    "width95": 328.3566748081076,
+    "rule_mae": 41.45344123616594
+   },
+   "against": {
+    "last_value": {
+     "mae": 41.86234817813765,
+     "gain_pct": 32.9803699320665,
+     "p_value": 2.880553716018952e-09
+    },
+    "seasonal_naive": {
+     "mae": 41.11740890688259,
+     "gain_pct": 31.76615056100508,
+     "p_value": 2.086174005900996e-05
+    },
+    "average_change": {
+     "mae": 41.45344123616594,
+     "gain_pct": 32.31927181413161,
+     "p_value": 3.837392951487563e-05
+    },
+    "rolling_mean": {
+     "mae": 38.63461538461539,
+     "gain_pct": 27.381208257322864,
+     "p_value": 0.00015096672249919666
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 416.13692046746934
+  },
+  {
+   "key": "W.field_production.CRUDE.US",
+   "name": "Crude oil field production, United States",
+   "measure": "production",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "last_value",
+   "chosen": "last_value",
+   "rule": "last_value",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 365,
+    "mae": 103.44657534246575,
+    "rmse": 222.0715298807158,
+    "bias": -7.30958904109589,
+    "direction": null,
+    "cover80": 0.7348242811501597,
+    "width80": 309.0831456010794,
+    "cover95": 0.9265175718849841,
+    "width95": 924.7580328123643,
+    "rule_mae": 103.44657534246575
+   },
+   "test": {
+    "n": 256,
+    "mae": 61.0859375,
+    "rmse": 130.16164829741516,
+    "bias": -9.3515625,
+    "direction": null,
+    "cover80": 0.8203125,
+    "width80": 371.9155705352733,
+    "cover95": 0.94921875,
+    "width95": 1063.8625816832516,
+    "rule_mae": 61.0859375
+   },
+   "against": {
+    "seasonal_naive": {
+     "mae": 542.52734375,
+     "gain_pct": 88.74048687062144,
+     "p_value": 2.426768026475238e-53
+    },
+    "average_change": {
+     "mae": 109.69375020668528,
+     "gain_pct": 44.31229000293845,
+     "p_value": 3.7385021109169397e-19
+    },
+    "rolling_mean": {
+     "mae": 86.15625,
+     "gain_pct": 29.09865796155241,
+     "p_value": 1.9317784383151362e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 14194.0
+  },
+  {
+   "key": "W.field_production.CRUDE.US",
+   "name": "Crude oil field production, United States",
+   "measure": "production",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "last_value",
+   "chosen": "last_value",
+   "rule": "last_value",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 362,
+    "mae": 197.71546961325967,
+    "rmse": 334.26831532443254,
+    "bias": -28.113259668508288,
+    "direction": null,
+    "cover80": 0.7231270358306189,
+    "width80": 632.9840623495251,
+    "cover95": 0.9250814332247557,
+    "width95": 1548.4690424897594,
+    "rule_mae": 197.71546961325967
+   },
+   "test": {
+    "n": 255,
+    "mae": 116.82745098039216,
+    "rmse": 181.1215494806582,
+    "bias": -39.996078431372545,
+    "direction": null,
+    "cover80": 0.7607843137254902,
+    "width80": 779.759444331112,
+    "cover95": 0.9450980392156862,
+    "width95": 1815.6374245215075,
+    "rule_mae": 116.82745098039216
+   },
+   "against": {
+    "seasonal_naive": {
+     "mae": 545.0470588235294,
+     "gain_pct": 78.56562124515243,
+     "p_value": 1.713822576812344e-20
+    },
+    "average_change": {
+     "mae": 169.448627350539,
+     "gain_pct": 31.054353872863906,
+     "p_value": 2.889762304601321e-07
+    },
+    "rolling_mean": {
+     "mae": 127.11176470588235,
+     "gain_pct": 8.090764650531412,
+     "p_value": 0.08284655759844775
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 14194.0
+  },
+  {
+   "key": "W.field_production.CRUDE.US",
+   "name": "Crude oil field production, United States",
+   "measure": "production",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "average_change",
+   "chosen": "average_change",
+   "rule": "average_change",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 358,
+    "mae": 284.7754188419713,
+    "rmse": 429.0921447698637,
+    "bias": 44.79944136538598,
+    "direction": 0.6549707602339181,
+    "cover80": 0.802675585284281,
+    "width80": 1093.9163169442181,
+    "cover95": 0.9063545150501672,
+    "width95": 2202.23211586193,
+    "rule_mae": 284.7754188419713
+   },
+   "test": {
+    "n": 251,
+    "mae": 204.78884461330492,
+    "rmse": 269.09652161365995,
+    "bias": -18.728287038154182,
+    "direction": 0.6210045662100456,
+    "cover80": 0.7131474103585658,
+    "width80": 1018.9472403118169,
+    "cover95": 0.9203187250996016,
+    "width95": 2782.4428928372026,
+    "rule_mae": 204.78884461330492
+   },
+   "against": {
+    "last_value": {
+     "mae": 155.70517928286853,
+     "gain_pct": -31.523463481755122,
+     "p_value": 0.0008342351770309519
+    },
+    "seasonal_naive": {
+     "mae": 534.2111553784861,
+     "gain_pct": 61.66518752903747,
+     "p_value": 3.198554300539063e-10
+    },
+    "rolling_mean": {
+     "mae": 157.5707171314741,
+     "gain_pct": -29.96630867804764,
+     "p_value": 0.0047656679454621
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 14218.40000040777
+  },
+  {
+   "key": "W.field_production.CRUDE.US",
+   "name": "Crude oil field production, United States",
+   "measure": "production",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "average_change",
+   "chosen": "average_change",
+   "rule": "average_change",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 354,
+    "mae": 351.8734466708971,
+    "rmse": 522.7991312819091,
+    "bias": 68.72033881765476,
+    "direction": 0.6764705882352942,
+    "cover80": 0.8419243986254296,
+    "width80": 1515.8688112847988,
+    "cover95": 0.9140893470790378,
+    "width95": 2539.1311292757937,
+    "rule_mae": 351.8734466708971
+   },
+   "test": {
+    "n": 247,
+    "mae": 221.8963570346632,
+    "rmse": 305.455362286059,
+    "bias": -26.41619410123641,
+    "direction": 0.6682027649769585,
+    "cover80": 0.757085020242915,
+    "width80": 1312.9506299053367,
+    "cover95": 0.9311740890688259,
+    "width95": 3591.3264708545976,
+    "rule_mae": 221.8963570346632
+   },
+   "against": {
+    "last_value": {
+     "mae": 187.43724696356276,
+     "gain_pct": -18.384344963090072,
+     "p_value": 0.05540218642517386
+    },
+    "seasonal_naive": {
+     "mae": 532.336032388664,
+     "gain_pct": 58.31648741886133,
+     "p_value": 3.248948878184571e-08
+    },
+    "rolling_mean": {
+     "mae": 194.96052631578948,
+     "gain_pct": -13.816043292396586,
+     "p_value": 0.19194649972680855
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 14180.199999848659
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "title": "Complexity factors for a Nelson-type refinery complexity index",
+ "classification": "ESTIMATED",
+ "vintage": "1998 published",
+ "accessed": "2026-12-29",
+ "purpose": "The index shows how much processing equipment a refinery has for each barrel of crude distillation capacity. A plant that only distils crude oil scores 1. More conversion, octane and treating capacity gives a higher score.",
+ "method": "Divide the capacity of each unit by the plant's crude distillation capacity, multiply by the factor of the unit, and add up the results. Crude distillation has a factor of 1.",
+ "formula": "index = sum over units of (unit capacity x scale x factor / crude distillation capacity)",
+ "capacity_basis": "Barrels per stream day for the unit and for crude distillation, from the EIA Refinery Capacity Report. EIA gives barrels per calendar day for only a few units, and the two are never mixed.",
+ "source": {
+  "publisher": "Springer, Petroleum Science 14, 167-194 (2017)",
+  "title": "A review of refinery complexity applications, by Mark J. Kaiser",
+  "url": "https://doi.org/10.1007/s12182-016-0137-y",
+  "table": "Table 3, column 1998. The paper takes these values from the Oil & Gas Journal and calls them the last complexity factors to be reported publicly.",
+  "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "accessed": "2026-12-29"
+ },
+ "supporting_sources": [
+  {
+   "publisher": "Oil & Gas Journal, 18 March 1996",
+   "title": "Refining Report: Complexity index indicates refinery capability, value, by Daniel Johnston",
+   "url": "https://www.ogj.com/home/article/17234421/refining-report-complexity-index-indicates-refinery-capability-value",
+   "supports": "The method, and the origin of the index in the work of W. L. Nelson",
+   "accessed": "2026-12-29"
+  },
+  {
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Refinery Capacity Report, individual refinery data",
+   "url": "https://www.eia.gov/petroleum/refinerycapacity/",
+   "supports": "The capacity of every unit",
+   "accessed": "2026-12-29"
+  }
+ ],
+ "factors": {
+  "CDU": {"factor": 1, "unit": "b/sd", "process": "Atmospheric distillation"},
+  "VDU": {"factor": 2, "unit": "b/sd", "process": "Vacuum distillation"},
+  "FCC": {"factor": 6, "unit": "b/sd", "process": "Catalytic cracking"},
+  "HCU": {"factor": 6, "unit": "b/sd", "process": "Catalytic hydrocracking"},
+  "COKER": {"factor": 6, "unit": "b/sd", "process": "Delayed coking"},
+  "VISBREAKER": {"factor": 2.75, "unit": "b/sd", "process": "Thermal cracking, visbreaking"},
+  "THERMAL_OTHER": {"factor": 2.75, "unit": "b/sd", "process": "Thermal cracking, visbreaking"},
+  "REFORMER": {"factor": 5, "unit": "b/sd", "process": "Catalytic reforming"},
+  "ALKY": {"factor": 10, "unit": "b/sd", "process": "Alkylation"},
+  "ISOM": {"factor": 15, "unit": "b/sd", "process": "Isomerization"},
+  "ISOM_C4": {"factor": 15, "unit": "b/sd", "process": "Isomerization"},
+  "HDT_NAPHTHA": {"factor": 2, "unit": "b/sd", "process": "Catalytic hydrotreating"},
+  "HDT_GASOLINE": {"factor": 2, "unit": "b/sd", "process": "Catalytic hydrotreating"},
+  "HDT_KEROSENE": {"factor": 2, "unit": "b/sd", "process": "Catalytic hydrotreating"},
+  "HDT_DISTILLATE": {"factor": 2, "unit": "b/sd", "process": "Catalytic hydrotreating"},
+  "HDT_GASOIL": {"factor": 2, "unit": "b/sd", "process": "Catalytic hydrotreating"},
+  "HDT_RESID": {"factor": 2, "unit": "b/sd", "process": "Catalytic hydrotreating"},
+  "HDT_OTHER": {"factor": 2, "unit": "b/sd", "process": "Catalytic hydrotreating"},
+  "AROMATICS": {"factor": 15, "unit": "b/sd", "process": "Aromatics"},
+  "LUBES": {"factor": 10, "unit": "b/sd", "process": "Lubes"},
+  "ASPHALT": {"factor": 1.5, "unit": "b/sd", "process": "Asphalt"},
+  "HYDROGEN": {"factor": 1, "unit": "MMcf/d", "scale": 1000, "process": "Hydrogen (MMcfd)", "note": "The paper divides hydrogen in MMcf/d by crude capacity in thousand barrels per day (its Table 6). The scale of 1,000 does the same with crude capacity in barrels per day."}
+ },
+ "no_factor": {
+  "SDA": "The published table has no factor for solvent deasphalting, so the index is slightly low for plants that have it.",
+  "SULFUR": "The published table has no factor for sulfur recovery, so the index is slightly low for plants that have it."
+ },
+ "counted_elsewhere": {
+  "PETCOKE": "Marketable coke is an output of the coker, which the index already counts.",
+  "FCC_RECYCLE": "Recycled feed goes through the catalytic cracker a second time. The index already counts the unit by its fresh feed."
+ },
+ "choices": [
+  {
+   "units": ["HDT_NAPHTHA", "HDT_GASOLINE", "HDT_KEROSENE", "HDT_DISTILLATE", "HDT_GASOIL", "HDT_RESID", "HDT_OTHER"],
+   "choice": "Factor 2, the value for hydrotreating.",
+   "reason": "The table also has a factor of 3 for hydrorefining, a more severe process. EIA does not say which one a unit uses. Table 1 of the paper lists treating of cat-cracker feed, heavy gas oil and residual oil under hydrotreating.",
+   "effect": "With a factor of 3 for heavy gas oil and residual units, the average index on 1 January 2026 would be 8.2 instead of 8.1. No plant would rise by more than 0.8."
+  },
+  {
+   "units": ["COKER"],
+   "choice": "Factor 6 for fluid coking as well as delayed coking.",
+   "reason": "The table names only delayed coking, but the paper's own example for Delaware City uses 6 for fluid coking (Table 6)."
+  },
+  {
+   "units": ["ISOM", "ISOM_C4"],
+   "choice": "Factor 15 for both kinds of isomerization.",
+   "reason": "The table has one value for isomerization, and the paper's example for Delaware City uses it for butane isomerization."
+  }
+ ],
+ "worked_examples": [
+  {
+   "refinery": "PBF Delaware City, 2014", "table": "Table 6", "index": 12.9,
+   "capacity": {"CDU": 190, "VDU": 102, "FCC": 82, "HDT_OTHER": 160, "HCU": 18, "REFORMER": 43, "AROMATICS": 15, "ISOM_C4": 6, "ALKY": 11, "COKER": 47, "HYDROGEN": 62},
+   "other": {"Polymerization": {"capacity": 16, "factor": 10}},
+   "note": "Thousand barrels per day, and MMcf/d for hydrogen. EIA does not report polymerization."
+  },
+  {
+   "refinery": "Kern Oil, Bakersfield, 2015", "table": "text of section 4", "index": 2.6,
+   "capacity": {"CDU": 25, "REFORMER": 3, "HDT_OTHER": 13},
+   "note": "Thousand barrels per day."
+  }
+ ],
+ "comparison": {
+  "summary": "Two operators publish ratings for ten of these refineries. BARREL's index ranks the plants in nearly the same order (rank correlation 0.95) and is 1.4 lower on average. Use it to compare plants with each other, not as a company's own rating.",
+  "sources": {
+   "PBF": {"publisher": "PBF Energy", "title": "Refineries", "url": "https://www.pbfenergy.com/refineries/", "date": "read on 2026-12-29"},
+   "DELEK": {"publisher": "Delek US Holdings", "title": "2020 Annual Report", "url": "https://s203.q4cdn.com/138381933/files/doc_financials/2020/ar/DelekAnnualReport2020.pdf", "date": "2020"}
+  },
+  "ratings": {
+   "delaware-city-de": {"rating": 13.6, "source": "PBF"},
+   "paulsboro-pbf-nj": {"rating": 8.8, "source": "PBF"},
+   "toledo-pbf-oh": {"rating": 11.0, "source": "PBF"},
+   "chalmette-la": {"rating": 13.0, "source": "PBF"},
+   "torrance-ca": {"rating": 13.8, "source": "PBF"},
+   "martinez-ca": {"rating": 16.1, "source": "PBF"},
+   "tyler-tx": {"rating": 8.7, "source": "DELEK"},
+   "el-dorado-ar": {"rating": 10.2, "source": "DELEK"},
+   "big-spring-tx": {"rating": 10.5, "source": "DELEK"},
+   "krotz-springs-la": {"rating": 8.8, "source": "DELEK"}
+  }
+ },
+ "limitations": [
+  "The factors compare building costs of 1998. Later factors are sold, not published. The paper says that they stay close to the 1998 values, but also that costs in a sample of 2010 to 2012 projects were two to four times higher against crude distillation.",
+  "A company's own rating for the same plant is usually higher. Companies use other factors, other capacities or another date, and seldom say which.",
+  "The index describes equipment on the report date, idle units included. It says nothing about current operation, yields or margins.",
+  "Hydrogen counts only plants that the refiner runs on its own site. Hydrogen bought from a neighbour is left out.",
+  "EIA lists some linked plants separately. HF Sinclair runs Tulsa East and Tulsa West as one integrated operation, but each has its own row and its own index here.",
+  "Small lubricant and asphalt plants can score as high as large fuel refineries, because their special units are large for their crude capacity."
+ ]
+}

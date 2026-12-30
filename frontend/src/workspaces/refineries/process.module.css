@@ -1,0 +1,58 @@
+/* Settings of the whole plant, in one row. */
+.controls { display: flex; flex: none !important; flex-wrap: wrap; align-items: stretch; background: var(--bg-1); }
+.cell { display: flex; flex: 1 1 168px; flex-direction: column; gap: 3px; min-width: 0; padding: 5px 12px 7px; border-right: 1px solid var(--line-1); }
+.wide { flex-grow: 1.7; flex-basis: 236px; }
+.cell p { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ink-3); font: var(--t-caption); white-space: nowrap; }
+.cell b { color: var(--ink-2); font-weight: 400; }
+.cell p span { overflow: hidden; text-overflow: ellipsis; }
+.cell > div { display: flex; align-items: center; gap: 8px; height: 24px; }
+.cell > div > :first-child:not(:last-child) { flex: 1; min-width: 0; }
+.wide > div > :first-child { flex: 1; min-width: 0; }
+.wide input[inputmode] { width: 34px !important; }
+.end { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; justify-content: center; gap: 4px; margin-left: auto; padding: 5px 12px; color: var(--ink-3); font: var(--t-caption); white-space: nowrap; }
+.quiet { color: var(--ink-3); }
+
+/* The sentence above the diagram and the account below it. */
+.headline { display: flex; flex: none; align-items: baseline; gap: 16px; padding: 6px 12px 5px; color: var(--ink-1); font: var(--t-body); }
+.headline p { flex: 1; }
+.headline small { flex: none; color: var(--ink-3); font: var(--t-caption); }
+.refused { flex: none; margin: 6px 12px 0; padding-left: 8px; border-left: 2px solid var(--down); color: var(--ink-1); font: var(--t-table); }
+.account { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; color: var(--ink-2); font: var(--t-table); }
+.account b { margin-left: 3px; color: var(--ink-1); font-weight: 500; }
+.account i { color: var(--ink-3); font-style: normal; }
+.account span + small { margin-left: 8px; color: var(--ink-3); font: var(--t-caption); }
+
+/* One unit or product. */
+.place { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.unit { display: grid; grid-template-columns: max-content minmax(90px, 1fr) max-content max-content; align-items: center; gap: 6px 10px; padding: 7px 10px; color: var(--ink-2); font: var(--t-table); }
+.unit > p { grid-column: 1 / -1; color: var(--ink-2); }
+.unit p + p { margin-top: -3px; }
+.words { padding: 7px 10px; color: var(--ink-2); font: var(--t-table); }
+.words b { color: var(--ink-1); font-weight: 500; }
+
+/* What holds the plant back. */
+.list { padding: 7px 10px; overflow: auto; color: var(--ink-2); font: var(--t-table); }
+.list li { padding-left: 9px; border-left: 2px solid var(--line-2); }
+.list li + li { margin-top: 5px; }
+.list .new { border-left-color: var(--below); color: var(--ink-1); }
+.list h3 { margin: 9px 0 4px; color: var(--ink-3); font: var(--t-caption); }
+.list h3:first-child { margin-top: 0; }
+
+/* Yields against the region's own past. */
+.yields { display: grid; grid-template-columns: max-content minmax(36px, 1fr) max-content max-content; align-items: center; gap: 7px 10px; padding: 8px 10px 4px; color: var(--ink-1); font: var(--t-table); }
+.yields small { color: var(--ink-3); font: var(--t-caption); }
+.yields b { font-weight: 500; text-align: right; }
+.range { position: relative; height: 14px; }
+.range::before { content: ""; position: absolute; inset: 6px 0 7px; background: var(--line-1); }
+.range i { position: absolute; top: 3px; height: 8px; }
+.range .band, .key .band { background: color-mix(in srgb, var(--ink-3) 45%, transparent); }
+.range .middle { top: 1px; width: 1px; height: 12px; background: var(--ink-2); }
+.range .was, .key .was { top: 3px; width: 8px; height: 8px; margin-left: -4px; border: 1.5px solid var(--ink-2); border-radius: 50%; background: var(--bg-1); }
+.range .is, .key .is { top: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--current); }
+.key { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 0 10px 6px; color: var(--ink-3); font: var(--t-caption); }
+.key span { display: inline-flex; align-items: center; gap: 5px; }
+.key i { position: static; display: inline-block; flex: none; width: 8px; height: 8px; margin: 0 !important; }
+
+/* Assumptions */
+.source { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.source span { overflow: hidden; text-overflow: ellipsis; }

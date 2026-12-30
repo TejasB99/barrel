@@ -1,0 +1,1897 @@
+{
+ "title": "Market hubs",
+ "as_of": "2026-12-29",
+ "types": {
+  "physical_hub": "A city or port with refineries, tanks, pipelines or docks where barrels really change hands.",
+  "assessment_location": "A place that a price refers to. It can cover many terminals or a whole pipeline system. It is not one facility.",
+  "storage_hub": "A cluster of tanks where several crude pipelines meet.",
+  "infrastructure": "A junction, a transfer point or the end of a line. Its job is to pass barrels on.",
+  "statistical_region": "An area that EIA uses to count barrels, such as a PADD. BARREL keeps these in backend/barrel/core/taxonomy.py, so none is listed here. A statistical region is not a market."
+ },
+ "conventions": {
+  "price_fit": {
+   "hub": "The price is for this hub.",
+   "region": "The price covers a wider area that includes this hub.",
+   "nearest": "The price is for another market. It is the nearest one that BARREL has."
+  },
+  "lat_lon": "Decimal degrees. A hub is drawn at one point even when it covers a wide area.",
+  "grades": "HEATING_OIL and ULSD_CARB in price_series are price grades. They are not products in BARREL's taxonomy.",
+  "verified": "verified: true means that a second researcher opened the source on the verified_on date, and the record agreed with it or was corrected to agree. It covers the object it sits on, but never a part marked as an assumption. A figure without the tick is an assumption, or its source could not be opened, or a newer source may exist."
+ },
+ "sources": [
+  {
+   "id": "EIA_P1N3_2016",
+   "publisher": "U.S. Energy Information Administration (study by ICF)",
+   "title": "East Coast and Gulf Coast Transportation Fuels Markets",
+   "url": "https://www.eia.gov/analysis/transportationfuels/padd1n3/pdf/transportation_fuels_padd1n3.pdf",
+   "published": "2016-02",
+   "accessed": "2026-12-29",
+   "quote": "operates on a five-day shipping cycle and typically runs at full capacity due to high demand",
+   "reference": "Table 5 (Colonial mainlines), Table 17 (Central Atlantic pipelines) and Table 41 (New Mexico pipelines)"
+  },
+  {
+   "id": "EIA_P2N4_2017",
+   "publisher": "U.S. Energy Information Administration (study by ICF)",
+   "title": "Midwest and Rocky Mountain Transportation Fuels Markets",
+   "url": "https://www.eia.gov/analysis/transportationfuels/padd2n4/pdf/transportation_fuels.pdf",
+   "published": "2017-01",
+   "accessed": "2026-12-29",
+   "quote": "Outbound shipments from PADD 2 averaged 158,000 b/d in 2015.",
+   "reference": "Tables 20, 30, 32, 33 and 40 to 44; inter-PADD movement text"
+  },
+  {
+   "id": "EIA_P5_2026",
+   "publisher": "U.S. Energy Information Administration",
+   "title": "West Coast Transportation Fuels Markets",
+   "url": "https://www.eia.gov/analysis/transportationfuels/padd5/pdf/transportation_fuels.pdf",
+   "published": "2026-11",
+   "accessed": "2026-12-29",
+   "quote": "No pipelines connect Northern California to other PADDs.",
+   "reference": "Pipeline lists for Southern California, Northern California, Pacific Northwest and Arizona-Nevada"
+  },
+  {
+   "id": "EIA_TIE_7270",
+   "publisher": "U.S. Energy Information Administration, Today in Energy",
+   "title": "Rail deliveries of oil and petroleum products up 38% in first half of 2012",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=7270",
+   "published": "2012-07-26",
+   "accessed": "2026-12-29",
+   "quote": "Shipping oil by rail costs an average $10 per barrel to $15 per barrel nationwide",
+   "reference": null
+  },
+  {
+   "id": "EIA_LIQPIPE",
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Liquids Pipeline Projects Database (EIA_LiqPipProject.xlsx)",
+   "url": "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+   "published": "2026-08-18",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Sheet Pipeline_projects; each use names the row ID"
+  },
+  {
+   "id": "EIA_SPOT_DEF",
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Spot Prices: Table Definitions, Sources, and Explanatory Notes",
+   "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp",
+   "published": null,
+   "accessed": "2026-12-29",
+   "quote": "traded in the domestic spot market at Cushing, Oklahoma",
+   "reference": null
+  },
+  {
+   "id": "EIA_INDIA",
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Country Analysis Brief: India",
+   "url": "https://www.eia.gov/international/content/analysis/countries_long/India/pdf/India.pdf",
+   "published": "2025-02-06",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Refinery table: Jamnagar SEZ 711 and Jamnagar DTA 666 thousand barrels per day"
+  },
+  {
+   "id": "NOAA_DIST",
+   "publisher": "National Oceanic and Atmospheric Administration, Office of Coast Survey",
+   "title": "Distances Between United States Ports, 2026 (15th) Edition",
+   "url": "https://nauticalcharts.noaa.gov/publications/docs/distances.pdf",
+   "published": "2026",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Port-to-port, junction and river mile tables"
+  },
+  {
+   "id": "NGA_PUB151",
+   "publisher": "National Geospatial-Intelligence Agency (US Government work, copy hosted by Maritime Safety Innovation Lab)",
+   "title": "Pub. 151, Distances Between Ports, Eleventh Edition",
+   "url": "https://maddenmaritime.files.wordpress.com/2015/01/pub151-distances-btw-ports.pdf",
+   "published": "2001",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Port tables and junction point tables"
+  },
+  {
+   "id": "COL_99_95",
+   "publisher": "Colonial Pipeline Company",
+   "title": "FERC ICA Oil Tariff No. 99.95.0, local rates",
+   "url": "https://www.colpipe.com/wp-content/uploads/2026/07/FERC-99.95.0.pdf",
+   "published": "2026-07-31",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Local rate tables by origin and destination"
+  },
+  {
+   "id": "COL_MANUAL_2",
+   "publisher": "Colonial Pipeline Company",
+   "title": "Shipper Manual, Section 2, Informational Topics",
+   "url": "https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf",
+   "published": "2026-07",
+   "accessed": "2026-12-29",
+   "quote": "Colonial's cycles are scheduled for five (5) day periods during which a sequence of all in-season products are pumped.",
+   "reference": null
+  },
+  {
+   "id": "PPL_155_49",
+   "publisher": "Products (SE) Pipe Line Corporation (Kinder Morgan)",
+   "title": "FERC No. 155.49.0, local rates",
+   "url": "https://www.kindermorgan.com/item/Tariff/PPL Tariffs/310",
+   "published": "2026-05-28",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Local and incentive rate tables"
+  },
+  {
+   "id": "SFPP_EAST",
+   "publisher": "SFPP, L.P. (Kinder Morgan)",
+   "title": "FERC No. 197.27.0, East Line local rates",
+   "url": "https://www.kindermorgan.com/item/Tariff/SFPP/579",
+   "published": "2026-05-29",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Local rate table"
+  },
+  {
+   "id": "BUCK_SEC1",
+   "publisher": "Buckeye Partners",
+   "title": "Shipper Information Notebook, Section 1, Tariff Rates",
+   "url": "https://www.buckeye.com/wp-content/uploads/2026/10/Section-1-Tariff-Rates-10-3-26-W-LINKS-1.pdf",
+   "published": "2026-10-03",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Pages 8, 9 and 11"
+  },
+  {
+   "id": "EXPL_100_135",
+   "publisher": "Explorer Pipeline Company",
+   "title": "FERC No. 100.135.0, local rates and Part V priority line space",
+   "url": "https://www.expl.com/wp-content/uploads/2026/10/Tariff-FERCNo-100-135-0.pdf",
+   "published": "2026-10-30",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Local rate table; Part V bid table"
+  },
+  {
+   "id": "OK_160",
+   "publisher": "Magellan Pipeline Company, L.P. (ONEOK)",
+   "title": "FERC No. 160.59.0, Central origins",
+   "url": "https://edge.sitecorecloud.io/oneokinc1-oneok-prod-d654/media/Files/Magellan/Pipeline-Tariffs/Refined-Products/Magellan-Pipeline-Company/Currently-Effective/FERC/FERC_16059_MPLLP---Central_Base.pdf",
+   "published": "2026-07-01",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Local rate tables"
+  },
+  {
+   "id": "OK_161",
+   "publisher": "Magellan Pipeline Company, L.P. (ONEOK)",
+   "title": "FERC No. 161.67.1, South origins",
+   "url": "https://edge.sitecorecloud.io/oneokinc1-oneok-prod-d654/media/Files/Magellan/Pipeline-Tariffs/Refined-Products/Magellan-Pipeline-Company/Currently-Effective/FERC/FERC_161671_MPLLP-South_Base_Rates.pdf?sc_lang=en",
+   "published": "2026-05-22",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Local rate tables"
+  },
+  {
+   "id": "OK_RP",
+   "publisher": "ONEOK, Inc.",
+   "title": "Refined products",
+   "url": "https://www.oneok.com/customers/rpco/refined-products/refined-products",
+   "published": null,
+   "accessed": "2026-12-29",
+   "quote": "extending approximately 9,800 miles from the Texas Gulf Coast and covering a 15-state area",
+   "reference": null
+  },
+  {
+   "id": "OK_CRUDE",
+   "publisher": "ONEOK, Inc.",
+   "title": "Crude oil",
+   "url": "https://www.oneok.com/customers/rpco/crude-oil/crude-oil",
+   "published": null,
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Text on Longhorn, East Houston and Cushing"
+  },
+  {
+   "id": "EPD_55_89",
+   "publisher": "Enterprise TE Products Pipeline Company LLC",
+   "title": "FERC No. 55.89.0",
+   "url": "https://www.enterpriseproducts.com/media-library/epd/6cd92f4d-47e9-431b-868e-c251f2561dbc.pdf",
+   "published": "2026-05-28",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Items 300, 305 and 310; Items 55 and 85"
+  },
+  {
+   "id": "ENB_LKH",
+   "publisher": "Enbridge",
+   "title": "CER No. 17 and FERC No. 45.51.0, international joint tariff",
+   "url": "https://www.enbridge.com/~/media/Enb/Documents/Tariffs/2026/LKH-CER-17-FERC-45510-CDMN.pdf",
+   "published": "2026-11-30",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Appendix A"
+  },
+  {
+   "id": "DAPL_2_17",
+   "publisher": "Dakota Access, LLC (Energy Transfer)",
+   "title": "FERC No. 2.17.0",
+   "url": "https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/DAPL/Tariffs/DAPL_FERC_2.17.0.pdf",
+   "published": "2026-05-21",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Rate tables"
+  },
+  {
+   "id": "ETCO_2_15",
+   "publisher": "Energy Transfer Crude Oil Company, LLC",
+   "title": "FERC No. 2.15.0",
+   "url": "https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/ETCO/Tariffs/ETCO_FERC_2.15.0.pdf",
+   "published": "2026-05-21",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Rate table"
+  },
+  {
+   "id": "ARGUS_US_PROD",
+   "publisher": "Argus Media",
+   "title": "Argus US Products methodology",
+   "url": "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.pdf",
+   "published": "2026-11",
+   "accessed": "2026-12-29",
+   "quote": "prices on a fob New York Harbor basis without specific locations",
+   "reference": "Sections on New York Harbor, Group Three, Chicago, West coast and line space"
+  },
+  {
+   "id": "ARGUS_G3",
+   "publisher": "Argus Media",
+   "title": "Argus Group Three RBOB",
+   "url": "https://www.argusmedia.com/en/news-and-insights/market-opinion-and-analysis-blog/argus-group-three-rbob",
+   "published": "2024-08-28",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Definition of the Group Three location"
+  },
+  {
+   "id": "ARGUS_EU",
+   "publisher": "Argus Media",
+   "title": "Argus European Products methodology",
+   "url": "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-european-products.pdf",
+   "published": "2026-11",
+   "accessed": "2026-12-29",
+   "quote": "Size: full cargoes of 90,000-100,000t with +/- 10pc tolerance",
+   "reference": "Sections on Amsterdam-Rotterdam-Antwerp and the Mediterranean"
+  },
+  {
+   "id": "ARGUS_AP",
+   "publisher": "Argus Media",
+   "title": "Argus Asia-Pacific Products methodology",
+   "url": "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-asia-pacific-products.pdf",
+   "published": "2026-12",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Sections on Singapore, South Korea and India"
+  },
+  {
+   "id": "ARGUS_AUGUSTA",
+   "publisher": "Argus Media",
+   "title": "Italy's Augusta refinery begins restart operations",
+   "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2676163-italy-s-augusta-refinery-begins-restart-operations",
+   "published": "2025-04-08",
+   "accessed": "2026-12-29",
+   "quote": "198,000 b/d refinery at Augusta, Sicily",
+   "reference": null
+  },
+  {
+   "id": "PORT_ROTTERDAM",
+   "publisher": "Port of Rotterdam Authority",
+   "title": "Crude oil",
+   "url": "https://www.portofrotterdam.com/en/logistics/cargo/liquid-bulk/crude-oil",
+   "published": null,
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Text on crude throughput and refineries"
+  },
+  {
+   "id": "SATORP",
+   "publisher": "SATORP (Saudi Aramco Total Refining and Petrochemical Company)",
+   "title": "About SATORP",
+   "url": "https://satorp.com/en/about/",
+   "published": null,
+   "accessed": "2026-12-29",
+   "quote": "processing capacity of 465,000 barrels per day of Arabian Heavy Crude",
+   "reference": null
+  },
+  {
+   "id": "CENSUS_GAZ",
+   "publisher": "U.S. Census Bureau",
+   "title": "2025 Gazetteer Files, Places",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip",
+   "published": "2025",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Internal point latitude and longitude of the place"
+  },
+  {
+   "id": "NE_PORTS",
+   "publisher": "Natural Earth",
+   "title": "1:10m Ports (public domain)",
+   "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_ports.zip",
+   "published": null,
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Point geometry of the named port"
+  },
+  {
+   "id": "NRCAN",
+   "publisher": "Natural Resources Canada",
+   "title": "Canadian Geographical Names Service",
+   "url": "https://geogratis.gc.ca/services/geoname/en/geonames.json?q=Hardisty&province=48",
+   "published": null,
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Hardisty, town, Alberta"
+  },
+  {
+   "id": "HEP_56_18",
+   "publisher": "Holly Energy Partners - Operating, L.P. (HF Sinclair)",
+   "title": "FERC No. 56.18.0, products from Artesia to El Paso and Orla",
+   "url": "https://s21.q4cdn.com/960253651/files/doc_downloads/2026/06/FERC-No-56-18-0-Artesia-El-Paso-Products.pdf",
+   "published": "2026-05-29",
+   "accessed": "2026-12-29",
+   "quote": null,
+   "reference": "Table of rates, page 2; effective 1 July 2026"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "us_gulf_coast",
+   "name": "US Gulf Coast",
+   "lat": 29.87,
+   "lon": -92.73,
+   "region": "P3",
+   "type": "assessment_location",
+   "products": [
+    "GASOLINE",
+    "ULSD",
+    "JET",
+    "RESID"
+   ],
+   "what_it_is": "The price region for products loaded at any port city on the Texas or Louisiana coast.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "hub"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "hub"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "hub"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [],
+   "place_id": null,
+   "source_ids": [
+    "EIA_SPOT_DEF",
+    "ARGUS_US_PROD"
+   ],
+   "price_basis": "EIA: any port city along the coastline of Texas and Louisiana. Argus: Colonial pipeline prices at Pasadena, and waterborne prices fob US Gulf Coast.",
+   "location_note": "A region, not a point. It is drawn halfway between Houston and New Orleans.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "houston",
+   "name": "Houston, TX",
+   "lat": 29.7857,
+   "lon": -95.3888,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "RESID"
+   ],
+   "what_it_is": "One of three refining centers on the Texas coast, and the start of Colonial, Explorer and ONEOK's line north.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "colonial",
+    "explorer",
+    "oneok_refined",
+    "seaway",
+    "marketlink",
+    "permian_houston"
+   ],
+   "place_id": "houston",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "COL_99_95",
+    "EXPL_100_135",
+    "OK_161",
+    "OK_CRUDE",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus prices Texas gasoline fob Houston/Pasadena. ONEOK calls its East Houston terminal (MEH) the benchmark for physical crude on the US Gulf Coast.",
+   "notes": "MEH has 20 million barrels of crude storage.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "pasadena",
+   "name": "Pasadena, TX",
+   "lat": 29.655,
+   "lon": -95.1511,
+   "region": "P3",
+   "type": "assessment_location",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "The Houston-area point where barrels enter Colonial, and the base for Gulf Coast pipeline prices.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "colonial",
+    "explorer"
+   ],
+   "place_id": "pasadena",
+   "source_ids": [
+    "ARGUS_US_PROD",
+    "COL_MANUAL_2",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus: material taken from a named Colonial cycle, against material put in at Pasadena, Texas.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "beaumont",
+   "name": "Beaumont, TX",
+   "lat": 30.0849,
+   "lon": -94.1453,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "A Texas refining city where barrels enter Colonial and Enterprise's TE Products line to the Midwest.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": false,
+   "systems": [
+    "colonial",
+    "te_products"
+   ],
+   "place_id": "beaumont",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "EPD_55_89",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "port_arthur",
+   "name": "Port Arthur, TX",
+   "lat": 29.9,
+   "lon": -93.8944,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "RESID"
+   ],
+   "what_it_is": "One of three refining centers on the Texas coast, with access to Colonial, Explorer and ocean ships.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": false,
+   "systems": [
+    "colonial",
+    "explorer",
+    "keystone",
+    "marketlink"
+   ],
+   "place_id": "port_arthur",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "EXPL_100_135",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "nederland",
+   "name": "Nederland, TX",
+   "lat": 29.9693,
+   "lon": -94.0017,
+   "region": "P3",
+   "type": "storage_hub",
+   "products": [
+    "CRUDE"
+   ],
+   "what_it_is": "A crude terminal near Beaumont where lines from Illinois, Cushing and Colorado end.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "dakota_access",
+    "diamond_redriver"
+   ],
+   "place_id": "nederland",
+   "source_ids": [
+    "ETCO_2_15",
+    "EIA_LIQPIPE",
+    "CENSUS_GAZ"
+   ],
+   "notes": "EIA's database, row IDs 120, 257 and 258.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "corpus_christi",
+   "name": "Corpus Christi, TX",
+   "lat": 27.7543,
+   "lon": -97.1734,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "One of three refining centers on the Texas coast, with docks for crude from the Permian Basin and the Eagle Ford.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": false,
+   "systems": [
+    "permian_corpus"
+   ],
+   "place_id": "corpus_christi",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "OK_CRUDE",
+    "CENSUS_GAZ"
+   ],
+   "notes": "ONEOK's terminal has about 6 million barrels of storage.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "lake_charles",
+   "name": "Lake Charles, LA",
+   "lat": 30.199,
+   "lon": -93.2108,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "A refining center in southwest Louisiana that feeds Colonial.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": false,
+   "systems": [
+    "colonial"
+   ],
+   "place_id": "lake_charles",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "EIA_LIQPIPE",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "baton_rouge",
+   "name": "Baton Rouge, LA",
+   "lat": 30.4422,
+   "lon": -91.1309,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "RESID"
+   ],
+   "what_it_is": "The upper end of Louisiana's river refining belt, and the start of the Products (SE) pipeline.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": false,
+   "systems": [
+    "products_se",
+    "colonial",
+    "inland_waterways"
+   ],
+   "place_id": "baton_rouge",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "PPL_155_49",
+    "CENSUS_GAZ"
+   ],
+   "notes": "EIA also calls it a storage hub for barrels waiting to enter Colonial and Products (SE), then named Plantation.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "new_orleans",
+   "name": "New Orleans, LA",
+   "lat": 29.95,
+   "lon": -90.0617,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "RESID"
+   ],
+   "what_it_is": "The lower end of Louisiana's river refining belt, served by river barges and ocean ships.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": false,
+   "systems": [
+    "inland_waterways"
+   ],
+   "place_id": "new_orleans",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "NOAA_DIST"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "st_james",
+   "name": "St. James, LA",
+   "lat": 30.0186,
+   "lon": -90.8509,
+   "region": "P3",
+   "type": "storage_hub",
+   "products": [
+    "CRUDE"
+   ],
+   "what_it_is": "A crude terminal area on the Mississippi where pipelines and trains arrive to supply Louisiana refineries.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "capline",
+    "gulf_crude_links",
+    "rail"
+   ],
+   "place_id": "st_james",
+   "source_ids": [
+    "EIA_LIQPIPE",
+    "EIA_TIE_7270",
+    "CENSUS_GAZ"
+   ],
+   "notes": "Bayou Bridge ends here (row ID 154).",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "collins",
+   "name": "Collins, MS",
+   "lat": 31.6483,
+   "lon": -89.5676,
+   "region": "P3",
+   "type": "infrastructure",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "A storage hub in Mississippi where barrels are staged before they enter Colonial or Products (SE).",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": false,
+   "systems": [
+    "colonial",
+    "products_se"
+   ],
+   "place_id": "collins",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "midland",
+   "name": "Midland, TX",
+   "lat": 32.0246,
+   "lon": -102.1135,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "CRUDE"
+   ],
+   "what_it_is": "The Permian Basin's crude gathering point, and the start of lines to Houston and Cushing.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "basin",
+    "permian_houston",
+    "permian_corpus"
+   ],
+   "place_id": "midland",
+   "source_ids": [
+    "EIA_LIQPIPE",
+    "OK_CRUDE",
+    "CENSUS_GAZ"
+   ],
+   "notes": "EIA's database, row IDs 19, 90 and 133. BARREL has no Midland price series.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "el_paso",
+   "name": "El Paso, TX",
+   "lat": 31.8478,
+   "lon": -106.4311,
+   "region": "P3",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "A refining city in West Texas where barrels from the east enter SFPP's line to Arizona.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "sfpp",
+    "oneok_refined",
+    "nustar_central",
+    "hf_sinclair_sw"
+   ],
+   "place_id": "el_paso",
+   "source_ids": [
+    "EIA_P5_2026",
+    "SFPP_EAST",
+    "HEP_56_18",
+    "OK_161",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "greensboro",
+   "name": "Greensboro, NC",
+   "lat": 36.0949,
+   "lon": -79.8236,
+   "region": "P1",
+   "type": "infrastructure",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "The junction in North Carolina where Colonial's Lines 1 and 2 end and Lines 3 and 4 begin.",
+   "price_series": [],
+   "is_price_point": true,
+   "systems": [
+    "colonial",
+    "products_se"
+   ],
+   "place_id": "greensboro",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "ARGUS_US_PROD",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus prices space on Colonial's Line 3 fob Greensboro.",
+   "notes": "BARREL has no price series for the Southeast.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "new_york_harbor",
+   "name": "New York Harbor",
+   "lat": 40.7,
+   "lon": -74.0167,
+   "region": "P1",
+   "type": "assessment_location",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "RESID",
+    "ETHANOL"
+   ],
+   "what_it_is": "A price location that covers many terminals, mostly in northern New Jersey; it is not one facility.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.NYH",
+     "unit": "$/gal",
+     "fit": "hub"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.NYH",
+     "unit": "$/gal",
+     "fit": "hub"
+    },
+    {
+     "product": "HEATING_OIL",
+     "key": "D.price_spot.HEATING_OIL.NYH",
+     "unit": "$/gal",
+     "fit": "hub"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "colonial",
+    "buckeye",
+    "sunoco_products"
+   ],
+   "place_id": "new_york_harbor",
+   "source_ids": [
+    "EIA_SPOT_DEF",
+    "ARGUS_US_PROD",
+    "EIA_P1N3_2016",
+    "NOAA_DIST"
+   ],
+   "price_basis": "EIA: the location named in spot or futures contracts for delivery in New York Harbor. Argus: barges fob New York Harbor \"without specific locations\".",
+   "location_note": "Drawn at NOAA's point for the port. The terminals spread over many miles.",
+   "notes": "In 2016 EIA counted about 70 million barrels of storage and nearly 1.2 million b/d of pipeline capacity into the harbor.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "linden",
+   "name": "Linden, NJ",
+   "lat": 40.6273,
+   "lon": -74.2363,
+   "region": "P1",
+   "type": "infrastructure",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "The end of Colonial's Line 3 in New Jersey, with a refinery and tanks inside the New York Harbor area.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "HEATING_OIL",
+     "key": "D.price_spot.HEATING_OIL.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "colonial",
+    "buckeye"
+   ],
+   "place_id": "linden",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "COL_99_95",
+    "ARGUS_US_PROD",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus prices some grades delivered Linden, off the Colonial pipeline.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia, PA",
+   "lat": 40.0094,
+   "lon": -75.1333,
+   "region": "P1",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "A refining and terminal area on the Delaware River, and the start of the Laurel pipeline to the west.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "HEATING_OIL",
+     "key": "D.price_spot.HEATING_OIL.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "colonial",
+    "laurel",
+    "sunoco_products"
+   ],
+   "place_id": "philadelphia",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "ARGUS_US_PROD",
+    "BUCK_SEC1",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus prices products fob the Laurel pipeline in Philadelphia.",
+   "notes": "EIA counted four refineries in the area in 2016. Use BARREL's refinery data for today's list.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "boston",
+   "name": "Boston, MA",
+   "lat": 42.3667,
+   "lon": -71.05,
+   "region": "P1",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "A main delivery port for New England, which gets most of its products by ship and barge.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "HEATING_OIL",
+     "key": "D.price_spot.HEATING_OIL.NYH",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [],
+   "place_id": "boston",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "ARGUS_US_PROD",
+    "NOAA_DIST"
+   ],
+   "price_basis": "Argus prices gasoline cargoes delivered Boston.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "tampa",
+   "name": "Tampa, FL",
+   "lat": 27.9701,
+   "lon": -82.4797,
+   "region": "P1",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "ETHANOL"
+   ],
+   "what_it_is": "A Florida port supplied by ship, because no pipeline brings fuel into the state.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [],
+   "place_id": "tampa",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "ARGUS_US_PROD",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus prices products delivered Tampa.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "port_everglades",
+   "name": "Port Everglades (Fort Lauderdale), FL",
+   "lat": 26.1412,
+   "lon": -80.1467,
+   "region": "P1",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "ETHANOL"
+   ],
+   "what_it_is": "The South Florida fuel port at Fort Lauderdale, supplied by ship.",
+   "price_series": [
+    {
+     "product": "ULSD",
+     "key": "D.price_spot.ULSD.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "GASOLINE_CONV",
+     "key": "D.price_spot.GASOLINE_CONV.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    },
+    {
+     "product": "JET",
+     "key": "D.price_spot.JET.USGC",
+     "unit": "$/gal",
+     "fit": "region"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [],
+   "place_id": "port_everglades",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "ARGUS_US_PROD",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus prices products delivered Port Everglades.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago, IL",
+   "lat": 41.837,
+   "lon": -87.6849,
+   "region": "P2",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "ETHANOL"
+   ],
+   "what_it_is": "A supply hub where local refineries meet long pipelines from the Gulf Coast and Canada.",
+   "price_series": [],
+   "is_price_point": true,
+   "systems": [
+    "explorer",
+    "te_products",
+    "enbridge_mainline"
+   ],
+   "place_id": "chicago",
+   "source_ids": [
+    "EIA_P2N4_2017",
+    "ARGUS_US_PROD",
+    "ENB_LKH",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus uses several points: fob the West Shore and Badger pipelines, the Buckeye Complex, or Wolverine.",
+   "notes": "BARREL has no Chicago price series.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "group_3",
+   "name": "Group 3 (Midcontinent)",
+   "lat": 36.1279,
+   "lon": -95.9023,
+   "region": "P2",
+   "type": "assessment_location",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "A price location for barrels in ONEOK's pipeline system in the middle of the country; it is not one facility.",
+   "price_series": [],
+   "is_price_point": true,
+   "systems": [
+    "oneok_refined"
+   ],
+   "place_id": null,
+   "source_ids": [
+    "ARGUS_US_PROD",
+    "ARGUS_G3",
+    "OK_RP"
+   ],
+   "price_basis": "Argus: fob the Magellan (now ONEOK) pipeline at Tulsa, Oklahoma.",
+   "location_note": "Drawn at Tulsa, where Argus sets the price. The system itself crosses 15 states.",
+   "notes": "BARREL has no Group 3 price series.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "tulsa",
+   "name": "Tulsa, OK",
+   "lat": 36.1279,
+   "lon": -95.9023,
+   "region": "P2",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "A refining city where Explorer meets ONEOK's products system.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "explorer",
+    "oneok_refined"
+   ],
+   "place_id": "tulsa",
+   "source_ids": [
+    "EIA_P2N4_2017",
+    "EXPL_100_135",
+    "OK_160",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "cushing",
+   "name": "Cushing, OK",
+   "lat": 35.9797,
+   "lon": -96.7618,
+   "region": "P2",
+   "type": "storage_hub",
+   "products": [
+    "CRUDE"
+   ],
+   "what_it_is": "The delivery point for WTI crude, and a crossroads of tanks and pipelines.",
+   "price_series": [
+    {
+     "product": "CRUDE",
+     "key": "D.price_spot.WTI.Cushing, OK",
+     "unit": "$/bbl",
+     "fit": "hub"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "basin",
+    "pony_express",
+    "dj_basin_lines",
+    "flanagan_spearhead",
+    "keystone",
+    "seaway",
+    "marketlink",
+    "diamond_redriver"
+   ],
+   "place_id": "cushing",
+   "source_ids": [
+    "EIA_SPOT_DEF",
+    "OK_CRUDE",
+    "EIA_LIQPIPE",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "EIA: WTI trades on the spot market at Cushing, Oklahoma.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "oklahoma_city",
+   "name": "Oklahoma City, OK",
+   "lat": 35.4671,
+   "lon": -97.5137,
+   "region": "P2",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "A fuel market, and a storage and distribution center on ONEOK's products system.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "oneok_refined"
+   ],
+   "place_id": "oklahoma_city",
+   "source_ids": [
+    "EIA_P2N4_2017",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "minneapolis",
+   "name": "Minneapolis-St. Paul, MN",
+   "lat": 44.9633,
+   "lon": -93.2683,
+   "region": "P2",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "ETHANOL"
+   ],
+   "what_it_is": "The Twin Cities supply hub, with two local refineries and pipelines from the south and west.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "oneok_refined"
+   ],
+   "place_id": "minneapolis",
+   "source_ids": [
+    "EIA_P2N4_2017",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "patoka",
+   "name": "Patoka, IL",
+   "lat": 38.7541,
+   "lon": -89.0958,
+   "region": "P2",
+   "type": "storage_hub",
+   "products": [
+    "CRUDE"
+   ],
+   "what_it_is": "A crude terminal hub in Illinois where lines from Canada and North Dakota meet lines to the Gulf and to eastern refineries.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "dakota_access",
+    "keystone",
+    "enbridge_mainline",
+    "capline"
+   ],
+   "place_id": "patoka",
+   "source_ids": [
+    "EIA_LIQPIPE",
+    "ETCO_2_15",
+    "DAPL_2_17",
+    "CENSUS_GAZ"
+   ],
+   "notes": "EIA's database, row IDs 2, 22, 89, 111, 119 and 120.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "guernsey",
+   "name": "Guernsey, WY",
+   "lat": 42.2648,
+   "lon": -104.7429,
+   "region": "P4",
+   "type": "storage_hub",
+   "products": [
+    "CRUDE"
+   ],
+   "what_it_is": "A crude terminal hub in Wyoming where lines from the north meet Pony Express and Platte.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "pony_express",
+    "express_platte",
+    "bakken_guernsey"
+   ],
+   "place_id": "guernsey",
+   "source_ids": [
+    "EIA_LIQPIPE",
+    "CENSUS_GAZ"
+   ],
+   "notes": "EIA's database, row IDs 107, 145, 157 and 220. A new line from the Canadian border (550 kb/d) is announced for 2028 (row ID 289).",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "los_angeles",
+   "name": "Los Angeles, CA",
+   "lat": 34.0194,
+   "lon": -118.4108,
+   "region": "P5",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "RESID"
+   ],
+   "what_it_is": "Southern California's refining center, with pipelines to San Diego, Phoenix and Las Vegas.",
+   "price_series": [
+    {
+     "product": "RBOB",
+     "key": "D.price_spot.RBOB.LA",
+     "unit": "$/gal",
+     "fit": "hub"
+    },
+    {
+     "product": "ULSD_CARB",
+     "key": "D.price_spot.ULSD_CARB.LA",
+     "unit": "$/gal",
+     "fit": "hub"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "sfpp",
+    "calnev"
+   ],
+   "place_id": "los_angeles",
+   "source_ids": [
+    "EIA_P5_2026",
+    "ARGUS_US_PROD",
+    "EIA_SPOT_DEF",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "EIA: any port city in Southern California. Argus: fob the Kinder Morgan West Line at Watson.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "san_francisco",
+   "name": "San Francisco, CA",
+   "lat": 37.8083,
+   "lon": -122.4,
+   "region": "P5",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "RESID"
+   ],
+   "what_it_is": "Northern California's refining center. No pipeline joins it to another PADD, though SFPP's North Line serves Reno.",
+   "price_series": [
+    {
+     "product": "RBOB",
+     "key": "D.price_spot.RBOB.LA",
+     "unit": "$/gal",
+     "fit": "nearest"
+    },
+    {
+     "product": "ULSD_CARB",
+     "key": "D.price_spot.ULSD_CARB.LA",
+     "unit": "$/gal",
+     "fit": "nearest"
+    }
+   ],
+   "is_price_point": true,
+   "systems": [
+    "sfpp"
+   ],
+   "place_id": "san_francisco",
+   "source_ids": [
+    "EIA_P5_2026",
+    "ARGUS_US_PROD",
+    "NGA_PUB151"
+   ],
+   "price_basis": "Argus prices the Bay Area on Kinder Morgan's system at Concord.",
+   "notes": "The Los Angeles price is only the nearest one BARREL has. Argus prices San Francisco separately.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle, WA",
+   "lat": 47.6193,
+   "lon": -122.3515,
+   "region": "P5",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "A fuel market on Puget Sound, supplied by Washington's five refineries.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "olympic",
+    "trans_mountain",
+    "rail"
+   ],
+   "place_id": "seattle",
+   "source_ids": [
+    "EIA_P5_2026",
+    "CENSUS_GAZ"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "portland_or",
+   "name": "Portland, OR",
+   "lat": 45.537,
+   "lon": -122.65,
+   "region": "P5",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "ETHANOL"
+   ],
+   "what_it_is": "The southern end of the Olympic pipeline, with eight terminals; Oregon has no refinery.",
+   "price_series": [],
+   "is_price_point": true,
+   "systems": [
+    "olympic",
+    "sfpp"
+   ],
+   "place_id": "portland_or",
+   "source_ids": [
+    "EIA_P5_2026",
+    "ARGUS_US_PROD",
+    "CENSUS_GAZ"
+   ],
+   "price_basis": "Argus prices products delivered in Portland on the Olympic pipeline and uses that line's calendar.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "hardisty",
+   "name": "Hardisty, Alberta",
+   "lat": 52.675,
+   "lon": -111.3044,
+   "region": "CANADA_WEST",
+   "type": "storage_hub",
+   "products": [
+    "CRUDE"
+   ],
+   "what_it_is": "The Alberta terminal where Keystone, Express and Enbridge shipments to the United States start.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [
+    "keystone",
+    "express_platte",
+    "enbridge_mainline"
+   ],
+   "place_id": "hardisty",
+   "source_ids": [
+    "EIA_LIQPIPE",
+    "ENB_LKH",
+    "NRCAN"
+   ],
+   "notes": "EIA's database, row IDs 2 and 104. BARREL has no Canadian crude price series.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "saint_john",
+   "name": "Saint John, New Brunswick",
+   "lat": 45.2667,
+   "lon": -66.0667,
+   "region": "CANADA_EAST",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "RESID"
+   ],
+   "what_it_is": "The port of Irving Oil's 320,000 b/d refinery, about 290 nautical miles from Boston.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [],
+   "place_id": "saint_john",
+   "source_ids": [
+    "EIA_P1N3_2016",
+    "NGA_PUB151"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam, Netherlands",
+   "lat": 51.9272,
+   "lon": 4.2929,
+   "region": "NWE",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE",
+    "RESID"
+   ],
+   "what_it_is": "Northwest Europe's leading crude port, and part of the Amsterdam-Rotterdam-Antwerp price area for products.",
+   "price_series": [],
+   "is_price_point": true,
+   "systems": [],
+   "place_id": "rotterdam",
+   "source_ids": [
+    "PORT_ROTTERDAM",
+    "ARGUS_EU",
+    "NE_PORTS"
+   ],
+   "price_basis": "Argus prices barges fob Amsterdam/Rotterdam, and other products at Amsterdam, Rotterdam or Antwerp.",
+   "notes": "BARREL's Brent series is a North Sea crude price, not a Rotterdam product price. The port said in 2021 that 95 to 100 million tonnes of crude arrive a year.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "augusta",
+   "name": "Augusta, Italy",
+   "lat": 37.2267,
+   "lon": 15.2153,
+   "region": "MED",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "RESID"
+   ],
+   "what_it_is": "A refinery port in Sicily that stands for the Mediterranean in BARREL's routes.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [],
+   "place_id": "augusta",
+   "source_ids": [
+    "ARGUS_AUGUSTA",
+    "NGA_PUB151"
+   ],
+   "notes": "Argus gave the refinery's size as 198,000 b/d in April 2025.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "jamnagar",
+   "name": "Jamnagar (Sikka port), India",
+   "lat": 22.42,
+   "lon": 69.85,
+   "region": "INDIA",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "The site of Reliance's two refineries on India's west coast, with 1.4 million b/d of capacity together.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [],
+   "place_id": "jamnagar",
+   "source_ids": [
+    "EIA_INDIA"
+   ],
+   "location_basis": "assumption",
+   "location_note": "Approximate point, copied from BARREL's trade_partners.csv (Sikka). The two Natural Earth files used here do not list Sikka or Jamnagar, so check it before you rely on it for more than drawing a map.",
+   "notes": "EIA lists 711,000 b/d (export zone) and 666,000 b/d (domestic).",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "jubail",
+   "name": "Jubail, Saudi Arabia",
+   "lat": 27.0286,
+   "lon": 49.6709,
+   "region": "MIDEAST_GULF",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "CRUDE"
+   ],
+   "what_it_is": "A Saudi refinery port inside the Gulf, so its cargoes must pass the Strait of Hormuz.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [],
+   "place_id": "jubail",
+   "source_ids": [
+    "SATORP",
+    "NE_PORTS"
+   ],
+   "notes": "SATORP's refinery has a capacity of 465,000 b/d.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "ulsan",
+   "name": "Ulsan, South Korea",
+   "lat": 35.4878,
+   "lon": 129.3856,
+   "region": "KOREA",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET"
+   ],
+   "what_it_is": "A port in South Korea that stands for Northeast Asia in BARREL's routes.",
+   "price_series": [],
+   "is_price_point": false,
+   "systems": [],
+   "place_id": "ulsan",
+   "source_ids": [
+    "ARGUS_AP",
+    "NE_PORTS"
+   ],
+   "verified": true,
+   "verified_on": "2026-12-29"
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.2928,
+   "lon": 103.7221,
+   "region": "SINGAPORE",
+   "type": "physical_hub",
+   "products": [
+    "GASOLINE",
+    "DISTILLATE",
+    "JET",
+    "RESID"
+   ],
+   "what_it_is": "The price point that Argus uses for many products in Asia.",
+   "price_series": [],
+   "is_price_point": true,
+   "systems": [],
+   "place_id": "singapore",
+   "source_ids": [
+    "ARGUS_AP",
+    "NE_PORTS"
+   ],
+   "price_basis": "Argus prices many products fob Singapore.",
+   "verified": true,
+   "verified_on": "2026-12-29"
+  }
+ ]
+}

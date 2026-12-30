@@ -1,0 +1,57 @@
+.page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.page > :last-child { flex: 1; min-height: 0; }
+.map { height: 100%; background: var(--bg-0); }
+.list { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--bg-1); }
+.list > :first-child { flex: none; max-height: 100%; }
+.list > :nth-child(2) { flex: 1; min-height: 0; border-top: 1px solid var(--line-1); }
+
+.filters { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--line-1); background: var(--bg-1); color: var(--ink-3); font: var(--t-table); }
+.find input { width: 164px; height: 24px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-1); }
+.find input::placeholder { color: var(--ink-3); opacity: 1; }
+.find input:hover { border-color: var(--ink-3); }
+.find input:focus-visible { outline: none; border-color: var(--accent); }
+.find input::-webkit-search-cancel-button { filter: invert(0.6); }
+.chip { height: 24px; padding: 0 7px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); color: var(--ink-1); }
+.chip i { margin-left: 5px; color: var(--ink-2); font-style: normal; }
+.size { display: inline-flex; align-items: center; gap: 5px; }
+
+.total { color: var(--ink-3); }
+.total b { color: var(--ink-1); font-weight: 500; }
+.name { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.name > span { overflow: hidden; text-overflow: ellipsis; }
+.name i { flex: none; color: var(--ink-3); font: var(--t-caption); }
+.cut { display: block; overflow: hidden; text-overflow: ellipsis; }
+.none { color: var(--ink-3); }
+.words { padding: 9px 12px; color: var(--ink-2); font: var(--t-table); }
+
+/* Reports, the latest first. The date stands beside the title, and what is still going on is bold. */
+.news { overflow: auto; color: var(--ink-2); font: var(--t-table); }
+.news li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 0 10px; padding: 5px 12px; border-bottom: 1px solid var(--line-1); }
+.news li > span { color: var(--ink-3); }
+.news button { display: block; max-width: 100%; overflow: hidden; color: var(--ink-1); text-align: left; }
+.news button:hover { text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+.news small { display: block; color: var(--ink-3); font: var(--t-caption); }
+.live > span, .live button { color: var(--ink-1) !important; font-weight: 500; }
+.mine { box-shadow: inset 2px 0 var(--accent); }
+
+/* The bar under a figure is the size of the unit against the crude unit. */
+.unit { position: relative; display: block; }
+.unit::after { content: ""; position: absolute; right: 0; bottom: -2px; width: var(--share); height: 2px; background: var(--ink-3); }
+
+.slate { display: flex; height: 10px; background: var(--line-1); }
+.slate i + i { margin-left: 1px; }
+.key { display: inline-flex; align-items: center; gap: 3px; }
+.key i { width: 8px; height: 8px; }
+.key i:not(:first-child) { margin-left: 4px; }
+.gasoline { background: var(--p-gasoline); }
+.jet { background: var(--p-jet); }
+.diesel { background: var(--p-distillate); }
+.rest { background: var(--line-2); }
+
+/* On a phone the list keeps a window of its own, and the map and the reports follow it. */
+@media (max-width: 760px) {
+  .page, .list { height: auto; }
+  .page > :last-child { flex: none; }
+  .list > :first-child { max-height: 72vh; }
+  .map { height: 60vh; }
+}

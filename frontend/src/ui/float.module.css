@@ -1,0 +1,21 @@
+/* Things that float above the page: tooltips, menus, dialogs and messages. */
+.tip {
+  position: fixed; z-index: var(--z-tip); max-width: 300px; padding: 5px 8px; border: 1px solid var(--line-2); border-radius: 2px; background: var(--bg-2); color: var(--ink-1);
+  font: var(--t-table); white-space: pre-line; pointer-events: none; overflow-wrap: break-word;
+}
+.pop { position: fixed; z-index: var(--z-pop); max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-2); }
+
+.pop:focus-visible, .dialog:focus-visible { outline: none; }
+
+.dialog { width: min(var(--width, 560px), calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-1); color: var(--ink-2); overflow: hidden; }
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: rgb(5 6 7 / 0.66); }
+.dialogHead { display: flex; flex: none; align-items: center; justify-content: space-between; height: 36px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--line-1); }
+.dialogHead h2 { font: var(--t-body); font-weight: 600; }
+.dialogBody { flex: 1; min-height: 0; padding: 14px; overflow: auto; }
+.dialogFoot { display: flex; flex: none; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line-1); }
+
+.toasts { position: fixed; z-index: var(--z-tip); right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+.toast { display: flex; align-items: flex-start; gap: 10px; padding: 8px 8px 8px 12px; border: 1px solid var(--line-2); border-left: 2px solid var(--ink-3); border-radius: 2px; background: var(--bg-2); color: var(--ink-1); font: var(--t-table); }
+.toast.bad { border-left-color: var(--down); }
+.toast p { flex: 1; }

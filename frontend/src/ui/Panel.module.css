@@ -1,0 +1,37 @@
+.panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg-1); }
+.fill { height: 100%; }
+.full { position: fixed; inset: 0; z-index: var(--z-full); height: auto; }
+.head { position: relative; display: flex; flex: none; flex-wrap: wrap; align-items: center; column-gap: 8px; min-height: var(--head); padding: 0 calc(var(--actions) + 10px) 0 10px; border-bottom: 1px solid var(--line-1); }
+.what { display: flex; flex: 1 0 auto; align-items: center; gap: 7px; max-width: 100%; height: calc(var(--head) - 1px); }
+.title { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--ink-1); font: 600 13px/18px var(--font); text-overflow: ellipsis; white-space: nowrap; }
+.unit { flex: none; color: var(--ink-3); font: var(--t-caption); }
+/* The note takes only what is left over, so it never pushes anything out. */
+.note { flex: 1 1 0; width: 0; min-width: 0; container-type: inline-size; color: var(--ink-3); font: var(--t-caption); }
+.note > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container (max-width: 70px) { .note > span { display: none; } }
+.around { flex: 0 1 auto; min-width: 0; margin-right: 8px; overflow: hidden; color: var(--ink-2); font: var(--t-table); text-overflow: ellipsis; white-space: nowrap; }
+.around > * { display: inline; }
+.tools { display: flex; flex: none; align-items: center; gap: 6px; max-width: calc(100% + var(--actions)); height: calc(var(--head) - 1px); }
+.actions { position: absolute; top: 0; right: 4px; display: flex; align-items: center; height: calc(var(--head) - 1px); }
+.body { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; }
+.padded { padding: 10px; overflow: auto; }
+.stale { opacity: 0.55; transition: opacity var(--fast) 80ms; }
+.foot { display: flex; flex: none; align-items: flex-end; justify-content: space-between; gap: 4px 16px; padding: 3px 10px 4px; border-top: 1px solid var(--line-1); color: var(--ink-3); font: var(--t-caption); }
+.foot > div { min-width: 0; }
+.foot > span { flex: none; }
+.hidden { display: none; }
+.tables { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+/* Several charts: each table keeps its height, and the list scrolls. */
+.many { overflow: auto; }
+.many > div { flex: none; max-height: calc(100% - 28px); }
+.tables h3 { flex: none; padding: 6px 10px 4px; color: var(--ink-2); font: var(--t-table); }
+
+/* On a phone a panel cannot fill a cell, because the screen scrolls. It gets a height at which a chart is still readable. */
+@media (max-width: 760px) {
+  .fill:not(.full) { height: min(400px, 72vh); }
+  /* Panes inside a panel stand below each other as well, so the panel is as tall as they are. */
+  .fill:not(.full):has([data-panes]) { height: auto; }
+  .head { padding-right: calc(var(--actions) + 6px); }
+  /* The source and the date stand below each other where they do not fit side by side. */
+  .foot { flex-wrap: wrap; }
+}

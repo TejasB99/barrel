@@ -1,0 +1,86 @@
+.screen { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.view { flex: 1; min-height: 0; }
+.page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.page > :last-child { flex: 1; min-height: 0; }
+
+/* The answer in words. It stands above the figures, because it says how to read them. */
+.said { display: flex; flex: none; align-items: center; gap: 22px; padding: 8px 12px 9px; border-bottom: 1px solid var(--line-1); background: var(--bg-1); }
+.lead { flex: none; padding-right: 22px; border-right: 1px solid var(--line-1); }
+.lead strong { display: block; color: var(--ink-1); font: var(--t-lead); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead > span { display: block; color: var(--ink-2); font: var(--t-table); white-space: nowrap; }
+.words { min-width: 0; max-width: 1240px; color: var(--ink-1); font: var(--t-body); }
+.words p + p { margin-top: 2px; }
+.quiet { color: var(--ink-3); font: var(--t-table); }
+.back { flex: none; margin-left: auto; }
+
+/* Bars on one scale, in a column of a table. */
+.scale { position: relative; display: block; height: 16px; }
+.scale i { position: absolute; font-style: normal; transform: translateX(-50%); }
+.range { position: relative; display: block; height: 23px; }
+.range i { position: absolute; top: 0; bottom: 0; }
+.tick, .zero { width: 1px; margin-left: -0.5px; background: var(--line-1); }
+.zero { background: var(--ink-3); opacity: 0.7; }
+.range .band { top: 6px; bottom: 6px; background: color-mix(in srgb, var(--forecast) 30%, transparent); }
+.range .middle { top: 3px; bottom: 3px; width: 2px; margin-left: -1px; background: var(--forecast); }
+.range .usual { top: 5px; bottom: 5px; width: 2px; margin-left: -1px; background: var(--ink-2); }
+.range .actual { top: 7px; bottom: auto; width: 9px; height: 9px; margin-left: -4.5px; border: 1.5px solid var(--bg-1); border-radius: 50%; background: var(--current); }
+.range .level { top: 3px; bottom: 3px; width: 2px; margin-left: -1px; background: var(--ink-1); }
+.range .step { top: 7px; bottom: 7px; }
+.adds { background: var(--above); }
+.takes { background: var(--below); }
+
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.unit { flex: none; color: var(--ink-3); font: var(--t-caption); }
+.faint { color: var(--ink-3); }
+.sure { display: flex; gap: 8px; }
+.sure small { color: var(--ink-3); font: inherit; }
+.sure b { width: 46px; font-weight: 400; }
+.cause { display: flex; gap: 8px; }
+.cause > :first-child { flex: none; width: 36px; text-align: right; }
+.cut { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+.fill { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.line { flex: none; padding: 6px 10px 2px; color: var(--ink-2); font: var(--t-table); }
+.line b { color: var(--ink-1); font-weight: 500; }
+.verdict { flex: none; padding: 7px 10px 8px; border-bottom: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.verdict b { color: var(--ink-1); font-weight: 500; }
+/* In a low window a long text scrolls, so that it never pushes a figure out of the panel. */
+.long { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1px; min-height: 0; background: var(--line-1); }
+.notes { display: flex; flex-wrap: wrap; gap: 0 14px; }
+/* One panel, or two below each other where they fit. The last one takes the rest. */
+.made { display: flex; flex-direction: column; gap: 1px; min-height: 0; background: var(--line-1); }
+.made > :last-child { flex: 1; min-height: 0; }
+.best { font-weight: 600; }
+.tag { flex: none; padding: 0 4px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--ink-2); font: var(--t-caption); }
+.bar { display: flex; align-items: center; gap: 8px; }
+.bar > span { position: relative; flex: 1; height: 23px; }
+.bar i { position: absolute; top: 7px; bottom: 7px; left: 0; }
+.bar u { position: absolute; top: 2px; bottom: 2px; width: 1px; background: var(--ink-2); }
+.bar b { min-width: 26px; font-weight: 400; }
+
+/* The record: two tables that never mix, and the check beside them. */
+.record { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1px; min-height: 0; background: var(--line-1); }
+.chain { color: var(--ink-2); font: var(--t-table); }
+.chain h3 { margin: 14px 0 4px; color: var(--ink-1); font: 600 12px/16px var(--font); }
+.chain p + p { margin-top: 6px; }
+.chain li { padding: 5px 0; border-top: 1px solid var(--line-1); }
+.state { padding-left: 8px; border-left: 2px solid var(--ok); }
+.state b { margin-right: 6px; color: var(--ink-1); font-weight: 600; }
+.bad { border-left-color: var(--down); color: var(--ink-1); }
+.print { margin-bottom: 6px; color: var(--ink-1); font-family: var(--mono); overflow-wrap: anywhere; }
+.compare { display: flex; gap: 6px; }
+.compare input { flex: 1; min-width: 0; height: 24px; padding: 0 7px; border: 1px solid var(--line-2); border-radius: 2px; background: var(--bg-0); color: var(--ink-1); font: 12px/16px var(--mono); }
+.compare + p { margin-top: 8px; }
+.dot { flex: none; width: 7px; height: 7px; margin-right: 2px; border-radius: 50%; background: var(--ok); }
+.dot[data-state="watch"] { background: var(--partial); }
+.dot[data-state="retrain"] { background: var(--down); }
+
+/* A phone: words under the figure, and one panel below the other. */
+@media (max-width: 760px) {
+  .screen, .page { height: auto; }
+  .said { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .lead { padding-right: 0; border-right: 0; }
+  .back { margin-left: 0; }
+  .record { grid-template-columns: minmax(0, 1fr); }
+}

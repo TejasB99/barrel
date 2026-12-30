@@ -1,0 +1,1901 @@
+{
+ "name": "utilization",
+ "version": "utilization-20261230T062427Z",
+ "created_at": "2026-12-30T06:24:28+00:00",
+ "measure": "utilization",
+ "label": "Refinery utilization",
+ "quick": false,
+ "dataset_version": "v20261230T001625Z",
+ "data_fingerprint": "74882b47",
+ "trained_through": "2026-12-18",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "release_times": "1a08ef94",
+ "train_start": "1996-01-01",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "horizons": [
+  1,
+  4,
+  8,
+  12
+ ],
+ "weather": true,
+ "features": [
+  "normal_move",
+  "median_move",
+  "last_year_move",
+  "season_s1",
+  "season_c1",
+  "season_s2",
+  "season_c2",
+  "season_s3",
+  "season_c3",
+  "holidays",
+  "holiday_last_week",
+  "level_vs_normal",
+  "level_vs_year",
+  "level_vs_last_year",
+  "move_1w",
+  "move_1w_lag1",
+  "move_1w_lag2",
+  "move_1w_lag3",
+  "move_4w",
+  "move_13w",
+  "production",
+  "production_last",
+  "imports",
+  "imports_last",
+  "runs",
+  "runs_last",
+  "outflow",
+  "outflow_last",
+  "us_demand",
+  "us_demand_last",
+  "us_exports",
+  "us_exports_last",
+  "us_stocks",
+  "gulf_stocks",
+  "east_stocks",
+  "margin",
+  "east_gulf",
+  "brent_wti",
+  "price_trend",
+  "heat_last_week",
+  "heat_last_4w",
+  "cool_last_4w",
+  "heat_known",
+  "cool_known",
+  "heat_season",
+  "cool_season"
+ ],
+ "tree_settings": {
+  "boosting": {
+   "objective": "quantile",
+   "alpha": 0.5,
+   "num_leaves": 15,
+   "learning_rate": 0.04,
+   "min_child_samples": 60,
+   "feature_fraction": 0.4,
+   "bagging_fraction": 0.7,
+   "bagging_freq": 1,
+   "lambda_l2": 5.0,
+   "rounds": 200
+  },
+  "forest": {
+   "objective": "l2",
+   "boosting": "rf",
+   "num_leaves": 63,
+   "min_child_samples": 20,
+   "feature_fraction": 0.3,
+   "bagging_fraction": 0.632,
+   "bagging_freq": 1,
+   "rounds": 100
+  }
+ },
+ "ridge_penalties": [
+  0.1,
+  0.3,
+  1.0,
+  3.0,
+  10.0,
+  30.0,
+  100.0
+ ],
+ "min_gain_pct": 2.0,
+ "sarimax_order": [
+  2,
+  1,
+  1
+ ],
+ "error_weeks": 260,
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.10.0",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.15.0"
+ },
+ "seconds": 202.3,
+ "unavailable": {},
+ "models": [
+  {
+   "key": "W.utilization.CRUDE.US",
+   "name": "Refinery utilization, United States",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "%",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.3264465083632113,
+    "rmse": 2.2379830324694043,
+    "bias": 0.09795560195114657,
+    "direction": 0.6394366197183099,
+    "cover80": 0.7955271565495208,
+    "width80": 3.5120908445123127,
+    "cover95": 0.9137380191693291,
+    "width95": 6.20174528311901,
+    "rule_mae": 1.4545205479452055
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.096817480998319,
+    "rmse": 1.592340121324759,
+    "bias": -0.10380874559210851,
+    "direction": 0.6007905138339921,
+    "cover80": 0.796875,
+    "width80": 3.420012493524261,
+    "cover95": 0.984375,
+    "width95": 8.405949472651915,
+    "rule_mae": 1.1847656250000003
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.1847656250000003,
+     "gain_pct": 7.4232525105276554,
+     "p_value": 0.0002651692831633646
+    },
+    "seasonal_naive": {
+     "mae": 3.1152343750000004,
+     "gain_pct": 64.79181503002262,
+     "p_value": 1.280124021117825e-18
+    },
+    "average_change": {
+     "mae": 1.370624998618422,
+     "gain_pct": 19.97683669100582,
+     "p_value": 1.8921058308738924e-06
+    },
+    "rolling_mean": {
+     "mae": 1.7905273437500009,
+     "gain_pct": 38.743326940699305,
+     "p_value": 4.137394875663839e-18
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 97.84671680617694
+  },
+  {
+   "key": "W.utilization.CRUDE.US",
+   "name": "Refinery utilization, United States",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "%",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 2.4723323454755897,
+    "rmse": 4.120216290858861,
+    "bias": 0.21756247271243176,
+    "direction": 0.7464788732394366,
+    "cover80": 0.6970684039087948,
+    "width80": 5.726927577186436,
+    "cover95": 0.8892508143322475,
+    "width95": 10.77181270716416,
+    "rule_mae": 2.6977900501431913
+   },
+   "test": {
+    "n": 255,
+    "mae": 2.0244349996736717,
+    "rmse": 2.673912198535234,
+    "bias": -0.45745511259529853,
+    "direction": 0.732,
+    "cover80": 0.8588235294117647,
+    "width80": 7.368399803736761,
+    "cover95": 0.9882352941176471,
+    "width95": 16.122865190822417,
+    "rule_mae": 2.5729411818876953
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.686666666666667,
+     "gain_pct": 24.648821352096594,
+     "p_value": 2.6180427518176715e-07
+    },
+    "seasonal_naive": {
+     "mae": 3.0996078431372553,
+     "gain_pct": 34.68738298117583,
+     "p_value": 0.0018055430013330025
+    },
+    "average_change": {
+     "mae": 2.5729411818876953,
+     "gain_pct": 21.318255779621044,
+     "p_value": 4.9345829354664876e-05
+    },
+    "rolling_mean": {
+     "mae": 3.01264705882353,
+     "gain_pct": 32.80211853079681,
+     "p_value": 2.056124599974363e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 95.1838835505291
+  },
+  {
+   "key": "W.utilization.CRUDE.US",
+   "name": "Refinery utilization, United States",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "%",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 3.002284178412925,
+    "rmse": 4.870773448026768,
+    "bias": 0.30821125043952435,
+    "direction": 0.8174157303370787,
+    "cover80": 0.6688963210702341,
+    "width80": 6.4905888984575455,
+    "cover95": 0.882943143812709,
+    "width95": 13.070259678080099,
+    "rule_mae": 3.1391061432903413
+   },
+   "test": {
+    "n": 251,
+    "mae": 2.2998112753462183,
+    "rmse": 2.8950897999274816,
+    "bias": -0.5657263729016268,
+    "direction": 0.8446215139442231,
+    "cover80": 0.8924302788844621,
+    "width80": 8.906233523836118,
+    "cover95": 0.9960159362549801,
+    "width95": 20.785762938580493,
+    "rule_mae": 3.0189641387727097
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.867729083665339,
+     "gain_pct": 40.53846002143585,
+     "p_value": 6.768782727496553e-11
+    },
+    "seasonal_naive": {
+     "mae": 2.918326693227092,
+     "gain_pct": 21.19418018950161,
+     "p_value": 0.041254160485112684
+    },
+    "average_change": {
+     "mae": 3.0189641387727097,
+     "gain_pct": 23.82117939694529,
+     "p_value": 0.0016091644659080454
+    },
+    "rolling_mean": {
+     "mae": 3.8006972111553785,
+     "gain_pct": 39.48975286439364,
+     "p_value": 5.306896552690489e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 93.43851210093689
+  },
+  {
+   "key": "W.utilization.CRUDE.US",
+   "name": "Refinery utilization, United States",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "%",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 3.284643103641093,
+    "rmse": 5.35512920115695,
+    "bias": 0.3414848487149859,
+    "direction": 0.8461538461538461,
+    "cover80": 0.6494845360824743,
+    "width80": 6.726495382418414,
+    "cover95": 0.865979381443299,
+    "width95": 15.531403361484497,
+    "rule_mae": 3.5700564970855995
+   },
+   "test": {
+    "n": 247,
+    "mae": 2.288815947290919,
+    "rmse": 2.829381175198998,
+    "bias": -0.5245407671488511,
+    "direction": 0.8857142857142857,
+    "cover80": 0.9190283400809717,
+    "width80": 9.297745175936202,
+    "cover95": 1.0,
+    "width95": 24.801957859034257,
+    "rule_mae": 3.443643713360406
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.132388663967611,
+     "gain_pct": 44.61276192996404,
+     "p_value": 1.2339490408220858e-10
+    },
+    "seasonal_naive": {
+     "mae": 2.7538461538461543,
+     "gain_pct": 16.886571746419154,
+     "p_value": 0.11347987306335994
+    },
+    "average_change": {
+     "mae": 3.443643713360406,
+     "gain_pct": 33.53505362906933,
+     "p_value": 1.1617334053424185e-05
+    },
+    "rolling_mean": {
+     "mae": 4.013259109311742,
+     "gain_pct": 42.9686475518038,
+     "p_value": 3.481499203307063e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 94.01275159284103
+  },
+  {
+   "key": "W.utilization.CRUDE.P1",
+   "name": "Refinery utilization, East Coast (PADD 1)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "%",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 3.0447852269116686,
+    "rmse": 4.239696709011133,
+    "bias": 0.40133985458123167,
+    "direction": 0.5983379501385041,
+    "cover80": 0.8083067092651757,
+    "width80": 10.188562929333427,
+    "cover95": 0.952076677316294,
+    "width95": 19.13121567061541,
+    "rule_mae": 3.08904109589041
+   },
+   "test": {
+    "n": 256,
+    "mae": 2.9805407560679305,
+    "rmse": 4.2994218406962235,
+    "bias": 0.02275607066316432,
+    "direction": 0.5984251968503937,
+    "cover80": 0.8125,
+    "width80": 9.54257433703554,
+    "cover95": 0.9609375,
+    "width95": 18.747612861357275,
+    "rule_mae": 3.115234375
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.115234375,
+     "gain_pct": 4.323707391424425,
+     "p_value": 0.007007258149255868
+    },
+    "seasonal_naive": {
+     "mae": 9.465625,
+     "gain_pct": 68.511949754317,
+     "p_value": 5.652365225715952e-28
+    },
+    "average_change": {
+     "mae": 3.3933593730156613,
+     "gain_pct": 12.16548474737178,
+     "p_value": 0.00012501480005314486
+    },
+    "rolling_mean": {
+     "mae": 4.34814453125,
+     "gain_pct": 31.45258317319347,
+     "p_value": 1.2680535875230805e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 91.98270665298419
+  },
+  {
+   "key": "W.utilization.CRUDE.P1",
+   "name": "Refinery utilization, East Coast (PADD 1)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "%",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 5.759976004646455,
+    "rmse": 7.516255447147965,
+    "bias": 1.142013971778446,
+    "direction": 0.6545961002785515,
+    "cover80": 0.739413680781759,
+    "width80": 16.186218217810787,
+    "cover95": 0.9250814332247557,
+    "width95": 29.40395644891041,
+    "rule_mae": 6.0157458563535915
+   },
+   "test": {
+    "n": 255,
+    "mae": 5.786635226091785,
+    "rmse": 7.769047344282571,
+    "bias": -0.21561717585023998,
+    "direction": 0.6561264822134387,
+    "cover80": 0.803921568627451,
+    "width80": 21.17359668329573,
+    "cover95": 0.9372549019607843,
+    "width95": 33.92859661445352,
+    "rule_mae": 6.3882352941176475
+   },
+   "against": {
+    "last_value": {
+     "mae": 6.3882352941176475,
+     "gain_pct": 9.417312298747394,
+     "p_value": 0.019605757315355257
+    },
+    "seasonal_naive": {
+     "mae": 9.436470588235295,
+     "gain_pct": 38.67797104877177,
+     "p_value": 3.367503045665108e-05
+    },
+    "average_change": {
+     "mae": 6.990039207036016,
+     "gain_pct": 17.21598327707392,
+     "p_value": 8.823137393740134e-05
+    },
+    "rolling_mean": {
+     "mae": 6.875098039215685,
+     "gain_pct": 15.831960605002116,
+     "p_value": 0.00490350889378952
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 89.1450229373386
+  },
+  {
+   "key": "W.utilization.CRUDE.P1",
+   "name": "Refinery utilization, East Coast (PADD 1)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "%",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 7.135731434408032,
+    "rmse": 9.188042168705001,
+    "bias": 1.2412225926038656,
+    "direction": 0.6404494382022472,
+    "cover80": 0.6521739130434783,
+    "width80": 20.157612779808574,
+    "cover95": 0.8762541806020067,
+    "width95": 29.437499001663976,
+    "rule_mae": 7.461885488534595
+   },
+   "test": {
+    "n": 251,
+    "mae": 6.8965617063296225,
+    "rmse": 8.992217324744324,
+    "bias": -0.2786605363770152,
+    "direction": 0.72,
+    "cover80": 0.8127490039840638,
+    "width80": 26.578707151251578,
+    "cover95": 0.9362549800796812,
+    "width95": 37.44525972561575,
+    "rule_mae": 8.570916344248067
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.634262948207171,
+     "gain_pct": 20.125646535218934,
+     "p_value": 0.00848376543875999
+    },
+    "seasonal_naive": {
+     "mae": 9.335458167330676,
+     "gain_pct": 26.125085853160833,
+     "p_value": 0.012601833678624984
+    },
+    "average_change": {
+     "mae": 8.570916344248067,
+     "gain_pct": 19.535304869030746,
+     "p_value": 0.00024142041729162603
+    },
+    "rolling_mean": {
+     "mae": 8.34850597609562,
+     "gain_pct": 17.391665933082724,
+     "p_value": 0.027066305910381325
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 804,
+   "latest": 86.36547622362359
+  },
+  {
+   "key": "W.utilization.CRUDE.P1",
+   "name": "Refinery utilization, East Coast (PADD 1)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "%",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 7.909877623785904,
+    "rmse": 10.068507432822823,
+    "bias": 1.4791754483061692,
+    "direction": 0.6217765042979942,
+    "cover80": 0.6426116838487973,
+    "width80": 20.039471508629713,
+    "cover95": 0.872852233676976,
+    "width95": 32.76853624918171,
+    "rule_mae": 8.179194915492229
+   },
+   "test": {
+    "n": 247,
+    "mae": 6.529505973943604,
+    "rmse": 8.576603404447063,
+    "bias": -0.3307540014078922,
+    "direction": 0.7246963562753036,
+    "cover80": 0.8663967611336032,
+    "width80": 25.97385832703478,
+    "cover95": 0.9757085020242915,
+    "width95": 39.364945511266924,
+    "rule_mae": 7.650607268600709
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.389878542510122,
+     "gain_pct": 22.17401073377068,
+     "p_value": 0.016394668345353292
+    },
+    "seasonal_naive": {
+     "mae": 9.366801619433199,
+     "gain_pct": 30.29097615992089,
+     "p_value": 0.010140803307516351
+    },
+    "average_change": {
+     "mae": 7.650607268600709,
+     "gain_pct": 14.653755647061894,
+     "p_value": 0.01715672919911488
+    },
+    "rolling_mean": {
+     "mae": 7.69827935222672,
+     "gain_pct": 15.182267683557749,
+     "p_value": 0.13374292021139805
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 800,
+   "latest": 83.31384191974502
+  },
+  {
+   "key": "W.utilization.CRUDE.P2",
+   "name": "Refinery utilization, Midwest (PADD 2)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "%",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 2.162041813612793,
+    "rmse": 2.9135640139459724,
+    "bias": 0.16053854564436532,
+    "direction": 0.6481994459833795,
+    "cover80": 0.8115015974440895,
+    "width80": 6.732688344793944,
+    "cover95": 0.9488817891373802,
+    "width95": 12.570775002468244,
+    "rule_mae": 2.302191780821918
+   },
+   "test": {
+    "n": 256,
+    "mae": 2.2307940562705273,
+    "rmse": 3.057846694339241,
+    "bias": -0.05263835582188603,
+    "direction": 0.6349206349206349,
+    "cover80": 0.84375,
+    "width80": 7.783713615707017,
+    "cover95": 0.96484375,
+    "width95": 13.850026991633422,
+    "rule_mae": 2.3796875
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.3796875,
+     "gain_pct": 6.256848587449948,
+     "p_value": 0.00013860458581239947
+    },
+    "seasonal_naive": {
+     "mae": 4.066015625,
+     "gain_pct": 45.1356250931641,
+     "p_value": 2.8163163188843264e-13
+    },
+    "average_change": {
+     "mae": 2.663906242981529,
+     "gain_pct": 16.258537170822073,
+     "p_value": 7.221094010697501e-08
+    },
+    "rolling_mean": {
+     "mae": 3.0871093750000007,
+     "gain_pct": 27.738418523945985,
+     "p_value": 3.0269288863501047e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 97.37016022236762
+  },
+  {
+   "key": "W.utilization.CRUDE.P2",
+   "name": "Refinery utilization, Midwest (PADD 2)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "%",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 3.6516233149082735,
+    "rmse": 5.254694356037643,
+    "bias": 0.5248774011678019,
+    "direction": 0.7229916897506925,
+    "cover80": 0.7752442996742671,
+    "width80": 10.409835929886007,
+    "cover95": 0.9413680781758957,
+    "width95": 21.23316494932077,
+    "rule_mae": 4.457900557013036
+   },
+   "test": {
+    "n": 255,
+    "mae": 3.3985482540400684,
+    "rmse": 4.27481040296201,
+    "bias": -0.3420765290212235,
+    "direction": 0.7913385826771654,
+    "cover80": 0.8470588235294118,
+    "width80": 12.158290361446195,
+    "cover95": 0.984313725490196,
+    "width95": 22.342480139110535,
+    "rule_mae": 4.194352941941141
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.5380392156862746,
+     "gain_pct": 25.10976453679421,
+     "p_value": 5.689059624492531e-09
+    },
+    "seasonal_naive": {
+     "mae": 4.019607843137255,
+     "gain_pct": 15.450750753149512,
+     "p_value": 0.04628063887532261
+    },
+    "average_change": {
+     "mae": 4.194352941941141,
+     "gain_pct": 18.973240900723432,
+     "p_value": 3.5722387097830476e-05
+    },
+    "rolling_mean": {
+     "mae": 4.805098039215687,
+     "gain_pct": 29.272030949137573,
+     "p_value": 4.529219927169938e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 95.91979511602123
+  },
+  {
+   "key": "W.utilization.CRUDE.P2",
+   "name": "Refinery utilization, Midwest (PADD 2)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "%",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 4.271506896770944,
+    "rmse": 6.141932177152441,
+    "bias": 0.4280392489812972,
+    "direction": 0.7541899441340782,
+    "cover80": 0.7625418060200669,
+    "width80": 11.586069953311615,
+    "cover95": 0.9364548494983278,
+    "width95": 26.107706149581524,
+    "rule_mae": 5.659999980168001
+   },
+   "test": {
+    "n": 251,
+    "mae": 3.5124424006605977,
+    "rmse": 4.322948209408657,
+    "bias": -0.5398572371703215,
+    "direction": 0.7751004016064257,
+    "cover80": 0.8924302788844621,
+    "width80": 13.57968163696978,
+    "cover95": 1.0,
+    "width95": 26.786493313490013,
+    "rule_mae": 4.487968132924192
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.929083665338646,
+     "gain_pct": 40.75910209878981,
+     "p_value": 7.940888367484453e-10
+    },
+    "seasonal_naive": {
+     "mae": 3.8517928286852587,
+     "gain_pct": 8.810194190545095,
+     "p_value": 0.21442527835538883
+    },
+    "average_change": {
+     "mae": 4.487968132924192,
+     "gain_pct": 21.73646744741876,
+     "p_value": 0.0019591460540250563
+    },
+    "rolling_mean": {
+     "mae": 5.909760956175298,
+     "gain_pct": 40.5654065078498,
+     "p_value": 4.307350661253656e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 804,
+   "latest": 94.084543249403
+  },
+  {
+   "key": "W.utilization.CRUDE.P2",
+   "name": "Refinery utilization, Midwest (PADD 2)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "%",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 4.495555845012656,
+    "rmse": 6.449421765750697,
+    "bias": 0.44832575338315617,
+    "direction": 0.7988668555240793,
+    "cover80": 0.7628865979381443,
+    "width80": 12.383687127554754,
+    "cover95": 0.9415807560137457,
+    "width95": 27.899327584889146,
+    "rule_mae": 5.802824853590489
+   },
+   "test": {
+    "n": 247,
+    "mae": 3.640017876647882,
+    "rmse": 4.430885205137686,
+    "bias": -0.7999732497078742,
+    "direction": 0.8360655737704918,
+    "cover80": 0.9109311740890689,
+    "width80": 14.671646901695725,
+    "cover95": 0.9959514170040485,
+    "width95": 29.66371976448073,
+    "rule_mae": 4.811983815050326
+   },
+   "against": {
+    "last_value": {
+     "mae": 6.41740890688259,
+     "gain_pct": 43.27900980808611,
+     "p_value": 6.519246656582262e-10
+    },
+    "seasonal_naive": {
+     "mae": 3.8392712550607286,
+     "gain_pct": 5.189874983441223,
+     "p_value": 0.46410845364387693
+    },
+    "average_change": {
+     "mae": 4.811983815050326,
+     "gain_pct": 24.35515129408611,
+     "p_value": 0.0015972458778213885
+    },
+    "rolling_mean": {
+     "mae": 6.01740890688259,
+     "gain_pct": 39.50855039144001,
+     "p_value": 1.754345097041322e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 800,
+   "latest": 92.49977505936414
+  },
+  {
+   "key": "W.utilization.CRUDE.P3",
+   "name": "Refinery utilization, Gulf Coast (PADD 3)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "%",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.9465953190947085,
+    "rmse": 3.603758852562567,
+    "bias": 0.20999257969051435,
+    "direction": 0.5944444444444444,
+    "cover80": 0.7635782747603834,
+    "width80": 4.911670942396778,
+    "cover95": 0.9073482428115016,
+    "width95": 8.998373163623874,
+    "rule_mae": 2.035616438356165
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.4366454839683316,
+    "rmse": 2.1231566360364535,
+    "bias": -0.09539756809784616,
+    "direction": 0.6422764227642277,
+    "cover80": 0.875,
+    "width80": 4.840781429322989,
+    "cover95": 0.984375,
+    "width95": 12.099308497687254,
+    "rule_mae": 1.5117187499999998
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.5117187499999998,
+     "gain_pct": 4.966086848606476,
+     "p_value": 0.005804341031096318
+    },
+    "seasonal_naive": {
+     "mae": 4.293750000000001,
+     "gain_pct": 66.54100765139258,
+     "p_value": 6.946826576519986e-19
+    },
+    "average_change": {
+     "mae": 1.8458593765075864,
+     "gain_pct": 22.16928861143789,
+     "p_value": 7.715079464566913e-06
+    },
+    "rolling_mean": {
+     "mae": 2.1011718749999995,
+     "gain_pct": 31.626465161574092,
+     "p_value": 7.220937825684185e-11
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 100.19128511773035
+  },
+  {
+   "key": "W.utilization.CRUDE.P3",
+   "name": "Refinery utilization, Gulf Coast (PADD 3)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "%",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 3.598439093381949,
+    "rmse": 6.319844500933154,
+    "bias": 0.6630154725904658,
+    "direction": 0.739612188365651,
+    "cover80": 0.6677524429967426,
+    "width80": 7.400271847946118,
+    "cover95": 0.9087947882736156,
+    "width95": 17.070619800288345,
+    "rule_mae": 3.9010911548096288
+   },
+   "test": {
+    "n": 255,
+    "mae": 2.5217052646956777,
+    "rmse": 3.496550281955021,
+    "bias": -0.5378448390015893,
+    "direction": 0.7380952380952381,
+    "cover80": 0.8745098039215686,
+    "width80": 9.860598198433086,
+    "cover95": 0.996078431372549,
+    "width95": 26.28286248873187,
+    "rule_mae": 3.5338039313608864
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.1517647058823526,
+     "gain_pct": 19.990687756949377,
+     "p_value": 4.7136814149236174e-06
+    },
+    "seasonal_naive": {
+     "mae": 4.320392156862746,
+     "gain_pct": 41.63249137719909,
+     "p_value": 0.00030839699768183933
+    },
+    "average_change": {
+     "mae": 3.5338039313608864,
+     "gain_pct": 28.640487314061147,
+     "p_value": 2.6935375714723046e-07
+    },
+    "rolling_mean": {
+     "mae": 3.516960784313725,
+     "gain_pct": 28.298738048404324,
+     "p_value": 6.616406389527228e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 97.31742437804374
+  },
+  {
+   "key": "W.utilization.CRUDE.P3",
+   "name": "Refinery utilization, Gulf Coast (PADD 3)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "%",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 4.238553229432115,
+    "rmse": 6.935522430669295,
+    "bias": 0.7524733701900613,
+    "direction": 0.7768361581920904,
+    "cover80": 0.6889632107023411,
+    "width80": 8.596510789430386,
+    "cover95": 0.9130434782608695,
+    "width95": 20.333683918101695,
+    "rule_mae": 4.436354748546751
+   },
+   "test": {
+    "n": 251,
+    "mae": 2.7907830250662946,
+    "rmse": 3.691961191661173,
+    "bias": -0.657361724364919,
+    "direction": 0.8433734939759037,
+    "cover80": 0.9123505976095617,
+    "width80": 12.418975296830945,
+    "cover95": 0.9960159362549801,
+    "width95": 28.663499705445577,
+    "rule_mae": 3.9659761012934807
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.499601593625497,
+     "gain_pct": 37.97710826176376,
+     "p_value": 2.1120352456355925e-07
+    },
+    "seasonal_naive": {
+     "mae": 4.085657370517929,
+     "gain_pct": 31.693170229971734,
+     "p_value": 0.005798345916355585
+    },
+    "average_change": {
+     "mae": 3.9659761012934807,
+     "gain_pct": 29.631874883055985,
+     "p_value": 3.433536516872976e-05
+    },
+    "rolling_mean": {
+     "mae": 4.377788844621514,
+     "gain_pct": 36.251310327700956,
+     "p_value": 5.062425946990062e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 804,
+   "latest": 95.09846366201681
+  },
+  {
+   "key": "W.utilization.CRUDE.P3",
+   "name": "Refinery utilization, Gulf Coast (PADD 3)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "%",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 4.491124771713644,
+    "rmse": 7.216613105167438,
+    "bias": 0.8135929826934378,
+    "direction": 0.7903682719546742,
+    "cover80": 0.6323024054982818,
+    "width80": 8.984735403364164,
+    "cover95": 0.8865979381443299,
+    "width95": 20.448782715523404,
+    "rule_mae": 4.878036719371622
+   },
+   "test": {
+    "n": 247,
+    "mae": 2.822210723829351,
+    "rmse": 3.6543636864305453,
+    "bias": -0.7087488818408199,
+    "direction": 0.8008130081300813,
+    "cover80": 0.9635627530364372,
+    "width80": 12.857880042231464,
+    "cover95": 0.9959514170040485,
+    "width95": 30.05044772656332,
+    "rule_mae": 4.36599190003296
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.631983805668016,
+     "gain_pct": 39.0712307677782,
+     "p_value": 2.308716417028116e-05
+    },
+    "seasonal_naive": {
+     "mae": 3.820647773279353,
+     "gain_pct": 26.13266411085626,
+     "p_value": 0.04341283722154174
+    },
+    "average_change": {
+     "mae": 4.36599190003296,
+     "gain_pct": 35.359231339663154,
+     "p_value": 4.213046168683661e-07
+    },
+    "rolling_mean": {
+     "mae": 4.38674089068826,
+     "gain_pct": 35.66497784676408,
+     "p_value": 8.152967991633635e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 800,
+   "latest": 96.2869690998437
+  },
+  {
+   "key": "W.utilization.CRUDE.P4",
+   "name": "Refinery utilization, Rocky Mountain (PADD 4)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "%",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 2.6923985900606846,
+    "rmse": 3.5426290797562974,
+    "bias": 0.24696336878504366,
+    "direction": 0.5949720670391061,
+    "cover80": 0.8115015974440895,
+    "width80": 8.947650266399597,
+    "cover95": 0.9712460063897763,
+    "width95": 15.33750705350273,
+    "rule_mae": 2.794246575342466
+   },
+   "test": {
+    "n": 256,
+    "mae": 3.0489564344548388,
+    "rmse": 4.211648551340459,
+    "bias": -0.048317465872674714,
+    "direction": 0.6245059288537549,
+    "cover80": 0.77734375,
+    "width80": 8.872154897307515,
+    "cover95": 0.9296875,
+    "width95": 16.206057768038015,
+    "rule_mae": 3.2035156250000005
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.2035156250000005,
+     "gain_pct": 4.824674159195396,
+     "p_value": 0.0023983954399732256
+    },
+    "seasonal_naive": {
+     "mae": 6.315234374999999,
+     "gain_pct": 51.720613148980085,
+     "p_value": 1.1448573029617096e-17
+    },
+    "average_change": {
+     "mae": 3.4524218762872265,
+     "gain_pct": 11.686446682648155,
+     "p_value": 8.763208220775328e-05
+    },
+    "rolling_mean": {
+     "mae": 4.11328125,
+     "gain_pct": 25.875323150955488,
+     "p_value": 1.808979335676065e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 94.37419247094402
+  },
+  {
+   "key": "W.utilization.CRUDE.P4",
+   "name": "Refinery utilization, Rocky Mountain (PADD 4)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "%",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 4.670030335133293,
+    "rmse": 5.910140882297823,
+    "bias": 0.5437002673761113,
+    "direction": 0.6916666666666667,
+    "cover80": 0.8143322475570033,
+    "width80": 14.7832057281496,
+    "cover95": 0.9315960912052117,
+    "width95": 20.508955624981844,
+    "rule_mae": 5.443646408839779
+   },
+   "test": {
+    "n": 255,
+    "mae": 4.96596743447919,
+    "rmse": 6.842652812852484,
+    "bias": -0.3994650941413459,
+    "direction": 0.6798418972332015,
+    "cover80": 0.792156862745098,
+    "width80": 14.208514886268516,
+    "cover95": 0.9215686274509803,
+    "width95": 27.32910555728474,
+    "rule_mae": 5.874901960784315
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.874901960784315,
+     "gain_pct": 15.471484160457027,
+     "p_value": 0.0007859699240429477
+    },
+    "seasonal_naive": {
+     "mae": 6.34156862745098,
+     "gain_pct": 21.691812764071873,
+     "p_value": 0.005562101321477838
+    },
+    "average_change": {
+     "mae": 6.553568633230755,
+     "gain_pct": 24.22498775249592,
+     "p_value": 3.882566486284054e-09
+    },
+    "rolling_mean": {
+     "mae": 5.956960784313725,
+     "gain_pct": 16.63588842894661,
+     "p_value": 0.005988498291563146
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 92.62326957079267
+  },
+  {
+   "key": "W.utilization.CRUDE.P4",
+   "name": "Refinery utilization, Rocky Mountain (PADD 4)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "%",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 5.073055125625518,
+    "rmse": 6.680582890646304,
+    "bias": 0.47270020796575635,
+    "direction": 0.7387640449438202,
+    "cover80": 0.7525083612040134,
+    "width80": 15.335698405590104,
+    "cover95": 0.919732441471572,
+    "width95": 25.417890374867902,
+    "rule_mae": 6.4981005594014105
+   },
+   "test": {
+    "n": 251,
+    "mae": 5.283545365399444,
+    "rmse": 7.206321496158192,
+    "bias": -0.8442447062049462,
+    "direction": 0.7808764940239044,
+    "cover80": 0.8007968127490039,
+    "width80": 16.685337124151065,
+    "cover95": 0.9442231075697212,
+    "width95": 33.29763012146916,
+    "rule_mae": 7.278964131561869
+   },
+   "against": {
+    "last_value": {
+     "mae": 7.150597609561753,
+     "gain_pct": 26.110436443321795,
+     "p_value": 0.0011264903588403096
+    },
+    "seasonal_naive": {
+     "mae": 6.4011952191235055,
+     "gain_pct": 17.460018253858177,
+     "p_value": 0.031585211037562046
+    },
+    "average_change": {
+     "mae": 7.278964131561869,
+     "gain_pct": 27.41349909268288,
+     "p_value": 1.1706585908311996e-05
+    },
+    "rolling_mean": {
+     "mae": 7.246115537848606,
+     "gain_pct": 27.084444930502105,
+     "p_value": 0.0006547428887400095
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 804,
+   "latest": 91.20881613432863
+  },
+  {
+   "key": "W.utilization.CRUDE.P4",
+   "name": "Refinery utilization, Rocky Mountain (PADD 4)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "%",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 5.221738718187275,
+    "rmse": 6.776622030593933,
+    "bias": 0.6381204279531677,
+    "direction": 0.7869318181818182,
+    "cover80": 0.7422680412371134,
+    "width80": 14.426077312645413,
+    "cover95": 0.9037800687285223,
+    "width95": 22.71157195076821,
+    "rule_mae": 6.85905367113626
+   },
+   "test": {
+    "n": 247,
+    "mae": 5.465877899307706,
+    "rmse": 7.454281953644276,
+    "bias": -0.8172420286223678,
+    "direction": 0.7755102040816326,
+    "cover80": 0.8137651821862348,
+    "width80": 18.715873062776687,
+    "cover95": 0.9635627530364372,
+    "width95": 33.60978296290115,
+    "rule_mae": 8.076356261498423
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.316194331983805,
+     "gain_pct": 34.27428844121496,
+     "p_value": 4.6817823545562355e-05
+    },
+    "seasonal_naive": {
+     "mae": 6.470445344129554,
+     "gain_pct": 15.52547609003857,
+     "p_value": 0.06790466719848473
+    },
+    "average_change": {
+     "mae": 8.076356261498423,
+     "gain_pct": 32.32247659300742,
+     "p_value": 5.0778126082734314e-06
+    },
+    "rolling_mean": {
+     "mae": 8.269838056680163,
+     "gain_pct": 33.905865364648704,
+     "p_value": 3.364134143935464e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 800,
+   "latest": 90.54901405574347
+  },
+  {
+   "key": "W.utilization.CRUDE.P5",
+   "name": "Refinery utilization, West Coast (PADD 5)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "%",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 2.0436120226330625,
+    "rmse": 2.6997271244451237,
+    "bias": 0.1587615241454527,
+    "direction": 0.5882352941176471,
+    "cover80": 0.7987220447284346,
+    "width80": 6.647222508559634,
+    "cover95": 0.9361022364217252,
+    "width95": 10.884668918376725,
+    "rule_mae": 2.0693150684931507
+   },
+   "test": {
+    "n": 256,
+    "mae": 2.3395301993349644,
+    "rmse": 2.9112198921276073,
+    "bias": 0.016073049579171272,
+    "direction": 0.6313725490196078,
+    "cover80": 0.8203125,
+    "width80": 8.17870171384325,
+    "cover95": 0.98046875,
+    "width95": 13.447979688353833,
+    "rule_mae": 2.46640625
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.46640625,
+     "gain_pct": 5.144166767540237,
+     "p_value": 0.0014545229116098824
+    },
+    "seasonal_naive": {
+     "mae": 4.9640625,
+     "gain_pct": 52.870653837759605,
+     "p_value": 4.8878074529496613e-20
+    },
+    "average_change": {
+     "mae": 2.7254687466285095,
+     "gain_pct": 14.160446630362689,
+     "p_value": 2.9308827349396137e-07
+    },
+    "rolling_mean": {
+     "mae": 2.7741210937500003,
+     "gain_pct": 15.66589488087432,
+     "p_value": 0.0008640405607003395
+    }
+   },
+   "settings": {
+    "ridge_alpha": 3.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 91.63587200209344
+  },
+  {
+   "key": "W.utilization.CRUDE.P5",
+   "name": "Refinery utilization, West Coast (PADD 5)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "%",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 3.5811696325773363,
+    "rmse": 4.996240287477575,
+    "bias": 0.38780575061274547,
+    "direction": 0.6861111111111111,
+    "cover80": 0.742671009771987,
+    "width80": 10.21962816034581,
+    "cover95": 0.9218241042345277,
+    "width95": 18.57039846018352,
+    "rule_mae": 3.930662983425414
+   },
+   "test": {
+    "n": 255,
+    "mae": 3.3095481878849933,
+    "rmse": 4.198772748165848,
+    "bias": -0.030792420076382283,
+    "direction": 0.6719367588932806,
+    "cover80": 0.8823529411764706,
+    "width80": 13.016351250636724,
+    "cover95": 0.9921568627450981,
+    "width95": 22.10072125882145,
+    "rule_mae": 3.8666666666666676
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.8666666666666676,
+     "gain_pct": 14.408236520215711,
+     "p_value": 0.0009754025447876045
+    },
+    "seasonal_naive": {
+     "mae": 4.969411764705883,
+     "gain_pct": 33.40161080250369,
+     "p_value": 8.949227122966377e-05
+    },
+    "average_change": {
+     "mae": 3.9776470569188804,
+     "gain_pct": 16.796333598069467,
+     "p_value": 0.0001392557924454097
+    },
+    "rolling_mean": {
+     "mae": 4.028823529411764,
+     "gain_pct": 17.85323522551483,
+     "p_value": 0.0005969755153634589
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 808,
+   "latest": 89.1208784824125
+  },
+  {
+   "key": "W.utilization.CRUDE.P5",
+   "name": "Refinery utilization, West Coast (PADD 5)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "%",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "ridge",
+    "boosting"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 4.416982083326873,
+    "rmse": 6.294909793362118,
+    "bias": 0.4270983274102013,
+    "direction": 0.7303370786516854,
+    "cover80": 0.7157190635451505,
+    "width80": 11.521402008250572,
+    "cover95": 0.8929765886287625,
+    "width95": 20.069238962706443,
+    "rule_mae": 5.114175969191353
+   },
+   "test": {
+    "n": 251,
+    "mae": 3.8268218422452436,
+    "rmse": 4.8181383112400695,
+    "bias": -0.31928148757747665,
+    "direction": 0.752,
+    "cover80": 0.8804780876494024,
+    "width80": 15.49991788964768,
+    "cover95": 0.9960159362549801,
+    "width95": 27.59545811742628,
+    "rule_mae": 5.183027890869491
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.031474103585658,
+     "gain_pct": 23.942332535944566,
+     "p_value": 0.000589744202073208
+    },
+    "seasonal_naive": {
+     "mae": 4.951792828685259,
+     "gain_pct": 22.7184582505788,
+     "p_value": 0.016731370313375484
+    },
+    "average_change": {
+     "mae": 5.183027890869491,
+     "gain_pct": 26.166288840802167,
+     "p_value": 4.767547210862777e-06
+    },
+    "rolling_mean": {
+     "mae": 4.874302788844622,
+     "gain_pct": 21.489862078257705,
+     "p_value": 0.006841612228034779
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "ridge",
+     "boosting"
+    ]
+   },
+   "trained_rows": 804,
+   "latest": 88.4123201222565
+  },
+  {
+   "key": "W.utilization.CRUDE.P5",
+   "name": "Refinery utilization, West Coast (PADD 5)",
+   "measure": "utilization",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "%",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "forest",
+    "boosting",
+    "ridge"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 4.535725536238489,
+    "rmse": 6.777801881361152,
+    "bias": 0.5941859052248253,
+    "direction": 0.7223796033994334,
+    "cover80": 0.7353951890034365,
+    "width80": 11.7927634699889,
+    "cover95": 0.8934707903780069,
+    "width95": 21.313998307641086,
+    "rule_mae": 5.495409612984057
+   },
+   "test": {
+    "n": 247,
+    "mae": 3.932780687184781,
+    "rmse": 4.8220568600581055,
+    "bias": -0.5576774465253561,
+    "direction": 0.7479674796747967,
+    "cover80": 0.902834008097166,
+    "width80": 15.462868094334112,
+    "cover95": 0.9959514170040485,
+    "width95": 31.49658056375061,
+    "rule_mae": 5.70736842169948
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.440485829959515,
+     "gain_pct": 27.71269312884055,
+     "p_value": 0.0030213193123516885
+    },
+    "seasonal_naive": {
+     "mae": 4.955465587044534,
+     "gain_pct": 20.63751391056855,
+     "p_value": 0.03968495127275829
+    },
+    "average_change": {
+     "mae": 5.70736842169948,
+     "gain_pct": 31.092924153410117,
+     "p_value": 3.2303430713212168e-06
+    },
+    "rolling_mean": {
+     "mae": 5.390890688259109,
+     "gain_pct": 27.047664020529393,
+     "p_value": 0.0046477997171667455
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "forest",
+     "boosting",
+     "ridge"
+    ]
+   },
+   "trained_rows": 800,
+   "latest": 88.78445987620911
+  }
+ ]
+}

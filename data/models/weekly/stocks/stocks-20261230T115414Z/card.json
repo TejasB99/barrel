@@ -1,0 +1,7205 @@
+{
+ "name": "stocks",
+ "version": "stocks-20261230T115414Z",
+ "created_at": "2026-12-30T11:54:15+00:00",
+ "measure": "stocks",
+ "label": "Closing stocks",
+ "quick": false,
+ "dataset_version": "v20261230T102917Z",
+ "data_fingerprint": "e93876a0",
+ "trained_through": "2026-12-18",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "release_times": "1a08ef94",
+ "train_start": "1996-01-01",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "horizons": [
+  1,
+  4,
+  8,
+  12
+ ],
+ "weather": true,
+ "weather_normal": "as known at the time",
+ "features": [
+  "normal_move",
+  "median_move",
+  "last_year_move",
+  "season_s1",
+  "season_c1",
+  "season_s2",
+  "season_c2",
+  "season_s3",
+  "season_c3",
+  "holidays",
+  "holiday_last_week",
+  "level_vs_normal",
+  "level_vs_year",
+  "level_vs_last_year",
+  "move_1w",
+  "move_1w_lag1",
+  "move_1w_lag2",
+  "move_1w_lag3",
+  "move_4w",
+  "move_13w",
+  "production",
+  "production_last",
+  "imports",
+  "imports_last",
+  "runs",
+  "runs_last",
+  "outflow",
+  "outflow_last",
+  "us_demand",
+  "us_demand_last",
+  "us_exports",
+  "us_exports_last",
+  "us_stocks",
+  "gulf_stocks",
+  "east_stocks",
+  "margin",
+  "east_gulf",
+  "brent_wti",
+  "price_trend",
+  "heat_last_week",
+  "heat_last_4w",
+  "cool_last_4w",
+  "heat_known",
+  "cool_known",
+  "heat_season",
+  "cool_season"
+ ],
+ "tree_settings": {
+  "boosting": {
+   "objective": "quantile",
+   "alpha": 0.5,
+   "num_leaves": 15,
+   "learning_rate": 0.04,
+   "min_child_samples": 60,
+   "feature_fraction": 0.4,
+   "bagging_fraction": 0.7,
+   "bagging_freq": 1,
+   "lambda_l2": 5.0,
+   "rounds": 200
+  },
+  "forest": {
+   "objective": "l2",
+   "boosting": "rf",
+   "num_leaves": 63,
+   "min_child_samples": 20,
+   "feature_fraction": 0.3,
+   "bagging_fraction": 0.632,
+   "bagging_freq": 1,
+   "rounds": 100
+  }
+ },
+ "ridge_penalties": [
+  0.1,
+  0.3,
+  1.0,
+  3.0,
+  10.0,
+  30.0,
+  100.0
+ ],
+ "min_gain_pct": 2.0,
+ "sarimax_order": [
+  2,
+  1,
+  1
+ ],
+ "error_weeks": 260,
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.15.0"
+ },
+ "code_fingerprint": "2e07c2cc1d42",
+ "code_files": {
+  "core/calendar.py": "e4eb0471b99d",
+  "core/normals.py": "17cc2bf2667f",
+  "forecasting/features.py": "534a0ee0d6e0",
+  "forecasting/targets.py": "8f1b35aef033",
+  "forecasting/models.py": "5f223ec8f86f",
+  "forecasting/validation.py": "2a149e264900",
+  "forecasting/train.py": "d506ac303e8a",
+  "forecasting/weekly.py": "c0f3c3c09ecc"
+ },
+ "seconds": 511.8,
+ "unavailable": {},
+ "models": [
+  {
+   "key": "W.stocks_end.GASOLINE.US",
+   "name": "Total motor gasoline closing stocks, United States",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 2.026884180453374,
+    "rmse": 2.6464675873465033,
+    "bias": -0.028079637282733168,
+    "direction": 0.6904109589041096,
+    "cover80": 0.792332268370607,
+    "width80": 6.294497129846334,
+    "cover95": 0.9488817891373802,
+    "width95": 10.035442928447921,
+    "rule_mae": 2.049789043982325
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.9445140881676513,
+    "rmse": 2.4603404809568157,
+    "bias": 0.1872450152704237,
+    "direction": 0.7109375,
+    "cover80": 0.8359375,
+    "width80": 6.6391960890316355,
+    "cover95": 0.98046875,
+    "width95": 11.50346297499311,
+    "rule_mae": 2.087858596749515
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.453539062500001,
+     "gain_pct": 20.74656083990305,
+     "p_value": 1.4760418020202295e-11
+    },
+    "seasonal_naive": {
+     "mae": 2.7268007778437506,
+     "gain_pct": 28.68880983284381,
+     "p_value": 1.6134265673614309e-09
+    },
+    "average_change": {
+     "mae": 2.087858596749515,
+     "gain_pct": 6.8656234097955515,
+     "p_value": 0.044627969096524694
+    },
+    "rolling_mean": {
+     "mae": 4.613496093750001,
+     "gain_pct": 57.85161516009681,
+     "p_value": 1.2215318805421716e-27
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 230.25545378261197
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.US",
+   "name": "Total motor gasoline closing stocks, United States",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 4.563427367307115,
+    "rmse": 6.036895926695891,
+    "bias": -0.06126502451067809,
+    "direction": 0.7707182320441989,
+    "cover80": 0.8045602605863192,
+    "width80": 13.621480382508912,
+    "cover95": 0.9641693811074918,
+    "width95": 26.7976212735438,
+    "rule_mae": 4.671943642002259
+   },
+   "test": {
+    "n": 255,
+    "mae": 4.414587955412157,
+    "rmse": 5.582320833565119,
+    "bias": 0.7915126578135617,
+    "direction": 0.7686274509803922,
+    "cover80": 0.8156862745098039,
+    "width80": 15.354009172492292,
+    "cover95": 0.9568627450980393,
+    "width95": 25.064153752864556,
+    "rule_mae": 4.596416478563652
+   },
+   "against": {
+    "last_value": {
+     "mae": 7.053584313725491,
+     "gain_pct": 37.4135509116711,
+     "p_value": 3.958103511279537e-08
+    },
+    "seasonal_naive": {
+     "mae": 6.276670557213861,
+     "gain_pct": 29.66672513441999,
+     "p_value": 1.3426361753520944e-05
+    },
+    "average_change": {
+     "mae": 4.596416478563652,
+     "gain_pct": 3.9558757131667677,
+     "p_value": 0.46700463790105456
+    },
+    "rolling_mean": {
+     "mae": 8.829239215686277,
+     "gain_pct": 50.000358495564655,
+     "p_value": 2.687333262866127e-11
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 239.18232568562863
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.US",
+   "name": "Total motor gasoline closing stocks, United States",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 5.898277740619437,
+    "rmse": 7.571092379059476,
+    "bias": -0.2756043680399428,
+    "direction": 0.8156424581005587,
+    "cover80": 0.7892976588628763,
+    "width80": 17.835994585085952,
+    "cover95": 0.979933110367893,
+    "width95": 37.63440593128389,
+    "rule_mae": 6.124153079651976
+   },
+   "test": {
+    "n": 251,
+    "mae": 6.367667471805899,
+    "rmse": 7.9594809618219475,
+    "bias": 1.1640176467779175,
+    "direction": 0.8326693227091634,
+    "cover80": 0.8207171314741036,
+    "width80": 20.785397923519163,
+    "cover95": 0.9402390438247012,
+    "width95": 31.6463684404154,
+    "rule_mae": 6.16645579780628
+   },
+   "against": {
+    "last_value": {
+     "mae": 11.70800796812749,
+     "gain_pct": 45.61271661976579,
+     "p_value": 9.320136380126271e-07
+    },
+    "seasonal_naive": {
+     "mae": 8.123043838166245,
+     "gain_pct": 21.60983495020282,
+     "p_value": 0.009403976146722677
+    },
+    "average_change": {
+     "mae": 6.16645579780628,
+     "gain_pct": -3.263003589050295,
+     "p_value": 0.6446415358312556
+    },
+    "rolling_mean": {
+     "mae": 12.560740039840642,
+     "gain_pct": 49.30499754306924,
+     "p_value": 2.82807033072269e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 245.1499386169805
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.US",
+   "name": "Total motor gasoline closing stocks, United States",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 6.268924542390947,
+    "rmse": 7.8552125668722335,
+    "bias": -0.04579121842821289,
+    "direction": 0.8531073446327684,
+    "cover80": 0.8144329896907216,
+    "width80": 19.692614528568384,
+    "cover95": 0.979381443298969,
+    "width95": 36.05717321889103,
+    "rule_mae": 6.836303978371332
+   },
+   "test": {
+    "n": 247,
+    "mae": 6.548031822272516,
+    "rmse": 8.285810366706917,
+    "bias": 1.1068829076508082,
+    "direction": 0.8178137651821862,
+    "cover80": 0.7894736842105263,
+    "width80": 19.555236000093988,
+    "cover95": 0.9190283400809717,
+    "width95": 32.997623530578224,
+    "rule_mae": 7.022440471457177
+   },
+   "against": {
+    "last_value": {
+     "mae": 14.232429149797573,
+     "gain_pct": 53.992169900486395,
+     "p_value": 3.5456685297945684e-06
+    },
+    "seasonal_naive": {
+     "mae": 8.500117408678145,
+     "gain_pct": 22.965395565156065,
+     "p_value": 0.0053967734185644736
+    },
+    "average_change": {
+     "mae": 7.022440471457177,
+     "gain_pct": 6.755609408337493,
+     "p_value": 0.28635602536536486
+    },
+    "rolling_mean": {
+     "mae": 14.712498987854252,
+     "gain_pct": 55.49340851151001,
+     "p_value": 5.956730655737258e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 237.77807129266333
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "name": "Total motor gasoline closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.2876644430198396,
+    "rmse": 1.682590181332896,
+    "bias": -0.020626424842246072,
+    "direction": 0.6684931506849315,
+    "cover80": 0.805111821086262,
+    "width80": 4.1681274589215676,
+    "cover95": 0.9552715654952076,
+    "width95": 6.85553581596878,
+    "rule_mae": 1.3772104098012148
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.1477092653607226,
+    "rmse": 1.4251391867368635,
+    "bias": 0.06607309692108373,
+    "direction": 0.6875,
+    "cover80": 0.83984375,
+    "width80": 3.9620857491835144,
+    "cover95": 0.95703125,
+    "width95": 6.361170738641571,
+    "rule_mae": 1.2581179670157168
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.32703515625,
+     "gain_pct": 13.513273559083782,
+     "p_value": 4.6287502832634086e-08
+    },
+    "seasonal_naive": {
+     "mae": 1.5313164079750097,
+     "gain_pct": 25.05080861254295,
+     "p_value": 7.475975639124629e-07
+    },
+    "average_change": {
+     "mae": 1.2581179670157168,
+     "gain_pct": 8.775703435575766,
+     "p_value": 0.0029232929225689102
+    },
+    "rolling_mean": {
+     "mae": 2.0613339843750005,
+     "gain_pct": 44.322013120609874,
+     "p_value": 2.5375139286196737e-21
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 56.973603570681675
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "name": "Total motor gasoline closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 2.655580482733225,
+    "rmse": 3.3400986409021867,
+    "bias": 0.007891693435561791,
+    "direction": 0.7265193370165746,
+    "cover80": 0.7817589576547231,
+    "width80": 8.500927093021792,
+    "cover95": 0.9381107491856677,
+    "width95": 12.835162707938256,
+    "rule_mae": 2.854266849346263
+   },
+   "test": {
+    "n": 255,
+    "mae": 2.066720463294264,
+    "rmse": 2.650666869710015,
+    "bias": 0.30030669015391565,
+    "direction": 0.7215686274509804,
+    "cover80": 0.8588235294117647,
+    "width80": 8.266843425901854,
+    "cover95": 0.9764705882352941,
+    "width95": 12.510416877559571,
+    "rule_mae": 2.3386235240465583
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.0881647058823534,
+     "gain_pct": 33.07609340403498,
+     "p_value": 1.330968950118356e-07
+    },
+    "seasonal_naive": {
+     "mae": 2.763992153881092,
+     "gain_pct": 25.226977927840554,
+     "p_value": 0.00023950280354249518
+    },
+    "average_change": {
+     "mae": 2.3386235240465583,
+     "gain_pct": 11.626628140719975,
+     "p_value": 0.0027777005265999855
+    },
+    "rolling_mean": {
+     "mae": 3.6718382352941172,
+     "gain_pct": 43.714283395474304,
+     "p_value": 5.481441015354589e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 60.25698073838096
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "name": "Total motor gasoline closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 3.3958409843793653,
+    "rmse": 4.140397628902633,
+    "bias": -0.03544113420180107,
+    "direction": 0.7178770949720671,
+    "cover80": 0.822742474916388,
+    "width80": 11.044696077540324,
+    "cover95": 0.9331103678929766,
+    "width95": 16.632095359853622,
+    "rule_mae": 3.8550016696295417
+   },
+   "test": {
+    "n": 251,
+    "mae": 2.726136411204402,
+    "rmse": 3.354582157985247,
+    "bias": 0.47493362582768767,
+    "direction": 0.7649402390438247,
+    "cover80": 0.8804780876494024,
+    "width80": 10.246933907031066,
+    "cover95": 0.9721115537848606,
+    "width95": 16.246119215596334,
+    "rule_mae": 3.2113593606863615
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.675956175298805,
+     "gain_pct": 41.69884598992857,
+     "p_value": 7.151998945719203e-06
+    },
+    "seasonal_naive": {
+     "mae": 3.118490035125462,
+     "gain_pct": 12.581525658307102,
+     "p_value": 0.29186081789300083
+    },
+    "average_change": {
+     "mae": 3.2113593606863615,
+     "gain_pct": 15.109581176808973,
+     "p_value": 0.005295226269177247
+    },
+    "rolling_mean": {
+     "mae": 4.833812749003983,
+     "gain_pct": 43.6027717092242,
+     "p_value": 6.915222333182943e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 62.70119682180042
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P1",
+   "name": "Total motor gasoline closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 3.797613089280394,
+    "rmse": 4.519306929401868,
+    "bias": 0.011119092614966136,
+    "direction": 0.7705382436260623,
+    "cover80": 0.7800687285223368,
+    "width80": 12.315280410489368,
+    "cover95": 0.9381443298969072,
+    "width95": 16.796716014844698,
+    "rule_mae": 4.507078522824319
+   },
+   "test": {
+    "n": 247,
+    "mae": 2.9553802874618342,
+    "rmse": 3.6355001052266656,
+    "bias": 0.3347525173122452,
+    "direction": 0.7894736842105263,
+    "cover80": 0.9068825910931174,
+    "width80": 11.034663344716634,
+    "cover95": 0.9554655870445344,
+    "width95": 18.59038835808517,
+    "rule_mae": 3.7944842125483063
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.208668016194331,
+     "gain_pct": 43.26034452045654,
+     "p_value": 0.00027642860763911963
+    },
+    "seasonal_naive": {
+     "mae": 3.4501862418124802,
+     "gain_pct": 14.34142738018428,
+     "p_value": 0.251802074542467
+    },
+    "average_change": {
+     "mae": 3.7944842125483063,
+     "gain_pct": 22.113780901013293,
+     "p_value": 3.832622633249589e-05
+    },
+    "rolling_mean": {
+     "mae": 5.053306680161943,
+     "gain_pct": 41.51591275740416,
+     "p_value": 0.00032168808024869326
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 60.078546316751805
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "name": "Total motor gasoline closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.7361588809053575,
+    "rmse": 0.9656790451842904,
+    "bias": 0.004347443047693097,
+    "direction": 0.7205479452054795,
+    "cover80": 0.8115015974440895,
+    "width80": 2.5187001631647714,
+    "cover95": 0.9616613418530351,
+    "width95": 4.332020734380599,
+    "rule_mae": 0.8108805495165834
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.7579105721947689,
+    "rmse": 0.9615888045116263,
+    "bias": 0.034335546811515044,
+    "direction": 0.7109375,
+    "cover80": 0.796875,
+    "width80": 2.4716714712149535,
+    "cover95": 0.9609375,
+    "width95": 4.09964747174034,
+    "rule_mae": 0.7652953124864156
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.9134999999999999,
+     "gain_pct": 17.032230739488895,
+     "p_value": 6.06572967808352e-10
+    },
+    "seasonal_naive": {
+     "mae": 0.9990312513868298,
+     "gain_pct": 24.135449102051943,
+     "p_value": 5.538588942706138e-08
+    },
+    "average_change": {
+     "mae": 0.7652953124864156,
+     "gain_pct": 0.9649530280871566,
+     "p_value": 0.7597530006246851
+    },
+    "rolling_mean": {
+     "mae": 1.7512070312500003,
+     "gain_pct": 56.72067558718188,
+     "p_value": 3.1266646476759692e-30
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 49.9279689939056
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "name": "Total motor gasoline closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 1.5344504244135306,
+    "rmse": 1.9545135696159137,
+    "bias": -0.012883576650458575,
+    "direction": 0.7679558011049724,
+    "cover80": 0.7785016286644951,
+    "width80": 4.619116279099926,
+    "cover95": 0.9706840390879479,
+    "width95": 9.241591841567454,
+    "rule_mae": 1.614666294010507
+   },
+   "test": {
+    "n": 255,
+    "mae": 1.7279050438752352,
+    "rmse": 2.193453945803655,
+    "bias": 0.13119899332423587,
+    "direction": 0.7764705882352941,
+    "cover80": 0.796078431372549,
+    "width80": 5.723541906906351,
+    "cover95": 0.9294117647058824,
+    "width95": 8.743667777966834,
+    "rule_mae": 1.731165483607745
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.6486823529411763,
+     "gain_pct": 34.763598890727025,
+     "p_value": 1.0696240975706302e-07
+    },
+    "seasonal_naive": {
+     "mae": 2.1652980365851686,
+     "gain_pct": 20.200128819205588,
+     "p_value": 0.005254297358980276
+    },
+    "average_change": {
+     "mae": 1.731165483607745,
+     "gain_pct": 0.18833784311105273,
+     "p_value": 0.9712388351106302
+    },
+    "rolling_mean": {
+     "mae": 3.270450980392157,
+     "gain_pct": 47.16615371290342,
+     "p_value": 2.4043100331661474e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 54.080802660654264
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "name": "Total motor gasoline closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 2.1262164081233754,
+    "rmse": 2.672508088540662,
+    "bias": -0.03711763237854352,
+    "direction": 0.840782122905028,
+    "cover80": 0.782608695652174,
+    "width80": 6.764327000809417,
+    "cover95": 0.959866220735786,
+    "width95": 12.471473345967627,
+    "rule_mae": 2.2997759851904265
+   },
+   "test": {
+    "n": 251,
+    "mae": 2.584136238639301,
+    "rmse": 3.2378807660517754,
+    "bias": 0.3356810738130402,
+    "direction": 0.7410358565737052,
+    "cover80": 0.796812749003984,
+    "width80": 7.961347814710285,
+    "cover95": 0.9282868525896414,
+    "width95": 12.386187270192742,
+    "rule_mae": 2.5473824613119054
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.295808764940239,
+     "gain_pct": 39.84517514537801,
+     "p_value": 6.704698873203639e-06
+    },
+    "seasonal_naive": {
+     "mae": 3.1349203131321572,
+     "gain_pct": 17.569316584719097,
+     "p_value": 0.07830289741676703
+    },
+    "average_change": {
+     "mae": 2.5473824613119054,
+     "gain_pct": -1.4428056204982997,
+     "p_value": 0.8282293813498178
+    },
+    "rolling_mean": {
+     "mae": 4.776101593625498,
+     "gain_pct": 45.89444575282358,
+     "p_value": 5.714468801902047e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 56.3849224943582
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P2",
+   "name": "Total motor gasoline closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 2.3002208082741507,
+    "rmse": 2.9002688289725906,
+    "bias": -0.02485427475160503,
+    "direction": 0.8502824858757062,
+    "cover80": 0.7938144329896907,
+    "width80": 7.709042467641002,
+    "cover95": 0.9656357388316151,
+    "width95": 13.191094753915014,
+    "rule_mae": 2.6840225988028523
+   },
+   "test": {
+    "n": 247,
+    "mae": 2.6954387420417345,
+    "rmse": 3.349178554137152,
+    "bias": 0.2250142452623454,
+    "direction": 0.8097165991902834,
+    "cover80": 0.8097165991902834,
+    "width80": 8.969480888487833,
+    "cover95": 0.9433198380566802,
+    "width95": 12.963673313734995,
+    "rule_mae": 2.9064793547871086
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.579526315789474,
+     "gain_pct": 51.69054522757737,
+     "p_value": 3.2833829347214717e-06
+    },
+    "seasonal_naive": {
+     "mae": 3.631194335463812,
+     "gain_pct": 25.769912237499504,
+     "p_value": 0.02155564667827828
+    },
+    "average_change": {
+     "mae": 2.9064793547871086,
+     "gain_pct": 7.261039456474383,
+     "p_value": 0.2610846142709134
+    },
+    "rolling_mean": {
+     "mae": 5.889055668016195,
+     "gain_pct": 54.22969498011677,
+     "p_value": 6.679124756244785e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 55.47787700825837
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "name": "Total motor gasoline closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.3127922653805097,
+    "rmse": 1.703426814156646,
+    "bias": -0.03002427103049531,
+    "direction": 0.6328767123287671,
+    "cover80": 0.8178913738019169,
+    "width80": 4.278632772762884,
+    "cover95": 0.9552715654952076,
+    "width95": 6.497807443726869,
+    "rule_mae": 1.3734602739726025
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.4238835201212505,
+    "rmse": 1.7582689094527686,
+    "bias": 0.024193302874076894,
+    "direction": 0.5546875,
+    "cover80": 0.8203125,
+    "width80": 4.510224919253746,
+    "cover95": 0.96484375,
+    "width95": 7.49647075844614,
+    "rule_mae": 1.4786953125000004
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.4786953125000004,
+     "gain_pct": 3.7067671693691073,
+     "p_value": 0.021035456696716706
+    },
+    "seasonal_naive": {
+     "mae": 2.1472187520808435,
+     "gain_pct": 33.687076887653745,
+     "p_value": 1.9217816411265623e-13
+    },
+    "average_change": {
+     "mae": 1.6078585965851344,
+     "gain_pct": 11.4422423000767,
+     "p_value": 0.0001193424243114412
+    },
+    "rolling_mean": {
+     "mae": 2.128061523437501,
+     "gain_pct": 33.09011490319968,
+     "p_value": 1.594012244819708e-14
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 88.68012435903961
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "name": "Total motor gasoline closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 2.48631371297454,
+    "rmse": 3.1748553091014413,
+    "bias": -0.10227304089161886,
+    "direction": 0.7044198895027625,
+    "cover80": 0.755700325732899,
+    "width80": 7.388393708668605,
+    "cover95": 0.9348534201954397,
+    "width95": 13.750371299943838,
+    "rule_mae": 2.8275193370165743
+   },
+   "test": {
+    "n": 255,
+    "mae": 2.57740864633761,
+    "rmse": 3.1445426202577167,
+    "bias": 0.19554687883340263,
+    "direction": 0.6941176470588235,
+    "cover80": 0.807843137254902,
+    "width80": 8.442572461000523,
+    "cover95": 0.9764705882352941,
+    "width95": 13.968593607336883,
+    "rule_mae": 3.035090196078432
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.035090196078432,
+     "gain_pct": 15.079668812880143,
+     "p_value": 0.0017168402620281306
+    },
+    "seasonal_naive": {
+     "mae": 4.050929412106008,
+     "gain_pct": 36.37488131402271,
+     "p_value": 1.4881840663092502e-09
+    },
+    "average_change": {
+     "mae": 2.9123498087281923,
+     "gain_pct": 11.50071881429826,
+     "p_value": 0.007498583350371174
+    },
+    "rolling_mean": {
+     "mae": 3.270941176470589,
+     "gain_pct": 21.202843240406864,
+     "p_value": 0.0005813187807398291
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 91.40028177782689
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "name": "Total motor gasoline closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 2.7774720553746026,
+    "rmse": 3.5035732282501524,
+    "bias": -0.2862969516611211,
+    "direction": 0.7513966480446927,
+    "cover80": 0.7224080267558528,
+    "width80": 7.960969670936498,
+    "cover95": 0.959866220735786,
+    "width95": 14.174134564415276,
+    "rule_mae": 3.296208381243084
+   },
+   "test": {
+    "n": 251,
+    "mae": 3.0948966059551015,
+    "rmse": 3.8266997459991754,
+    "bias": 0.22080511991601143,
+    "direction": 0.7091633466135459,
+    "cover80": 0.8127490039840638,
+    "width80": 10.192611685698605,
+    "cover95": 0.952191235059761,
+    "width95": 15.026086628807686,
+    "rule_mae": 3.676823907213439
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.04096812749004,
+     "gain_pct": 23.412001572073038,
+     "p_value": 0.0016721804174089797
+    },
+    "seasonal_naive": {
+     "mae": 4.86982071904237,
+     "gain_pct": 36.447422102148764,
+     "p_value": 1.5737646745201753e-06
+    },
+    "average_change": {
+     "mae": 3.676823907213439,
+     "gain_pct": 15.82690158526966,
+     "p_value": 0.002936845287662452
+    },
+    "rolling_mean": {
+     "mae": 4.205269920318726,
+     "gain_pct": 26.404329220309997,
+     "p_value": 0.0003354322295702514
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 88.0954048018172
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P3",
+   "name": "Total motor gasoline closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 2.932848483550502,
+    "rmse": 3.660526645924087,
+    "bias": -0.1599326973899816,
+    "direction": 0.7542372881355932,
+    "cover80": 0.7731958762886598,
+    "width80": 9.588873316059717,
+    "cover95": 0.9243986254295533,
+    "width95": 13.61432034227796,
+    "rule_mae": 3.741159317386354
+   },
+   "test": {
+    "n": 247,
+    "mae": 3.254308379002109,
+    "rmse": 4.05323135065487,
+    "bias": 0.3328399790105796,
+    "direction": 0.7165991902834008,
+    "cover80": 0.7975708502024291,
+    "width80": 10.418103022405596,
+    "cover95": 0.9352226720647774,
+    "width95": 15.740109143660774,
+    "rule_mae": 4.183093114573498
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.625400809716599,
+     "gain_pct": 29.64267286489487,
+     "p_value": 0.0006966091428948415
+    },
+    "seasonal_naive": {
+     "mae": 5.173769215758352,
+     "gain_pct": 37.099854220592555,
+     "p_value": 6.677776796639768e-08
+    },
+    "average_change": {
+     "mae": 4.183093114573498,
+     "gain_pct": 22.20330052743965,
+     "p_value": 9.811563118674396e-06
+    },
+    "rolling_mean": {
+     "mae": 4.6745688259109315,
+     "gain_pct": 30.38270479699392,
+     "p_value": 0.0003070432690971934
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 83.93275363277665
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "name": "Total motor gasoline closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.15714854180731974,
+    "rmse": 0.20508349429862008,
+    "bias": -0.0034678435076552446,
+    "direction": 0.5961538461538461,
+    "cover80": 0.7859424920127795,
+    "width80": 0.5059705481101657,
+    "cover95": 0.9424920127795527,
+    "width95": 0.8030882590421959,
+    "rule_mae": 0.16952602739726025
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.17670302066658877,
+    "rmse": 0.23114430336456843,
+    "bias": 0.0029283893245822742,
+    "direction": 0.6823529411764706,
+    "cover80": 0.83984375,
+    "width80": 0.5883549802517201,
+    "cover95": 0.96484375,
+    "width95": 1.0321788694020613,
+    "rule_mae": 0.19196484374999997
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.19196484374999997,
+     "gain_pct": 7.950321936701599,
+     "p_value": 0.00012433969100510833
+    },
+    "seasonal_naive": {
+     "mae": 0.2479609381511043,
+     "gain_pct": 28.737557623326882,
+     "p_value": 7.874810926321945e-10
+    },
+    "average_change": {
+     "mae": 0.18827656258508715,
+     "gain_pct": 6.147096462560486,
+     "p_value": 0.04001922867250015
+    },
+    "rolling_mean": {
+     "mae": 0.30587011718750007,
+     "gain_pct": 42.22939387103683,
+     "p_value": 2.0475296515101934e-16
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 7.974565633923088
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "name": "Total motor gasoline closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.33405869936741506,
+    "rmse": 0.4228175414618164,
+    "bias": -0.00513026983937452,
+    "direction": 0.7320441988950276,
+    "cover80": 0.7947882736156352,
+    "width80": 0.9970419178034152,
+    "cover95": 0.9250814332247557,
+    "width95": 1.5971967540322833,
+    "rule_mae": 0.37919281806102084
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.36563970906773285,
+    "rmse": 0.4703967686578493,
+    "bias": 0.025004313463992903,
+    "direction": 0.7764705882352941,
+    "cover80": 0.8549019607843137,
+    "width80": 1.2802753931081787,
+    "cover95": 0.9725490196078431,
+    "width95": 2.1314701784425805,
+    "rule_mae": 0.39241019590879184
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.46316078431372554,
+     "gain_pct": 21.05555533819461,
+     "p_value": 5.209843915893496e-05
+    },
+    "seasonal_naive": {
+     "mae": 0.5387529415807464,
+     "gain_pct": 32.13221110312359,
+     "p_value": 4.2727213390225594e-07
+    },
+    "average_change": {
+     "mae": 0.39241019590879184,
+     "gain_pct": 6.822067092079653,
+     "p_value": 0.12265522703825917
+    },
+    "rolling_mean": {
+     "mae": 0.5483901960784313,
+     "gain_pct": 33.32490046641193,
+     "p_value": 4.360049881172895e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 8.356116271395834
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "name": "Total motor gasoline closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 0.44662797488338446,
+    "rmse": 0.5799861984742662,
+    "bias": -0.008369956333147181,
+    "direction": 0.7960893854748603,
+    "cover80": 0.8160535117056856,
+    "width80": 1.3791256923294344,
+    "cover95": 0.939799331103679,
+    "width95": 2.1861952115663965,
+    "rule_mae": 0.522243015530462
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.4690058227813316,
+    "rmse": 0.5765106533657993,
+    "bias": 0.0460378968436537,
+    "direction": 0.8366533864541833,
+    "cover80": 0.8446215139442231,
+    "width80": 1.6249307054692221,
+    "cover95": 0.9800796812749004,
+    "width95": 2.8355414898387505,
+    "rule_mae": 0.49083665293415024
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7372191235059761,
+     "gain_pct": 36.38176115794563,
+     "p_value": 4.547426828450566e-06
+    },
+    "seasonal_naive": {
+     "mae": 0.6784422314184492,
+     "gain_pct": 30.87019040651988,
+     "p_value": 0.000253998336771133
+    },
+    "average_change": {
+     "mae": 0.49083665293415024,
+     "gain_pct": 4.447677251141924,
+     "p_value": 0.439373785163947
+    },
+    "rolling_mean": {
+     "mae": 0.8091922310756972,
+     "gain_pct": 42.04024646184996,
+     "p_value": 9.138031714102277e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 8.656327863478307
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P4",
+   "name": "Total motor gasoline closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 0.482433453322494,
+    "rmse": 0.6412292291544477,
+    "bias": 0.0013795123100294364,
+    "direction": 0.8210227272727273,
+    "cover80": 0.7560137457044673,
+    "width80": 1.3957909845193917,
+    "cover95": 0.9381443298969072,
+    "width95": 2.6730828936373916,
+    "rule_mae": 0.6031378522496205
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.44599473469043777,
+    "rmse": 0.5507850819179655,
+    "bias": 0.0287379502045208,
+    "direction": 0.8987854251012146,
+    "cover80": 0.9190283400809717,
+    "width80": 1.825230598096205,
+    "cover95": 0.9919028340080972,
+    "width95": 3.0470709625884553,
+    "rule_mae": 0.5103619420920077
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.9975303643724696,
+     "gain_pct": 55.29010939220823,
+     "p_value": 2.4014993090097677e-09
+    },
+    "seasonal_naive": {
+     "mae": 0.6849919024763222,
+     "gain_pct": 34.89050993477193,
+     "p_value": 0.001812059931552017
+    },
+    "average_change": {
+     "mae": 0.5103619420920077,
+     "gain_pct": 12.61207039414507,
+     "p_value": 0.06272002233640757
+    },
+    "rolling_mean": {
+     "mae": 1.0673036437246965,
+     "gain_pct": 58.21294742946844,
+     "p_value": 2.656231469655637e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 8.460614217451262
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "name": "Total motor gasoline closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.5320641652068947,
+    "rmse": 0.6934377244771147,
+    "bias": -0.0039341101589768415,
+    "direction": 0.6191780821917808,
+    "cover80": 0.7603833865814696,
+    "width80": 1.5415760828723146,
+    "cover95": 0.9233226837060703,
+    "width95": 2.7678826514104187,
+    "rule_mae": 0.5868191780821919
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.5434869742085096,
+    "rmse": 0.6726755774625551,
+    "bias": 0.03288214528209395,
+    "direction": 0.6171875,
+    "cover80": 0.828125,
+    "width80": 1.9790717502928694,
+    "cover95": 0.98046875,
+    "width95": 3.017034761745224,
+    "rule_mae": 0.5913593749999999
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.5913593749999999,
+     "gain_pct": 8.095314425596168,
+     "p_value": 0.00054145791618842
+    },
+    "seasonal_naive": {
+     "mae": 0.8096328131849886,
+     "gain_pct": 32.87241261004436,
+     "p_value": 3.877592705749187e-15
+    },
+    "average_change": {
+     "mae": 0.6089984367131853,
+     "gain_pct": 10.75724641564706,
+     "p_value": 0.00017824219818294063
+    },
+    "rolling_mean": {
+     "mae": 0.9444628906249999,
+     "gain_pct": 42.455444295026126,
+     "p_value": 3.913883420888692e-21
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 26.380598344752162
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "name": "Total motor gasoline closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 1.0411032210425286,
+    "rmse": 1.3469574958101502,
+    "bias": 0.008707598080147757,
+    "direction": 0.7237569060773481,
+    "cover80": 0.7882736156351792,
+    "width80": 3.3005278593837506,
+    "cover95": 0.9478827361563518,
+    "width95": 5.201532151445511,
+    "rule_mae": 1.2663740353839188
+   },
+   "test": {
+    "n": 255,
+    "mae": 1.0865059019548353,
+    "rmse": 1.3388276637099616,
+    "bias": 0.17340015395709754,
+    "direction": 0.7215686274509804,
+    "cover80": 0.8509803921568627,
+    "width80": 3.824126547412875,
+    "cover95": 0.9529411764705882,
+    "width95": 5.8130527489996755,
+    "rule_mae": 1.232421959173476
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.4237372549019605,
+     "gain_pct": 23.686347448311107,
+     "p_value": 5.124885084948209e-06
+    },
+    "seasonal_naive": {
+     "mae": 1.7107803951000211,
+     "gain_pct": 36.49062702221856,
+     "p_value": 1.2386404262389066e-09
+    },
+    "average_change": {
+     "mae": 1.232421959173476,
+     "gain_pct": 11.839780696255954,
+     "p_value": 0.005409754528436283
+    },
+    "rolling_mean": {
+     "mae": 1.6439558823529412,
+     "gain_pct": 33.909059627576234,
+     "p_value": 1.4244083376641439e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 28.218277278409378
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "name": "Total motor gasoline closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.3380764839416888,
+    "rmse": 1.6689775521622088,
+    "bias": 0.010174128592864658,
+    "direction": 0.7821229050279329,
+    "cover80": 0.7625418060200669,
+    "width80": 4.0271154267774705,
+    "cover95": 0.9364548494983278,
+    "width95": 6.469191556367538,
+    "rule_mae": 1.79839440755861
+   },
+   "test": {
+    "n": 251,
+    "mae": 1.4203168593160123,
+    "rmse": 1.7602921307641586,
+    "bias": 0.22840675861529106,
+    "direction": 0.7729083665338645,
+    "cover80": 0.8207171314741036,
+    "width80": 4.726338424621051,
+    "cover95": 0.9681274900398407,
+    "width95": 7.146426804193702,
+    "rule_mae": 1.7132079720271054
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.09006374501992,
+     "gain_pct": 32.04432818375712,
+     "p_value": 1.4798309808738739e-06
+    },
+    "seasonal_naive": {
+     "mae": 2.5556812722006557,
+     "gain_pct": 44.425117687191076,
+     "p_value": 5.1404708208253485e-09
+    },
+    "average_change": {
+     "mae": 1.7132079720271054,
+     "gain_pct": 17.09606291199649,
+     "p_value": 0.0023044470474661016
+    },
+    "rolling_mean": {
+     "mae": 2.1516304780876494,
+     "gain_pct": 33.98881110020445,
+     "p_value": 3.162880379827581e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 27.988455963324125
+  },
+  {
+   "key": "W.stocks_end.GASOLINE.P5",
+   "name": "Total motor gasoline closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 1.3068235622588937,
+    "rmse": 1.6515080189592248,
+    "bias": -0.024273488990673314,
+    "direction": 0.8220338983050848,
+    "cover80": 0.7628865979381443,
+    "width80": 4.068731368935573,
+    "cover95": 0.9312714776632303,
+    "width95": 6.028308233022428,
+    "rule_mae": 1.8122661026273679
+   },
+   "test": {
+    "n": 247,
+    "mae": 1.524530595449397,
+    "rmse": 1.8904139648818785,
+    "bias": 0.16435978347224012,
+    "direction": 0.7773279352226721,
+    "cover80": 0.7813765182186235,
+    "width80": 4.944453286608029,
+    "cover95": 0.9473684210526315,
+    "width95": 7.774424696982785,
+    "rule_mae": 1.908110113489153
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.3472753036437246,
+     "gain_pct": 35.051052891715074,
+     "p_value": 2.9497836465861398e-05
+    },
+    "seasonal_naive": {
+     "mae": 2.8586153811662687,
+     "gain_pct": 46.668915115561525,
+     "p_value": 7.797366690713784e-07
+    },
+    "average_change": {
+     "mae": 1.908110113489153,
+     "gain_pct": 20.102588174974123,
+     "p_value": 0.0026550767078676557
+    },
+    "rolling_mean": {
+     "mae": 2.3271103238866395,
+     "gain_pct": 34.48825438996843,
+     "p_value": 7.024720018783776e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 27.984630682143262
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.US",
+   "name": "Distillate fuel oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "average_change",
+   "chosen": "average_change",
+   "rule": "average_change",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 365,
+    "mae": 1.9827539725789483,
+    "rmse": 2.5747559936729343,
+    "bias": 0.021376438879832916,
+    "direction": 0.6556473829201102,
+    "cover80": 0.7571884984025559,
+    "width80": 5.763727261113304,
+    "cover95": 0.9329073482428115,
+    "width95": 10.09542425383498,
+    "rule_mae": 1.9827539725789483
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.8103367229468603,
+    "rmse": 2.324495708812675,
+    "bias": -0.05014921971332287,
+    "direction": 0.62109375,
+    "cover80": 0.7890625,
+    "width80": 6.056347142722949,
+    "cover95": 0.95703125,
+    "width95": 9.48359575084859,
+    "rule_mae": 1.8103367229468603
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.9757148437499998,
+     "gain_pct": 8.370546049512084,
+     "p_value": 0.1047638579422199
+    },
+    "seasonal_naive": {
+     "mae": 2.2976484478686707,
+     "gain_pct": 21.209150833054867,
+     "p_value": 1.717691024755494e-06
+    },
+    "rolling_mean": {
+     "mae": 3.4131757812499997,
+     "gain_pct": 46.96034312408413,
+     "p_value": 6.809179773079466e-18
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 119.10679985554323
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.US",
+   "name": "Distillate fuel oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "average_change",
+   "chosen": "average_change",
+   "rule": "average_change",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 362,
+    "mae": 4.659640323798963,
+    "rmse": 6.380878109258793,
+    "bias": 0.07525083709692326,
+    "direction": 0.7900552486187845,
+    "cover80": 0.749185667752443,
+    "width80": 13.516281993844668,
+    "cover95": 0.9087947882736156,
+    "width95": 21.286739831865482,
+    "rule_mae": 4.659640323798963
+   },
+   "test": {
+    "n": 255,
+    "mae": 4.084358435045821,
+    "rmse": 5.247063730591795,
+    "bias": -0.28846350910209245,
+    "direction": 0.7176470588235294,
+    "cover80": 0.8117647058823529,
+    "width80": 14.097106793657174,
+    "cover95": 0.9725490196078431,
+    "width95": 23.62372031521799,
+    "rule_mae": 4.084358435045821
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.140674509803921,
+     "gain_pct": 20.54819990535426,
+     "p_value": 0.010593673908801884
+    },
+    "seasonal_naive": {
+     "mae": 5.287501961067312,
+     "gain_pct": 22.754479050417785,
+     "p_value": 0.001500089337993142
+    },
+    "rolling_mean": {
+     "mae": 5.857037254901961,
+     "gain_pct": 30.265793825581746,
+     "p_value": 0.0001791269085221279
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 123.00160019439244
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.US",
+   "name": "Distillate fuel oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "average_change",
+   "chosen": "average_change",
+   "rule": "average_change",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 358,
+    "mae": 7.0731547423346806,
+    "rmse": 9.902673936594798,
+    "bias": 0.07102123646240353,
+    "direction": 0.770949720670391,
+    "cover80": 0.782608695652174,
+    "width80": 20.72204172885925,
+    "cover95": 0.9063545150501672,
+    "width95": 31.551860432590313,
+    "rule_mae": 7.0731547423346806
+   },
+   "test": {
+    "n": 251,
+    "mae": 5.349760169740361,
+    "rmse": 6.899437191343905,
+    "bias": -0.5936900697976367,
+    "direction": 0.7928286852589641,
+    "cover80": 0.848605577689243,
+    "width80": 20.356089301706348,
+    "cover95": 0.9681274900398407,
+    "width95": 32.39656695399251,
+    "rule_mae": 5.349760169740361
+   },
+   "against": {
+    "last_value": {
+     "mae": 7.281402390438246,
+     "gain_pct": 26.528436654379504,
+     "p_value": 0.011316209306975716
+    },
+    "seasonal_naive": {
+     "mae": 6.596741049720258,
+     "gain_pct": 18.902983618445603,
+     "p_value": 0.03924298475763603
+    },
+    "rolling_mean": {
+     "mae": 7.4771842629482075,
+     "gain_pct": 28.452208991958372,
+     "p_value": 0.00681329597848835
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 115.9275999748967
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.US",
+   "name": "Distillate fuel oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "average_change",
+   "chosen": "average_change",
+   "rule": "average_change",
+   "switched": false,
+   "members": [],
+   "choose": {
+    "n": 354,
+    "mae": 8.995138422944779,
+    "rmse": 12.350284204127725,
+    "bias": 0.07909266734067051,
+    "direction": 0.7909604519774012,
+    "cover80": 0.7869415807560137,
+    "width80": 26.881733092949403,
+    "cover95": 0.8969072164948454,
+    "width95": 40.94391255212384,
+    "rule_mae": 8.995138422944779
+   },
+   "test": {
+    "n": 247,
+    "mae": 5.710185440340824,
+    "rmse": 7.620879230985487,
+    "bias": -0.8096332150577998,
+    "direction": 0.8340080971659919,
+    "cover80": 0.854251012145749,
+    "width80": 23.500997128753863,
+    "cover95": 0.97165991902834,
+    "width95": 39.83869043904839,
+    "rule_mae": 5.710185440340824
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.219271255060729,
+     "gain_pct": 30.52686469223196,
+     "p_value": 0.008925965076196477
+    },
+    "seasonal_naive": {
+     "mae": 6.932085042027916,
+     "gain_pct": 17.6267254985902,
+     "p_value": 0.05472994384076906
+    },
+    "rolling_mean": {
+     "mae": 8.228116396761134,
+     "gain_pct": 30.601547608289216,
+     "p_value": 0.008716227245845705
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 111.6914000072909
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "name": "Distillate fuel oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.196473322196631,
+    "rmse": 1.4963981210620767,
+    "bias": 0.012429936138058192,
+    "direction": 0.6575342465753424,
+    "cover80": 0.8146964856230032,
+    "width80": 4.007879572583751,
+    "cover95": 0.9488817891373802,
+    "width95": 5.9115201073268695,
+    "rule_mae": 1.264068493150685
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.9964400731969418,
+    "rmse": 1.2356182189880707,
+    "bias": 0.0996059921136256,
+    "direction": 0.640625,
+    "cover80": 0.80859375,
+    "width80": 3.648570471555715,
+    "cover95": 0.97265625,
+    "width95": 5.396641349792337,
+    "rule_mae": 1.08259765625
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.08259765625,
+     "gain_pct": 7.958412116972302,
+     "p_value": 0.0008677900394562005
+    },
+    "seasonal_naive": {
+     "mae": 1.4350820281346042,
+     "gain_pct": 30.565636412284558,
+     "p_value": 6.676385847419311e-12
+    },
+    "average_change": {
+     "mae": 1.132955467414565,
+     "gain_pct": 12.049493395283662,
+     "p_value": 6.606798281605463e-05
+    },
+    "rolling_mean": {
+     "mae": 1.62730078125,
+     "gain_pct": 38.76730812901514,
+     "p_value": 2.180269089463409e-16
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 28.141479880679448
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "name": "Distillate fuel oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 2.7024331264207584,
+    "rmse": 3.660500679273078,
+    "bias": 0.05589078812128669,
+    "direction": 0.667590027700831,
+    "cover80": 0.8241042345276873,
+    "width80": 8.665005503028459,
+    "cover95": 0.9315960912052117,
+    "width95": 14.058102847828506,
+    "rule_mae": 2.885425971801257
+   },
+   "test": {
+    "n": 255,
+    "mae": 1.9231934717939718,
+    "rmse": 2.463684719217206,
+    "bias": 0.23676277329233167,
+    "direction": 0.788235294117647,
+    "cover80": 0.8431372549019608,
+    "width80": 7.240300495782145,
+    "cover95": 0.9882352941176471,
+    "width95": 13.759026886999363,
+    "rule_mae": 2.1869866663382904
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.4697372549019607,
+     "gain_pct": 22.129632697697012,
+     "p_value": 6.420555744036232e-05
+    },
+    "seasonal_naive": {
+     "mae": 2.6811215687252368,
+     "gain_pct": 28.269068652923057,
+     "p_value": 1.5916630007425474e-06
+    },
+    "average_change": {
+     "mae": 2.1869866663382904,
+     "gain_pct": 12.061948003825373,
+     "p_value": 0.001843019396645271
+    },
+    "rolling_mean": {
+     "mae": 2.8381392156862746,
+     "gain_pct": 32.23752164218854,
+     "p_value": 3.287947103648723e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 28.24076039822058
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "name": "Distillate fuel oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 4.4396593718328745,
+    "rmse": 5.921636150179098,
+    "bias": 0.02092534031122659,
+    "direction": 0.7067039106145251,
+    "cover80": 0.8494983277591973,
+    "width80": 14.97476805619051,
+    "cover95": 0.9096989966555183,
+    "width95": 20.430716495457887,
+    "rule_mae": 4.658087161676767
+   },
+   "test": {
+    "n": 251,
+    "mae": 2.4597638891105467,
+    "rmse": 3.0056539697295723,
+    "bias": 0.35061811383004815,
+    "direction": 0.7808764940239044,
+    "cover80": 0.9123505976095617,
+    "width80": 10.409885584017983,
+    "cover95": 1.0,
+    "width95": 20.96085251402826,
+    "rule_mae": 2.822227095394467
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.5560438247011956,
+     "gain_pct": 30.828639624056553,
+     "p_value": 0.00047184607989812023
+    },
+    "seasonal_naive": {
+     "mae": 3.407035860380089,
+     "gain_pct": 27.803404780243923,
+     "p_value": 0.0007433871305575895
+    },
+    "average_change": {
+     "mae": 2.822227095394467,
+     "gain_pct": 12.843162298151567,
+     "p_value": 0.0074104383049631945
+    },
+    "rolling_mean": {
+     "mae": 3.798959163346614,
+     "gain_pct": 35.25163647866989,
+     "p_value": 0.00012137256650499145
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 25.891316857530757
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P1",
+   "name": "Distillate fuel oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 5.665324975394078,
+    "rmse": 7.5722186354821925,
+    "bias": -0.24246999128250346,
+    "direction": 0.6977401129943502,
+    "cover80": 0.8178694158075601,
+    "width80": 19.677976447824516,
+    "cover95": 0.9209621993127147,
+    "width95": 26.635670284287137,
+    "rule_mae": 5.989600556955755
+   },
+   "test": {
+    "n": 247,
+    "mae": 2.9391087938959606,
+    "rmse": 3.5938757553605924,
+    "bias": 0.2709772881747367,
+    "direction": 0.7854251012145749,
+    "cover80": 0.902834008097166,
+    "width80": 13.28494914200895,
+    "cover95": 0.9959514170040485,
+    "width95": 23.730436460983224,
+    "rule_mae": 3.4394923207602117
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.208178137651823,
+     "gain_pct": 30.157215361230094,
+     "p_value": 0.003983884628749427
+    },
+    "seasonal_naive": {
+     "mae": 3.890538472142314,
+     "gain_pct": 24.454961313425883,
+     "p_value": 0.032784059565806704
+    },
+    "average_change": {
+     "mae": 3.4394923207602117,
+     "gain_pct": 14.548179795140648,
+     "p_value": 0.002707511751185433
+    },
+    "rolling_mean": {
+     "mae": 4.254954453441296,
+     "gain_pct": 30.925023380241214,
+     "p_value": 0.005849222781755956
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 24.104219546221383
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "name": "Distillate fuel oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.6379569277925745,
+    "rmse": 0.8337781554957722,
+    "bias": -0.004875348612891706,
+    "direction": 0.6821917808219178,
+    "cover80": 0.8338658146964856,
+    "width80": 2.2055051177798073,
+    "cover95": 0.9361022364217252,
+    "width95": 3.539166749692422,
+    "rule_mae": 0.6616690410316055
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.6019883424707433,
+    "rmse": 0.7582201192230509,
+    "bias": 0.02798491443863503,
+    "direction": 0.70703125,
+    "cover80": 0.8125,
+    "width80": 2.0778824009799517,
+    "cover95": 0.96875,
+    "width95": 3.3562829462953285,
+    "rule_mae": 0.6232562495156089
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7431210937499999,
+     "gain_pct": 18.991891424728735,
+     "p_value": 1.1308643332003459e-10
+    },
+    "seasonal_naive": {
+     "mae": 0.8128749985045778,
+     "gain_pct": 25.943306956395073,
+     "p_value": 1.506783090881002e-07
+    },
+    "average_change": {
+     "mae": 0.6232562495156089,
+     "gain_pct": 3.4123856858868096,
+     "p_value": 0.364922864487602
+    },
+    "rolling_mean": {
+     "mae": 1.34126171875,
+     "gain_pct": 55.11775710472291,
+     "p_value": 6.479488266678986e-29
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 28.225086852954913
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "name": "Distillate fuel oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 1.443439396051424,
+    "rmse": 1.79770246452712,
+    "bias": -0.012449110032945533,
+    "direction": 0.6814404432132964,
+    "cover80": 0.7980456026058632,
+    "width80": 4.63521949560702,
+    "cover95": 0.9446254071661238,
+    "width95": 7.104733814507412,
+    "rule_mae": 1.4483121569869604
+   },
+   "test": {
+    "n": 255,
+    "mae": 1.3612792105025253,
+    "rmse": 1.7073825682577626,
+    "bias": 0.09345017402018341,
+    "direction": 0.788235294117647,
+    "cover80": 0.8352941176470589,
+    "width80": 4.751177211486551,
+    "cover95": 0.9568627450980393,
+    "width95": 7.23087422966833,
+    "rule_mae": 1.4354415664720204
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.0443921568627452,
+     "gain_pct": 33.41398782357402,
+     "p_value": 1.0257706109340112e-08
+    },
+    "seasonal_naive": {
+     "mae": 1.9671607788177274,
+     "gain_pct": 30.79979912365576,
+     "p_value": 3.587065374584476e-07
+    },
+    "average_change": {
+     "mae": 1.4354415664720204,
+     "gain_pct": 5.166518631041795,
+     "p_value": 0.30877739918464725
+    },
+    "rolling_mean": {
+     "mae": 2.381137254901961,
+     "gain_pct": 42.83071218594774,
+     "p_value": 5.381528909237206e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 31.17389144145684
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "name": "Distillate fuel oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.8439549462088576,
+    "rmse": 2.3530907031688986,
+    "bias": -0.05915702967426379,
+    "direction": 0.7793296089385475,
+    "cover80": 0.8327759197324415,
+    "width80": 6.62187963133066,
+    "cover95": 0.959866220735786,
+    "width95": 9.438540995699446,
+    "rule_mae": 1.9468687118696495
+   },
+   "test": {
+    "n": 251,
+    "mae": 1.8986813094425428,
+    "rmse": 2.3921836707287425,
+    "bias": 0.22231013969169172,
+    "direction": 0.796812749003984,
+    "cover80": 0.8286852589641435,
+    "width80": 6.709337599325106,
+    "cover95": 0.9601593625498008,
+    "width95": 9.549652591001749,
+    "rule_mae": 2.0836374473958905
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.060824701195219,
+     "gain_pct": 37.96830936769662,
+     "p_value": 1.375986761012215e-06
+    },
+    "seasonal_naive": {
+     "mae": 2.9298645288489626,
+     "gain_pct": 35.19559383216719,
+     "p_value": 2.080687900171544e-06
+    },
+    "average_change": {
+     "mae": 2.0836374473958905,
+     "gain_pct": 8.87659886246065,
+     "p_value": 0.2180662287984181
+    },
+    "rolling_mean": {
+     "mae": 3.289155378486056,
+     "gain_pct": 42.27450238862007,
+     "p_value": 1.5204253436441342e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 30.455239550393138
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P2",
+   "name": "Distillate fuel oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 1.9492359405110533,
+    "rmse": 2.483918220699438,
+    "bias": -0.06775739817019105,
+    "direction": 0.8022598870056498,
+    "cover80": 0.8075601374570447,
+    "width80": 6.943277714727931,
+    "cover95": 0.9518900343642611,
+    "width95": 9.842785793744895,
+    "rule_mae": 2.2799949139152185
+   },
+   "test": {
+    "n": 247,
+    "mae": 2.0729589266973987,
+    "rmse": 2.6642102921730957,
+    "bias": 0.19564588764678506,
+    "direction": 0.8623481781376519,
+    "cover80": 0.8016194331983806,
+    "width80": 7.158314671987748,
+    "cover95": 0.9392712550607287,
+    "width95": 10.369039010908507,
+    "rule_mae": 2.387334406728977
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.7234251012145747,
+     "gain_pct": 44.32655766269602,
+     "p_value": 5.182774404726868e-06
+    },
+    "seasonal_naive": {
+     "mae": 3.2663603205799028,
+     "gain_pct": 36.53612206722588,
+     "p_value": 1.4350403570031153e-05
+    },
+    "average_change": {
+     "mae": 2.387334406728977,
+     "gain_pct": 13.16847271775059,
+     "p_value": 0.05584782545736799
+    },
+    "rolling_mean": {
+     "mae": 3.6520202429149795,
+     "gain_pct": 43.2380220038759,
+     "p_value": 3.0185362491790815e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 29.341409180113015
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "name": "Distillate fuel oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.2316800207254035,
+    "rmse": 1.578728112970734,
+    "bias": 0.05209796479972637,
+    "direction": 0.6027397260273972,
+    "cover80": 0.8146964856230032,
+    "width80": 4.023144417578283,
+    "cover95": 0.9552715654952076,
+    "width95": 6.668925133510433,
+    "rule_mae": 1.2772575342465753
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.1885241521909329,
+    "rmse": 1.522804381278905,
+    "bias": -0.006805465735593652,
+    "direction": 0.65234375,
+    "cover80": 0.80859375,
+    "width80": 4.151195732949489,
+    "cover95": 0.96484375,
+    "width95": 6.189071707677214,
+    "rule_mae": 1.2661328125
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.2661328125,
+     "gain_pct": 6.129582895480567,
+     "p_value": 0.00030967211378038766
+    },
+    "seasonal_naive": {
+     "mae": 1.6992460964258065,
+     "gain_pct": 30.05579623276028,
+     "p_value": 3.1565286538777914e-11
+    },
+    "average_change": {
+     "mae": 1.3809804695385877,
+     "gain_pct": 13.936208483234969,
+     "p_value": 1.950107666865366e-08
+    },
+    "rolling_mean": {
+     "mae": 1.4853662109375,
+     "gain_pct": 19.984435929723567,
+     "p_value": 2.5869850585141877e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 45.22293152989072
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "name": "Distillate fuel oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 2.426067286760785,
+    "rmse": 3.058446840352414,
+    "bias": 0.17000782462118366,
+    "direction": 0.6077348066298343,
+    "cover80": 0.7687296416938111,
+    "width80": 7.766262876467337,
+    "cover95": 0.9348534201954397,
+    "width95": 12.226396572567173,
+    "rule_mae": 2.6016220997941124
+   },
+   "test": {
+    "n": 255,
+    "mae": 1.9163522750355015,
+    "rmse": 2.4656944141300494,
+    "bias": 0.003555110768390637,
+    "direction": 0.611764705882353,
+    "cover80": 0.8980392156862745,
+    "width80": 7.894098182896774,
+    "cover95": 0.9764705882352941,
+    "width95": 12.396690202664711,
+    "rule_mae": 2.3851419610739395
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.0491254901960785,
+     "gain_pct": 6.47950629650661,
+     "p_value": 0.08783197884738443
+    },
+    "seasonal_naive": {
+     "mae": 2.8755058794885664,
+     "gain_pct": 33.35599524573598,
+     "p_value": 2.0441151016328363e-08
+    },
+    "average_change": {
+     "mae": 2.3851419610739395,
+     "gain_pct": 19.65458214601866,
+     "p_value": 1.3534607915013566e-07
+    },
+    "rolling_mean": {
+     "mae": 1.9469490196078434,
+     "gain_pct": 1.5715226369155122,
+     "p_value": 0.7835213270743436
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 46.2194324130393
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "name": "Distillate fuel oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 3.1279333607884063,
+    "rmse": 3.9618118306686823,
+    "bias": 0.19822114947291225,
+    "direction": 0.6843575418994413,
+    "cover80": 0.8294314381270903,
+    "width80": 10.18947826413407,
+    "cover95": 0.9364548494983278,
+    "width95": 15.40740679541503,
+    "rule_mae": 3.2753547487034953
+   },
+   "test": {
+    "n": 251,
+    "mae": 2.2323135408502344,
+    "rmse": 2.804295174394763,
+    "bias": -0.06811200764019752,
+    "direction": 0.6374501992031872,
+    "cover80": 0.896414342629482,
+    "width80": 9.489306661798755,
+    "cover95": 0.9920318725099602,
+    "width95": 17.276846427824292,
+    "rule_mae": 2.9492039801255623
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.514972111553785,
+     "gain_pct": 11.23903399982119,
+     "p_value": 0.11850756275593519
+    },
+    "seasonal_naive": {
+     "mae": 3.31421913172704,
+     "gain_pct": 32.64435898398258,
+     "p_value": 2.110583953879663e-05
+    },
+    "average_change": {
+     "mae": 2.9492039801255623,
+     "gain_pct": 24.30793000777133,
+     "p_value": 9.647450782201859e-06
+    },
+    "rolling_mean": {
+     "mae": 2.4121982071713144,
+     "gain_pct": 7.457292099226931,
+     "p_value": 0.4197397113767227
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 44.12330335866547
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P3",
+   "name": "Distillate fuel oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 3.726119078149029,
+    "rmse": 4.740898380704743,
+    "bias": 0.2629355173074783,
+    "direction": 0.6807909604519774,
+    "cover80": 0.8281786941580757,
+    "width80": 12.322219732332536,
+    "cover95": 0.9450171821305842,
+    "width95": 19.98791791330624,
+    "rule_mae": 3.8827265470242276
+   },
+   "test": {
+    "n": 247,
+    "mae": 2.686156993989908,
+    "rmse": 3.371608926239751,
+    "bias": -0.18593972997589506,
+    "direction": 0.659919028340081,
+    "cover80": 0.8785425101214575,
+    "width80": 12.195144224582204,
+    "cover95": 0.9878542510121457,
+    "width95": 20.32297281837064,
+    "rule_mae": 3.4465554647512215
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.8033481781376524,
+     "gain_pct": 4.180400603167234,
+     "p_value": 0.720484235684947
+    },
+    "seasonal_naive": {
+     "mae": 3.6124291510430893,
+     "gain_pct": 25.641254632930867,
+     "p_value": 0.0074276645678914505
+    },
+    "average_change": {
+     "mae": 3.4465554647512215,
+     "gain_pct": 22.062563000598633,
+     "p_value": 3.8074311960390425e-06
+    },
+    "rolling_mean": {
+     "mae": 2.804798582995951,
+     "gain_pct": 4.229950404471305,
+     "p_value": 0.7150542412459058
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 42.272360639160276
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "name": "Distillate fuel oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.1380383019235124,
+    "rmse": 0.17176454415665626,
+    "bias": 0.0027211812464181364,
+    "direction": 0.6082191780821918,
+    "cover80": 0.7859424920127795,
+    "width80": 0.43768397082057225,
+    "cover95": 0.952076677316294,
+    "width95": 0.7185580638107766,
+    "rule_mae": 0.15141369863013696
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.13518000815685838,
+    "rmse": 0.1741407251890774,
+    "bias": 0.008627667676456367,
+    "direction": 0.6274509803921569,
+    "cover80": 0.7734375,
+    "width80": 0.43465022844357626,
+    "cover95": 0.9375,
+    "width95": 0.7056489785097428,
+    "rule_mae": 0.14915234375000003
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.14915234375000003,
+     "gain_pct": 9.36782838395166,
+     "p_value": 3.1266747791331504e-05
+    },
+    "seasonal_naive": {
+     "mae": 0.1921367183615264,
+     "gain_pct": 29.643844596896727,
+     "p_value": 1.6830197231450353e-11
+    },
+    "average_change": {
+     "mae": 0.15055468776601866,
+     "gain_pct": 10.212023177288575,
+     "p_value": 0.0004086352217117133
+    },
+    "rolling_mean": {
+     "mae": 0.19463476562499998,
+     "gain_pct": 30.546833335362212,
+     "p_value": 4.3441802474700426e-11
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3.753023470932092
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "name": "Distillate fuel oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.23098767027674627,
+    "rmse": 0.28851264029033663,
+    "bias": 0.017981655775059113,
+    "direction": 0.6602209944751382,
+    "cover80": 0.7719869706840391,
+    "width80": 0.7319291332892348,
+    "cover95": 0.9446254071661238,
+    "width95": 1.1820239653244409,
+    "rule_mae": 0.27939778987041086
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.22101355342909354,
+    "rmse": 0.28171251037252365,
+    "bias": 0.03676460291869128,
+    "direction": 0.7137254901960784,
+    "cover80": 0.788235294117647,
+    "width80": 0.7306750233918217,
+    "cover95": 0.9529411764705882,
+    "width95": 1.1600894536156487,
+    "rule_mae": 0.2604196086251923
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.27989803921568623,
+     "gain_pct": 21.037834331242667,
+     "p_value": 1.3908200643940406e-05
+    },
+    "seasonal_naive": {
+     "mae": 0.34970980353148795,
+     "gain_pct": 36.80086997927313,
+     "p_value": 1.8387992698790506e-12
+    },
+    "average_change": {
+     "mae": 0.2604196086251923,
+     "gain_pct": 15.13175425004718,
+     "p_value": 0.0009690149620956392
+    },
+    "rolling_mean": {
+     "mae": 0.2987421568627451,
+     "gain_pct": 26.018625643572424,
+     "p_value": 8.194729362087385e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3.9071946587082342
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "name": "Distillate fuel oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 0.25221749505544977,
+    "rmse": 0.31945543943860655,
+    "bias": 0.035750200757101114,
+    "direction": 0.7374301675977654,
+    "cover80": 0.7993311036789298,
+    "width80": 0.8361403108131205,
+    "cover95": 0.9431438127090301,
+    "width95": 1.4133050692928593,
+    "rule_mae": 0.3343072629995216
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.2790553928185064,
+    "rmse": 0.339894055727741,
+    "bias": 0.04847440376199844,
+    "direction": 0.7211155378486056,
+    "cover80": 0.7370517928286853,
+    "width80": 0.8122789557353132,
+    "cover95": 0.9362549800796812,
+    "width95": 1.3011573194620356,
+    "rule_mae": 0.3309290842773232
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.37009163346613544,
+     "gain_pct": 24.598297398679016,
+     "p_value": 0.0005410818217661693
+    },
+    "seasonal_naive": {
+     "mae": 0.45645019984660845,
+     "gain_pct": 38.86400029788927,
+     "p_value": 9.357003783395895e-08
+    },
+    "average_change": {
+     "mae": 0.3309290842773232,
+     "gain_pct": 15.675168464596467,
+     "p_value": 0.009929578881766125
+    },
+    "rolling_mean": {
+     "mae": 0.37429880478087657,
+     "gain_pct": 25.445823162093173,
+     "p_value": 0.00100905602736407
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 3.9924002719777754
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P4",
+   "name": "Distillate fuel oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 0.2601418469618953,
+    "rmse": 0.32108302992590554,
+    "bias": 0.05017913969869923,
+    "direction": 0.711864406779661,
+    "cover80": 0.8144329896907216,
+    "width80": 0.8498765099930052,
+    "cover95": 0.9656357388316151,
+    "width95": 1.4595817606942152,
+    "rule_mae": 0.3330757060884065
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.2715786541278462,
+    "rmse": 0.3427217193543576,
+    "bias": 0.0413715492986515,
+    "direction": 0.7854251012145749,
+    "cover80": 0.7530364372469636,
+    "width80": 0.7855928371475027,
+    "cover95": 0.9230769230769231,
+    "width95": 1.23564163878896,
+    "rule_mae": 0.3497101224675421
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.4218461538461538,
+     "gain_pct": 35.62139854737416,
+     "p_value": 0.00013181849156244794
+    },
+    "seasonal_naive": {
+     "mae": 0.45484615520299354,
+     "gain_pct": 40.29219527938117,
+     "p_value": 1.442121328036771e-07
+    },
+    "average_change": {
+     "mae": 0.3497101224675421,
+     "gain_pct": 22.341780612011753,
+     "p_value": 0.00149838542855563
+    },
+    "rolling_mean": {
+     "mae": 0.4195,
+     "gain_pct": 35.261345857486006,
+     "p_value": 0.00014942327980198882
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 3.8841046137937454
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "name": "Distillate fuel oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.3638321400471685,
+    "rmse": 0.459296252009245,
+    "bias": 0.015949614416420243,
+    "direction": 0.6383561643835617,
+    "cover80": 0.7955271565495208,
+    "width80": 1.1501295979554422,
+    "cover95": 0.939297124600639,
+    "width95": 1.7295332611476737,
+    "rule_mae": 0.3895353426168006
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.33066394198382193,
+    "rmse": 0.42247932491203916,
+    "bias": 0.009559739681732259,
+    "direction": 0.60546875,
+    "cover80": 0.7734375,
+    "width80": 1.029233533613405,
+    "cover95": 0.9296875,
+    "width95": 1.7018074785634907,
+    "rule_mae": 0.37188359372729385
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.34382421874999997,
+     "gain_pct": 3.827617732695865,
+     "p_value": 0.09670581787436977
+    },
+    "seasonal_naive": {
+     "mae": 0.5101484371892396,
+     "gain_pct": 35.18279820562067,
+     "p_value": 6.689546057436512e-16
+    },
+    "average_change": {
+     "mae": 0.37188359372729385,
+     "gain_pct": 11.084019956443337,
+     "p_value": 0.00046762874723769125
+    },
+    "rolling_mean": {
+     "mae": 0.44030566406249994,
+     "gain_pct": 24.90127450713755,
+     "p_value": 2.5735045098451056e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 12.034318395394429
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "name": "Distillate fuel oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.6563551176536289,
+    "rmse": 0.8227546217496806,
+    "bias": 0.07119195789577128,
+    "direction": 0.7596685082872928,
+    "cover80": 0.7915309446254072,
+    "width80": 2.0673921883472572,
+    "cover95": 0.9413680781758957,
+    "width95": 3.3245571730909784,
+    "rule_mae": 0.7504331479200983
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.5625037390559673,
+    "rmse": 0.6843722272798847,
+    "bias": 0.07959131856018958,
+    "direction": 0.6941176470588235,
+    "cover80": 0.788235294117647,
+    "width80": 1.7975389258007521,
+    "cover95": 0.9529411764705882,
+    "width95": 2.5795543984512492,
+    "rule_mae": 0.6759984324221013
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.6576313725490196,
+     "gain_pct": 14.465190905405223,
+     "p_value": 0.0008928764773470262
+    },
+    "seasonal_naive": {
+     "mae": 0.9043411743444769,
+     "gain_pct": 37.7996098138841,
+     "p_value": 1.3863047050496162e-10
+    },
+    "average_change": {
+     "mae": 0.6759984324221013,
+     "gain_pct": 16.789194755893554,
+     "p_value": 0.0008122818236327621
+    },
+    "rolling_mean": {
+     "mae": 0.7074509803921568,
+     "gain_pct": 20.48866216226626,
+     "p_value": 3.5805706941475047e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 12.151908212660576
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "name": "Distillate fuel oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 0.7374891320952747,
+    "rmse": 0.9374936244219116,
+    "bias": 0.12063733519460153,
+    "direction": 0.7905027932960894,
+    "cover80": 0.8060200668896321,
+    "width80": 2.5270612002685144,
+    "cover95": 0.9565217391304348,
+    "width95": 3.837797039978724,
+    "rule_mae": 0.9205776512180892
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.6809149693945168,
+    "rmse": 0.8259930638761277,
+    "bias": 0.18654698492252597,
+    "direction": 0.6892430278884463,
+    "cover80": 0.7529880478087649,
+    "width80": 2.095362948714534,
+    "cover95": 0.9282868525896414,
+    "width95": 3.116345889106703,
+    "rule_mae": 0.9431992039981829
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.8472111553784861,
+     "gain_pct": 19.628658679509194,
+     "p_value": 0.0002643990606461928
+    },
+    "seasonal_naive": {
+     "mae": 1.1088486058921896,
+     "gain_pct": 38.59261167157744,
+     "p_value": 9.858617720303909e-07
+    },
+    "average_change": {
+     "mae": 0.9431992039981829,
+     "gain_pct": 27.807936382034036,
+     "p_value": 2.104670885871601e-05
+    },
+    "rolling_mean": {
+     "mae": 0.8060876494023904,
+     "gain_pct": 15.528420526064746,
+     "p_value": 0.0063965168774341484
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 11.59208905554353
+  },
+  {
+   "key": "W.stocks_end.DISTILLATE.P5",
+   "name": "Distillate fuel oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 0.7151214372974328,
+    "rmse": 0.9330963720591111,
+    "bias": 0.11352562335662708,
+    "direction": 0.8305084745762712,
+    "cover80": 0.8075601374570447,
+    "width80": 2.5363948248393284,
+    "cover95": 0.9587628865979382,
+    "width95": 4.147156496110891,
+    "rule_mae": 1.0148661038883346
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.721306076935184,
+    "rmse": 0.8876010228398552,
+    "bias": 0.18302005699460117,
+    "direction": 0.6720647773279352,
+    "cover80": 0.728744939271255,
+    "width80": 2.0089332672451117,
+    "cover95": 0.9190283400809717,
+    "width95": 3.135368533820427,
+    "rule_mae": 0.9802291466275967
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.8626315789473684,
+     "gain_pct": 16.383066127098868,
+     "p_value": 0.007411630434135658
+    },
+    "seasonal_naive": {
+     "mae": 1.1210040493623368,
+     "gain_pct": 35.655354916381775,
+     "p_value": 0.0002455977396050558
+    },
+    "average_change": {
+     "mae": 0.9802291466275967,
+     "gain_pct": 26.414545066652806,
+     "p_value": 4.938065119162538e-05
+    },
+    "rolling_mean": {
+     "mae": 0.8501761133603238,
+     "gain_pct": 15.158040128389471,
+     "p_value": 0.007588786125513262
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 11.689465221367355
+  },
+  {
+   "key": "W.stocks_end.JET.US",
+   "name": "Kerosene-type jet fuel closing stocks, United States",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.7353078489816021,
+    "rmse": 0.9160062418570368,
+    "bias": 0.03226545190453042,
+    "direction": 0.5808219178082191,
+    "cover80": 0.7891373801916933,
+    "width80": 2.436792276215933,
+    "cover95": 0.952076677316294,
+    "width95": 3.850237109376554,
+    "rule_mae": 0.7667506849315069
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.7358992921282336,
+    "rmse": 0.9159897821719566,
+    "bias": -0.046669885652220355,
+    "direction": 0.59765625,
+    "cover80": 0.8125,
+    "width80": 2.375427438882806,
+    "cover95": 0.94140625,
+    "width95": 3.6188144597775582,
+    "rule_mae": 0.7733281249999999
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7733281249999999,
+     "gain_pct": 4.839967881908647,
+     "p_value": 0.0009550996668941607
+    },
+    "seasonal_naive": {
+     "mae": 1.075851562204608,
+     "gain_pct": 31.598436254510133,
+     "p_value": 8.895610035959487e-14
+    },
+    "average_change": {
+     "mae": 0.8359203122200135,
+     "gain_pct": 11.965377396578258,
+     "p_value": 2.5723706025777557e-06
+    },
+    "rolling_mean": {
+     "mae": 0.9991572265625,
+     "gain_pct": 26.347998836977727,
+     "p_value": 1.5391056325231158e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 44.81435177038453
+  },
+  {
+   "key": "W.stocks_end.JET.US",
+   "name": "Kerosene-type jet fuel closing stocks, United States",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 1.3464937986668934,
+    "rmse": 1.686975339238514,
+    "bias": -0.0018695109385226244,
+    "direction": 0.6712707182320442,
+    "cover80": 0.8078175895765473,
+    "width80": 4.4940002099037955,
+    "cover95": 0.9609120521172638,
+    "width95": 7.094268188805368,
+    "rule_mae": 1.4918751406289348
+   },
+   "test": {
+    "n": 255,
+    "mae": 1.288529894966399,
+    "rmse": 1.6335621952417965,
+    "bias": -0.22813716134395096,
+    "direction": 0.6392156862745098,
+    "cover80": 0.8156862745098039,
+    "width80": 4.515733168481904,
+    "cover95": 0.9215686274509803,
+    "width95": 6.5459141531319815,
+    "rule_mae": 1.523427453585024
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.4969372549019608,
+     "gain_pct": 13.922250866100006,
+     "p_value": 0.0018579739603284042
+    },
+    "seasonal_naive": {
+     "mae": 1.9850039169930351,
+     "gain_pct": 35.08678325842719,
+     "p_value": 3.764851827898225e-09
+    },
+    "average_change": {
+     "mae": 1.523427453585024,
+     "gain_pct": 15.419018350092717,
+     "p_value": 9.255207747852088e-05
+    },
+    "rolling_mean": {
+     "mae": 1.6864892156862745,
+     "gain_pct": 23.596908715359678,
+     "p_value": 4.220012882702057e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 45.28661748524146
+  },
+  {
+   "key": "W.stocks_end.JET.US",
+   "name": "Kerosene-type jet fuel closing stocks, United States",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.8514509158084433,
+    "rmse": 2.30617193269439,
+    "bias": -0.04371629321088556,
+    "direction": 0.7262569832402235,
+    "cover80": 0.8729096989966555,
+    "width80": 6.475805412823909,
+    "cover95": 0.9431438127090301,
+    "width95": 9.600910056018531,
+    "rule_mae": 2.0844335202186293
+   },
+   "test": {
+    "n": 251,
+    "mae": 1.6927451154871413,
+    "rmse": 2.054114857534254,
+    "bias": -0.420286205141042,
+    "direction": 0.6573705179282868,
+    "cover80": 0.8047808764940239,
+    "width80": 5.724767295677065,
+    "cover95": 0.9482071713147411,
+    "width95": 9.14610996651986,
+    "rule_mae": 1.9806637484052678
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.113286852589641,
+     "gain_pct": 19.899888961461343,
+     "p_value": 0.0034138086407640325
+    },
+    "seasonal_naive": {
+     "mae": 2.6305856612839924,
+     "gain_pct": 35.65139731428057,
+     "p_value": 1.4321908418816566e-06
+    },
+    "average_change": {
+     "mae": 1.9806637484052678,
+     "gain_pct": 14.536472086690344,
+     "p_value": 0.013520132180319068
+    },
+    "rolling_mean": {
+     "mae": 2.1500637450199203,
+     "gain_pct": 21.270003300694786,
+     "p_value": 0.005272250356120138
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 45.15018415112461
+  },
+  {
+   "key": "W.stocks_end.JET.US",
+   "name": "Kerosene-type jet fuel closing stocks, United States",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 2.0526565974833577,
+    "rmse": 2.5801698004849367,
+    "bias": -0.03862756057679748,
+    "direction": 0.731638418079096,
+    "cover80": 0.872852233676976,
+    "width80": 7.648820523341542,
+    "cover95": 0.9518900343642611,
+    "width95": 10.974412129855468,
+    "rule_mae": 2.4298841816760284
+   },
+   "test": {
+    "n": 247,
+    "mae": 1.6007506750630833,
+    "rmse": 2.036206192599254,
+    "bias": -0.5785580496883874,
+    "direction": 0.7651821862348178,
+    "cover80": 0.8623481781376519,
+    "width80": 6.132576571257018,
+    "cover95": 0.9595141700404858,
+    "width95": 10.16297123408052,
+    "rule_mae": 1.9957263112938934
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.3394655870445353,
+     "gain_pct": 31.576224761428364,
+     "p_value": 0.0010395242522434358
+    },
+    "seasonal_naive": {
+     "mae": 2.6054898769923733,
+     "gain_pct": 38.56239131080804,
+     "p_value": 2.2768927684859197e-06
+    },
+    "average_change": {
+     "mae": 1.9957263112938934,
+     "gain_pct": 19.791072252524177,
+     "p_value": 0.0007081488468791041
+    },
+    "rolling_mean": {
+     "mae": 2.327672064777328,
+     "gain_pct": 31.229544776264873,
+     "p_value": 0.001616752976221039
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 44.13049694526301
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "name": "Kerosene-type jet fuel closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.6746359713839075,
+    "rmse": 0.8347981994578114,
+    "bias": 0.00597657917807435,
+    "direction": 0.7287671232876712,
+    "cover80": 0.8817891373801917,
+    "width80": 2.6353545544199193,
+    "cover95": 0.9808306709265175,
+    "width95": 4.120699638694464,
+    "rule_mae": 0.7201732876712329
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.5765378297241233,
+    "rmse": 0.7170123378659864,
+    "bias": -0.032074063024304315,
+    "direction": 0.66015625,
+    "cover80": 0.76171875,
+    "width80": 1.7262418071032042,
+    "cover95": 0.94921875,
+    "width95": 2.88750690890003,
+    "rule_mae": 0.6180468749999999
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.6380234375,
+     "gain_pct": 9.636888578388113,
+     "p_value": 8.586707568744665e-08
+    },
+    "seasonal_naive": {
+     "mae": 0.8729570302604288,
+     "gain_pct": 33.955760737487275,
+     "p_value": 5.515100799838693e-14
+    },
+    "average_change": {
+     "mae": 0.7058750007962471,
+     "gain_pct": 18.322956745348375,
+     "p_value": 1.9579477176172893e-08
+    },
+    "rolling_mean": {
+     "mae": 0.6180468749999999,
+     "gain_pct": 6.716164575037553,
+     "p_value": 0.11381720514455836
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 10.519388461748747
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "name": "Kerosene-type jet fuel closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.8718632907113925,
+    "rmse": 1.076971467211053,
+    "bias": -0.014368552889049606,
+    "direction": 0.6509695290858726,
+    "cover80": 0.8957654723127035,
+    "width80": 3.649376274417649,
+    "cover95": 0.990228013029316,
+    "width95": 5.341685818515278,
+    "rule_mae": 0.9921912983425416
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.7120047660645764,
+    "rmse": 0.9207963934555877,
+    "bias": -0.08953005059260265,
+    "direction": 0.6980392156862745,
+    "cover80": 0.788235294117647,
+    "width80": 2.3182426063437167,
+    "cover95": 0.9333333333333333,
+    "width95": 3.5892604494911176,
+    "rule_mae": 0.8487343137254901
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.8732,
+     "gain_pct": 18.460287899155237,
+     "p_value": 8.260165647491604e-08
+    },
+    "seasonal_naive": {
+     "mae": 1.089301958730452,
+     "gain_pct": 34.6366027933709,
+     "p_value": 4.160271573331876e-11
+    },
+    "average_change": {
+     "mae": 0.9269066677019058,
+     "gain_pct": 23.184847959950382,
+     "p_value": 2.0371548986677773e-09
+    },
+    "rolling_mean": {
+     "mae": 0.8487343137254901,
+     "gain_pct": 16.10981734210133,
+     "p_value": 0.0031731704735753034
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 10.414557636677932
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "name": "Kerosene-type jet fuel closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.0013750563081303,
+    "rmse": 1.2089642478795395,
+    "bias": -0.032510902012930484,
+    "direction": 0.6843575418994413,
+    "cover80": 0.919732441471572,
+    "width80": 4.067874764021491,
+    "cover95": 0.9899665551839465,
+    "width95": 6.284588979807926,
+    "rule_mae": 1.1897569832402235
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.7931563317225845,
+    "rmse": 1.0016586217382335,
+    "bias": -0.14685839105598336,
+    "direction": 0.7330677290836654,
+    "cover80": 0.7689243027888446,
+    "width80": 2.4200373483481785,
+    "cover95": 0.9282868525896414,
+    "width95": 3.965197805857537,
+    "rule_mae": 1.05325
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.0204541832669323,
+     "gain_pct": 22.274184894481518,
+     "p_value": 0.0007489185384895067
+    },
+    "seasonal_naive": {
+     "mae": 1.2323306812423998,
+     "gain_pct": 35.63770311042265,
+     "p_value": 2.2654572528535345e-06
+    },
+    "average_change": {
+     "mae": 0.9947083656818408,
+     "gain_pct": 20.262424738038554,
+     "p_value": 0.00027148755907370015
+    },
+    "rolling_mean": {
+     "mae": 1.05325,
+     "gain_pct": 24.694390531916977,
+     "p_value": 0.0006047620422674739
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 10.512806801513262
+  },
+  {
+   "key": "W.stocks_end.JET.P1",
+   "name": "Kerosene-type jet fuel closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 1.062272948683841,
+    "rmse": 1.2952275694934272,
+    "bias": -0.04087750362014968,
+    "direction": 0.6912181303116147,
+    "cover80": 0.9072164948453608,
+    "width80": 4.47443850789008,
+    "cover95": 0.9862542955326461,
+    "width95": 7.113415406124443,
+    "rule_mae": 1.208627824858757
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.8669746812358465,
+    "rmse": 1.1105229798045517,
+    "bias": -0.19356181829874988,
+    "direction": 0.7773279352226721,
+    "cover80": 0.7692307692307693,
+    "width80": 2.6081554338849298,
+    "cover95": 0.9271255060728745,
+    "width95": 4.110620034890875,
+    "rule_mae": 1.2790111336032388
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.2961943319838058,
+     "gain_pct": 33.113834874670765,
+     "p_value": 6.257905780871656e-06
+    },
+    "seasonal_naive": {
+     "mae": 1.281967611618972,
+     "gain_pct": 32.37156123305166,
+     "p_value": 0.0009537125691040654
+    },
+    "average_change": {
+     "mae": 1.0911085016240307,
+     "gain_pct": 20.54184529353207,
+     "p_value": 0.0002773338867268421
+    },
+    "rolling_mean": {
+     "mae": 1.2790111336032388,
+     "gain_pct": 32.215235781927895,
+     "p_value": 6.606244455085954e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 10.072569493531716
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "name": "Kerosene-type jet fuel closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.24692638215562412,
+    "rmse": 0.3101498871552976,
+    "bias": 0.004645422780729637,
+    "direction": 0.6071428571428571,
+    "cover80": 0.8019169329073482,
+    "width80": 0.8199873926807372,
+    "cover95": 0.9456869009584664,
+    "width95": 1.2821201240908167,
+    "rule_mae": 0.26198904109589044
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.2248886236463588,
+    "rmse": 0.28161247714821175,
+    "bias": -0.0025550504508765615,
+    "direction": 0.63671875,
+    "cover80": 0.80078125,
+    "width80": 0.7319824515879354,
+    "cover95": 0.9609375,
+    "width95": 1.1386127734001557,
+    "rule_mae": 0.24436328125
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.24436328125,
+     "gain_pct": 7.969551523462037,
+     "p_value": 1.1772711774263903e-05
+    },
+    "seasonal_naive": {
+     "mae": 0.28805468723323774,
+     "gain_pct": 21.928497048108575,
+     "p_value": 2.9733251305409755e-05
+    },
+    "average_change": {
+     "mae": 0.25496171844194404,
+     "gain_pct": 11.795141238990748,
+     "p_value": 5.075399259113626e-05
+    },
+    "rolling_mean": {
+     "mae": 0.2925849609375,
+     "gain_pct": 23.137326359573905,
+     "p_value": 2.140056081661052e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 7.592218868312248
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "name": "Kerosene-type jet fuel closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.34975149750643714,
+    "rmse": 0.4514098873803444,
+    "bias": 0.000629746862470472,
+    "direction": 0.6850828729281768,
+    "cover80": 0.8045602605863192,
+    "width80": 1.1896053008713292,
+    "cover95": 0.9674267100977199,
+    "width95": 1.942606024038082,
+    "rule_mae": 0.4155828729281768
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.32943144891516346,
+    "rmse": 0.4111008946884935,
+    "bias": -0.015180987599883466,
+    "direction": 0.7450980392156863,
+    "cover80": 0.8156862745098039,
+    "width80": 1.107957896305695,
+    "cover95": 0.9607843137254902,
+    "width95": 1.69803131869804,
+    "rule_mae": 0.42272156862745097
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.42272156862745097,
+     "gain_pct": 22.06892825818999,
+     "p_value": 8.732743036274938e-11
+    },
+    "seasonal_naive": {
+     "mae": 0.4878117654619431,
+     "gain_pct": 32.46750647697032,
+     "p_value": 1.5758329640749056e-07
+    },
+    "average_change": {
+     "mae": 0.3902839208857053,
+     "gain_pct": 15.591847041108952,
+     "p_value": 0.00017406076619450096
+    },
+    "rolling_mean": {
+     "mae": 0.449878431372549,
+     "gain_pct": 26.773228956522733,
+     "p_value": 2.5835773035569143e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 7.776162051140656
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "name": "Kerosene-type jet fuel closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 0.43170974814743684,
+    "rmse": 0.5388898461054865,
+    "bias": -0.024884338995714794,
+    "direction": 0.742296918767507,
+    "cover80": 0.8160535117056856,
+    "width80": 1.4842958484087005,
+    "cover95": 0.9464882943143813,
+    "width95": 2.0641101473368373,
+    "rule_mae": 0.5445005584793832
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.36320124536082193,
+    "rmse": 0.4479701511973081,
+    "bias": -0.017380093284921416,
+    "direction": 0.796,
+    "cover80": 0.8446215139442231,
+    "width80": 1.3227257893270052,
+    "cover95": 0.9800796812749004,
+    "width95": 1.9357986054032257,
+    "rule_mae": 0.46659282806873736
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.5271314741035856,
+     "gain_pct": 31.098546908346826,
+     "p_value": 5.74840764549622e-14
+    },
+    "seasonal_naive": {
+     "mae": 0.5906932275905733,
+     "gain_pct": 38.512712115845126,
+     "p_value": 4.982840316463292e-08
+    },
+    "average_change": {
+     "mae": 0.46659282806873736,
+     "gain_pct": 22.15884524754933,
+     "p_value": 0.00014049441029560214
+    },
+    "rolling_mean": {
+     "mae": 0.516148406374502,
+     "gain_pct": 29.632400124607983,
+     "p_value": 3.6646605357107754e-11
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 7.8892020986024205
+  },
+  {
+   "key": "W.stocks_end.JET.P2",
+   "name": "Kerosene-type jet fuel closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 0.4487989070697222,
+    "rmse": 0.5847074665963027,
+    "bias": -0.04879796846089536,
+    "direction": 0.7138810198300283,
+    "cover80": 0.8041237113402062,
+    "width80": 1.5002379159655526,
+    "cover95": 0.9415807560137457,
+    "width95": 2.4380877559443976,
+    "rule_mae": 0.5783248587570622
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.3502333202857748,
+    "rmse": 0.43396856255343036,
+    "bias": -0.027125779263714015,
+    "direction": 0.7967479674796748,
+    "cover80": 0.8785425101214575,
+    "width80": 1.3841337231328714,
+    "cover95": 0.9959514170040485,
+    "width95": 2.2722722660013916,
+    "rule_mae": 0.5031417004048582
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.531668016194332,
+     "gain_pct": 34.12556151247592,
+     "p_value": 2.0252898544762626e-07
+    },
+    "seasonal_naive": {
+     "mae": 0.6125344146012901,
+     "gain_pct": 42.82226240075864,
+     "p_value": 4.494866392294604e-08
+    },
+    "average_change": {
+     "mae": 0.5023983801469538,
+     "gain_pct": 30.28772899639327,
+     "p_value": 8.936242743673533e-09
+    },
+    "rolling_mean": {
+     "mae": 0.5031417004048582,
+     "gain_pct": 30.390718955722427,
+     "p_value": 2.007128877973032e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 7.6141088046777865
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "name": "Kerosene-type jet fuel closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.7030633269156725,
+    "rmse": 0.8708323817907758,
+    "bias": -0.0005963094745097206,
+    "direction": 0.6657534246575343,
+    "cover80": 0.9009584664536742,
+    "width80": 2.8284588638389088,
+    "cover95": 0.9840255591054313,
+    "width95": 4.6995390174741125,
+    "rule_mae": 0.7761205479452055
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.6625098832164323,
+    "rmse": 0.8226168308015688,
+    "bias": 0.0075802394278768614,
+    "direction": 0.69921875,
+    "cover80": 0.7265625,
+    "width80": 1.995040623073691,
+    "cover95": 0.9296875,
+    "width95": 2.7801732814904048,
+    "rule_mae": 0.7343593750000001
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7343593750000001,
+     "gain_pct": 9.783968752842275,
+     "p_value": 1.94435954952648e-09
+    },
+    "seasonal_naive": {
+     "mae": 1.0299296848623067,
+     "gain_pct": 35.674260781695544,
+     "p_value": 2.5873773817314236e-16
+    },
+    "average_change": {
+     "mae": 0.794106249845772,
+     "gain_pct": 16.571632153115257,
+     "p_value": 9.114003629461595e-09
+    },
+    "rolling_mean": {
+     "mae": 0.6774003906250001,
+     "gain_pct": 2.198184059921948,
+     "p_value": 0.6097084257127021
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 15.021403883066656
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "name": "Kerosene-type jet fuel closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.9807042011754932,
+    "rmse": 1.2373745697537182,
+    "bias": -0.06429133843706615,
+    "direction": 0.6685082872928176,
+    "cover80": 0.8664495114006515,
+    "width80": 3.81116371041897,
+    "cover95": 0.9837133550488599,
+    "width95": 6.282796379334571,
+    "rule_mae": 1.0734537292817679
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.8118856682683234,
+    "rmse": 1.0208433958937841,
+    "bias": -0.0796304314352411,
+    "direction": 0.6705882352941176,
+    "cover80": 0.8235294117647058,
+    "width80": 2.683714162311961,
+    "cover95": 0.9607843137254902,
+    "width95": 3.8558262100690155,
+    "rule_mae": 0.8534774509803922
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.9267254901960784,
+     "gain_pct": 12.391999911803108,
+     "p_value": 6.483165821243893e-05
+    },
+    "seasonal_naive": {
+     "mae": 1.3188313710171806,
+     "gain_pct": 38.439008495670144,
+     "p_value": 4.863676036369607e-16
+    },
+    "average_change": {
+     "mae": 1.0678337268826512,
+     "gain_pct": 23.96890566113904,
+     "p_value": 2.4756541828143273e-11
+    },
+    "rolling_mean": {
+     "mae": 0.8534774509803922,
+     "gain_pct": 4.873214009847848,
+     "p_value": 0.30489811855025967
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 14.79604439940915
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "name": "Kerosene-type jet fuel closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.1224761058849795,
+    "rmse": 1.4566550117454555,
+    "bias": -0.12221146237498523,
+    "direction": 0.6452513966480447,
+    "cover80": 0.8729096989966555,
+    "width80": 4.172302933698686,
+    "cover95": 0.9765886287625418,
+    "width95": 7.915791722152093,
+    "rule_mae": 1.3044217877094975
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.8701912476889156,
+    "rmse": 1.0571528724608685,
+    "bias": -0.1503652454790734,
+    "direction": 0.6892430278884463,
+    "cover80": 0.8207171314741036,
+    "width80": 2.9163382158547546,
+    "cover95": 0.9760956175298805,
+    "width95": 4.789395810502617,
+    "rule_mae": 0.9709671314741037
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.044398406374502,
+     "gain_pct": 16.68014405444419,
+     "p_value": 0.0007746607799365635
+    },
+    "seasonal_naive": {
+     "mae": 1.5173545828293942,
+     "gain_pct": 42.650764855088795,
+     "p_value": 1.2323771694491396e-11
+    },
+    "average_change": {
+     "mae": 1.191792032604812,
+     "gain_pct": 26.984639611409143,
+     "p_value": 3.7740905017548005e-06
+    },
+    "rolling_mean": {
+     "mae": 0.9709671314741037,
+     "gain_pct": 10.37891814444759,
+     "p_value": 0.10673120002780259
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 14.50499510715787
+  },
+  {
+   "key": "W.stocks_end.JET.P3",
+   "name": "Kerosene-type jet fuel closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 1.2140341583648782,
+    "rmse": 1.553556539051746,
+    "bias": -0.08364117238583997,
+    "direction": 0.6807909604519774,
+    "cover80": 0.8694158075601375,
+    "width80": 4.637168664651756,
+    "cover95": 0.9690721649484536,
+    "width95": 8.217650159946333,
+    "rule_mae": 1.4246850282485877
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.8672413341198805,
+    "rmse": 1.0878944177345655,
+    "bias": -0.22246443031500693,
+    "direction": 0.7125506072874493,
+    "cover80": 0.8582995951417004,
+    "width80": 3.3241425866464707,
+    "cover95": 0.97165991902834,
+    "width95": 4.702935231382454,
+    "rule_mae": 1.0462327935222673
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.1371052631578948,
+     "gain_pct": 23.732537152151224,
+     "p_value": 0.0022931917237867363
+    },
+    "seasonal_naive": {
+     "mae": 1.5572267182839261,
+     "gain_pct": 44.30860169959156,
+     "p_value": 6.972820647612813e-09
+    },
+    "average_change": {
+     "mae": 1.255926314796182,
+     "gain_pct": 30.948072040307505,
+     "p_value": 2.2109305595760925e-07
+    },
+    "rolling_mean": {
+     "mae": 1.0462327935222673,
+     "gain_pct": 17.10818667801367,
+     "p_value": 0.049387409752038106
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 14.492920907480464
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "name": "Kerosene-type jet fuel closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.047403574100665646,
+    "rmse": 0.06033380719987677,
+    "bias": 4.258166315596057e-06,
+    "direction": 0.6565096952908587,
+    "cover80": 0.7795527156549521,
+    "width80": 0.14987126849938212,
+    "cover95": 0.939297124600639,
+    "width95": 0.2360902195565954,
+    "rule_mae": 0.05103013698630137
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.04547585018446989,
+    "rmse": 0.0581253196453338,
+    "bias": 0.00012342446156330235,
+    "direction": 0.5511811023622047,
+    "cover80": 0.828125,
+    "width80": 0.14133368269286262,
+    "cover95": 0.9453125,
+    "width95": 0.223510168509913,
+    "rule_mae": 0.04601953125
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.04601953125,
+     "gain_pct": 1.1814137405628422,
+     "p_value": 0.5766937588895703
+    },
+    "seasonal_naive": {
+     "mae": 0.06012109365029837,
+     "gain_pct": 24.359575943535418,
+     "p_value": 2.3412040627886746e-07
+    },
+    "average_change": {
+     "mae": 0.050533593673764685,
+     "gain_pct": 10.008675658308864,
+     "p_value": 0.0009006708041287152
+    },
+    "rolling_mean": {
+     "mae": 0.059647460937499994,
+     "gain_pct": 23.7589505576431,
+     "p_value": 4.977500009076932e-10
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 0.8528026345165062
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "name": "Kerosene-type jet fuel closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.07405188083582212,
+    "rmse": 0.0920670159716674,
+    "bias": -0.00040449051943901375,
+    "direction": 0.7142857142857143,
+    "cover80": 0.7361563517915309,
+    "width80": 0.21899875384889805,
+    "cover95": 0.9087947882736156,
+    "width95": 0.33250574316415443,
+    "rule_mae": 0.08733701652713952
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.07342411484031605,
+    "rmse": 0.08960418163669465,
+    "bias": 0.0038249813404251758,
+    "direction": 0.6442687747035574,
+    "cover80": 0.803921568627451,
+    "width80": 0.23361540059109964,
+    "cover95": 0.9647058823529412,
+    "width95": 0.37181090090664765,
+    "rule_mae": 0.08453254903426902
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.0828470588235294,
+     "gain_pct": 11.373902848241046,
+     "p_value": 0.0013354631718750596
+    },
+    "seasonal_naive": {
+     "mae": 0.10410588230627738,
+     "gain_pct": 29.471694381011236,
+     "p_value": 1.87265699744521e-06
+    },
+    "average_change": {
+     "mae": 0.08453254903426902,
+     "gain_pct": 13.14101410741757,
+     "p_value": 0.0026668498224654796
+    },
+    "rolling_mean": {
+     "mae": 0.08560392156862745,
+     "gain_pct": 14.228094350265275,
+     "p_value": 0.0002598503426373146
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 0.8304258396456209
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "name": "Kerosene-type jet fuel closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 0.07999774820814272,
+    "rmse": 0.09933107108162016,
+    "bias": -0.004162541475492779,
+    "direction": 0.7219101123595506,
+    "cover80": 0.7157190635451505,
+    "width80": 0.22640008477511417,
+    "cover95": 0.8996655518394648,
+    "width95": 0.35776336125593733,
+    "rule_mae": 0.09821396641772244
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.08067679655484965,
+    "rmse": 0.100122893836815,
+    "bias": 0.004387381112728176,
+    "direction": 0.6693227091633466,
+    "cover80": 0.8087649402390438,
+    "width80": 0.27710024948335554,
+    "cover95": 0.9561752988047809,
+    "width95": 0.40112065335383584,
+    "rule_mae": 0.10594581672784237
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.09896812749003984,
+     "gain_pct": 18.482042046345715,
+     "p_value": 9.036286154561175e-06
+    },
+    "seasonal_naive": {
+     "mae": 0.13887250956787806,
+     "gain_pct": 41.9058553734737,
+     "p_value": 4.526599393743015e-09
+    },
+    "average_change": {
+     "mae": 0.10594581672784237,
+     "gain_pct": 23.85088996756214,
+     "p_value": 2.432261555419377e-05
+    },
+    "rolling_mean": {
+     "mae": 0.09258266932270917,
+     "gain_pct": 12.85972078247174,
+     "p_value": 0.006574017492684035
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 0.8392690954251032
+  },
+  {
+   "key": "W.stocks_end.JET.P4",
+   "name": "Kerosene-type jet fuel closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 0.07894107174821621,
+    "rmse": 0.10079482366939604,
+    "bias": -0.0025918392204093018,
+    "direction": 0.78,
+    "cover80": 0.738831615120275,
+    "width80": 0.23685276906180888,
+    "cover95": 0.8969072164948454,
+    "width95": 0.3641635369396748,
+    "rule_mae": 0.09947033898305087
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.08481525068765372,
+    "rmse": 0.10088551731603224,
+    "bias": 0.0060675742845222565,
+    "direction": 0.6707317073170732,
+    "cover80": 0.805668016194332,
+    "width80": 0.2781239078036296,
+    "cover95": 0.97165991902834,
+    "width95": 0.38965260288076214,
+    "rule_mae": 0.09556275303643724
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.1018259109311741,
+     "gain_pct": 16.70563031350457,
+     "p_value": 0.004291928096841714
+    },
+    "seasonal_naive": {
+     "mae": 0.14985425147437512,
+     "gain_pct": 43.40150522712596,
+     "p_value": 6.755775032728788e-11
+    },
+    "average_change": {
+     "mae": 0.11627368427763851,
+     "gain_pct": 27.055505968889992,
+     "p_value": 8.63396249029861e-05
+    },
+    "rolling_mean": {
+     "mae": 0.09556275303643724,
+     "gain_pct": 11.246539061809568,
+     "p_value": 0.0953504100655514
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 0.7782412766543692
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "name": "Kerosene-type jet fuel closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.3279680064368095,
+    "rmse": 0.4245353224731749,
+    "bias": 0.005602618454846532,
+    "direction": 0.5945205479452055,
+    "cover80": 0.8115015974440895,
+    "width80": 1.121884959232563,
+    "cover95": 0.9456869009584664,
+    "width95": 1.71870373911358,
+    "rule_mae": 0.3476602739726027
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.3588982988551295,
+    "rmse": 0.45930484611423605,
+    "bias": -0.028077129363442997,
+    "direction": 0.625,
+    "cover80": 0.79296875,
+    "width80": 1.3034079964452738,
+    "cover95": 0.953125,
+    "width95": 2.034888419196241,
+    "rule_mae": 0.37680859375000003
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.37680859375000003,
+     "gain_pct": 4.753154570236095,
+     "p_value": 0.004131085612060569
+    },
+    "seasonal_naive": {
+     "mae": 0.5776679696916627,
+     "gain_pct": 37.871179001547226,
+     "p_value": 8.162970767517232e-18
+    },
+    "average_change": {
+     "mae": 0.4197046873149509,
+     "gain_pct": 14.487898347961892,
+     "p_value": 2.7030754570819206e-08
+    },
+    "rolling_mean": {
+     "mae": 0.4220771484375,
+     "gain_pct": 14.968554875869057,
+     "p_value": 0.0015187148836912046
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 10.890620951984992
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "name": "Kerosene-type jet fuel closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.5394195552722025,
+    "rmse": 0.6664483913955089,
+    "bias": 0.01029034512996467,
+    "direction": 0.7044198895027625,
+    "cover80": 0.8143322475570033,
+    "width80": 1.8198719264943732,
+    "cover95": 0.9511400651465798,
+    "width95": 2.625244248887453,
+    "rule_mae": 0.6467624309392266
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.5380829202384867,
+    "rmse": 0.6807416653569716,
+    "bias": -0.11572717728913756,
+    "direction": 0.6784313725490196,
+    "cover80": 0.8392156862745098,
+    "width80": 1.9751680864458827,
+    "cover95": 0.9607843137254902,
+    "width95": 2.900439989308328,
+    "rule_mae": 0.6028549019607844
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.6028549019607844,
+     "gain_pct": 10.744207521847626,
+     "p_value": 0.014055489767910137
+    },
+    "seasonal_naive": {
+     "mae": 0.8633254899046805,
+     "gain_pct": 37.67322678056265,
+     "p_value": 1.445742054523127e-08
+    },
+    "average_change": {
+     "mae": 0.6484454907852031,
+     "gain_pct": 17.019560181238713,
+     "p_value": 4.53999336581612e-05
+    },
+    "rolling_mean": {
+     "mae": 0.6522,
+     "gain_pct": 17.497252340005108,
+     "p_value": 0.00033021920442121637
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 11.373447299826825
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "name": "Kerosene-type jet fuel closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 0.6232324966723894,
+    "rmse": 0.7574403903172776,
+    "bias": 0.00435988945763012,
+    "direction": 0.7681564245810056,
+    "cover80": 0.7993311036789298,
+    "width80": 1.910448250437802,
+    "cover95": 0.9364548494983278,
+    "width95": 2.861428433155907,
+    "rule_mae": 0.8427297486033518
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.6549246057921717,
+    "rmse": 0.830865822603225,
+    "bias": -0.20987457085732675,
+    "direction": 0.6932270916334662,
+    "cover80": 0.796812749003984,
+    "width80": 2.4295382303742343,
+    "cover95": 0.9641434262948207,
+    "width95": 3.6917019906553166,
+    "rule_mae": 0.7500308764940239
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7735378486055777,
+     "gain_pct": 15.33386414475062,
+     "p_value": 0.016438029721427258
+    },
+    "seasonal_naive": {
+     "mae": 1.1025697207313285,
+     "gain_pct": 40.600164009785814,
+     "p_value": 8.672257684460522e-06
+    },
+    "average_change": {
+     "mae": 0.8663888448837361,
+     "gain_pct": 24.407544065268016,
+     "p_value": 4.447213460799103e-06
+    },
+    "rolling_mean": {
+     "mae": 0.7500308764940239,
+     "gain_pct": 12.680314062058484,
+     "p_value": 0.07132347012813463
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 11.285724112841713
+  },
+  {
+   "key": "W.stocks_end.JET.P5",
+   "name": "Kerosene-type jet fuel closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "JET",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 0.5960653894258677,
+    "rmse": 0.7420847172702474,
+    "bias": -0.009644008061633345,
+    "direction": 0.7966101694915254,
+    "cover80": 0.8109965635738832,
+    "width80": 2.093096823980977,
+    "cover95": 0.9553264604810997,
+    "width95": 2.9366858444459547,
+    "rule_mae": 0.8433276836158192
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.689626054782715,
+    "rmse": 0.8513091884231249,
+    "bias": -0.2126678363991265,
+    "direction": 0.6761133603238867,
+    "cover80": 0.805668016194332,
+    "width80": 2.4361324050111213,
+    "cover95": 0.9433198380566802,
+    "width95": 3.4356882175654158,
+    "rule_mae": 0.717078947368421
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.779927125506073,
+     "gain_pct": 11.578142081513597,
+     "p_value": 0.21419647148569448
+    },
+    "seasonal_naive": {
+     "mae": 1.0633765215513737,
+     "gain_pct": 35.14751917066867,
+     "p_value": 0.0020694155292734226
+    },
+    "average_change": {
+     "mae": 0.8545635619447862,
+     "gain_pct": 19.30078867237355,
+     "p_value": 0.011694369535270538
+    },
+    "rolling_mean": {
+     "mae": 0.717078947368421,
+     "gain_pct": 3.828433770989137,
+     "p_value": 0.712307461894231
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 11.17845980616931
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.US",
+   "name": "Commercial crude oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 3.957381329274096,
+    "rmse": 4.991173781830887,
+    "bias": -0.06302808671149743,
+    "direction": 0.6794520547945205,
+    "cover80": 0.8434504792332268,
+    "width80": 13.26499254001109,
+    "cover95": 0.9584664536741214,
+    "width95": 21.45554654858884,
+    "rule_mae": 4.079152880399449
+   },
+   "test": {
+    "n": 256,
+    "mae": 3.974845184932355,
+    "rmse": 5.090579843744204,
+    "bias": 0.28353893434613653,
+    "direction": 0.578125,
+    "cover80": 0.8125,
+    "width80": 12.396525485893815,
+    "cover95": 0.94921875,
+    "width95": 21.132923287955208,
+    "rule_mae": 4.405246082398067
+   },
+   "against": {
+    "last_value": {
+     "mae": 4.103980468750001,
+     "gain_pct": 3.1465862179645976,
+     "p_value": 0.05476962851629994
+    },
+    "seasonal_naive": {
+     "mae": 5.555492175579612,
+     "gain_pct": 28.451970422986804,
+     "p_value": 3.667936709801017e-10
+    },
+    "average_change": {
+     "mae": 4.405246082398067,
+     "gain_pct": 9.770189665123464,
+     "p_value": 0.0007075789731634202
+    },
+    "rolling_mean": {
+     "mae": 6.105291992187503,
+     "gain_pct": 34.895084624639175,
+     "p_value": 2.0404854272865806e-12
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 423.39338754419117
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.US",
+   "name": "Commercial crude oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 10.26003293628469,
+    "rmse": 13.034399942750701,
+    "bias": -0.17313308499061056,
+    "direction": 0.712707182320442,
+    "cover80": 0.8599348534201955,
+    "width80": 37.32534045758299,
+    "cover95": 0.9771986970684039,
+    "width95": 57.03245718777124,
+    "rule_mae": 10.770253576873634
+   },
+   "test": {
+    "n": 255,
+    "mae": 8.242480139234909,
+    "rmse": 10.977923494789948,
+    "bias": 0.44659585872886115,
+    "direction": 0.6705882352941176,
+    "cover80": 0.8156862745098039,
+    "width80": 30.19912494603255,
+    "cover95": 0.9529411764705882,
+    "width95": 48.576601823335345,
+    "rule_mae": 9.344097244960004
+   },
+   "against": {
+    "last_value": {
+     "mae": 9.079533333333334,
+     "gain_pct": 9.219121328905578,
+     "p_value": 0.04956629054145209
+    },
+    "seasonal_naive": {
+     "mae": 12.372674474470214,
+     "gain_pct": 33.38158086804556,
+     "p_value": 1.865841784758707e-07
+    },
+    "average_change": {
+     "mae": 9.344097244960004,
+     "gain_pct": 11.789443932845234,
+     "p_value": 0.005772863819898917
+    },
+    "rolling_mean": {
+     "mae": 11.025916666666667,
+     "gain_pct": 25.2444908807137,
+     "p_value": 1.745725396713814e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 424.8865126010862
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.US",
+   "name": "Commercial crude oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 16.281480143364984,
+    "rmse": 20.61430001096739,
+    "bias": -0.2974098965016711,
+    "direction": 0.7541899441340782,
+    "cover80": 0.8561872909698997,
+    "width80": 57.3660372184304,
+    "cover95": 0.9765886287625418,
+    "width95": 99.41656004620148,
+    "rule_mae": 16.380718435950012
+   },
+   "test": {
+    "n": 251,
+    "mae": 12.918032952046088,
+    "rmse": 16.602553221676015,
+    "bias": 0.9806779192066365,
+    "direction": 0.6892430278884463,
+    "cover80": 0.8446215139442231,
+    "width80": 47.21913418534534,
+    "cover95": 0.9601593625498008,
+    "width95": 73.43432803098415,
+    "rule_mae": 14.499731417679827
+   },
+   "against": {
+    "last_value": {
+     "mae": 14.603406374501992,
+     "gain_pct": 11.540960918533493,
+     "p_value": 0.16395409504270222
+    },
+    "seasonal_naive": {
+     "mae": 19.08060155478452,
+     "gain_pct": 32.29755930411506,
+     "p_value": 6.23614250429436e-05
+    },
+    "average_change": {
+     "mae": 14.499731417679827,
+     "gain_pct": 10.908467336885575,
+     "p_value": 0.07327658547637236
+    },
+    "rolling_mean": {
+     "mae": 14.993683266932274,
+     "gain_pct": 13.843498478215267,
+     "p_value": 0.14234150249010613
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 433.33552769062885
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.US",
+   "name": "Commercial crude oil closing stocks, United States",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 20.247785811352063,
+    "rmse": 25.591659294819205,
+    "bias": 0.7038801003789253,
+    "direction": 0.7090395480225988,
+    "cover80": 0.8350515463917526,
+    "width80": 71.98213956553985,
+    "cover95": 0.9656357388316151,
+    "width95": 111.38794877388867,
+    "rule_mae": 20.630449158227606
+   },
+   "test": {
+    "n": 247,
+    "mae": 14.788466933499468,
+    "rmse": 19.729538440246177,
+    "bias": -0.08121547288418571,
+    "direction": 0.6639676113360324,
+    "cover80": 0.8704453441295547,
+    "width80": 57.614637936926655,
+    "cover95": 0.9676113360323887,
+    "width95": 99.16441326530308,
+    "rule_mae": 16.202283383640093
+   },
+   "against": {
+    "last_value": {
+     "mae": 16.58553846153846,
+     "gain_pct": 10.835171448948522,
+     "p_value": 0.44937479328552216
+    },
+    "seasonal_naive": {
+     "mae": 21.949109236498664,
+     "gain_pct": 32.62384011052225,
+     "p_value": 0.0016169003376234397
+    },
+    "average_change": {
+     "mae": 16.202283383640093,
+     "gain_pct": 8.72603210710533,
+     "p_value": 0.06676461152065086
+    },
+    "rolling_mean": {
+     "mae": 16.256804655870447,
+     "gain_pct": 9.032142253371745,
+     "p_value": 0.5499339156426644
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 446.0325363463023
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P1",
+   "name": "Commercial crude oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.7341275657672899,
+    "rmse": 1.0130851021581146,
+    "bias": 0.03623910712497005,
+    "direction": 0.5945205479452055,
+    "cover80": 0.8498402555910544,
+    "width80": 2.8584129764939767,
+    "cover95": 0.9712460063897763,
+    "width95": 5.342802752564854,
+    "rule_mae": 0.7653205479452054
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.4673076127236558,
+    "rmse": 0.5829679960109173,
+    "bias": 0.0038903353799433493,
+    "direction": 0.62109375,
+    "cover80": 0.83203125,
+    "width80": 1.6535036931758258,
+    "cover95": 0.9765625,
+    "width95": 2.5246702638589325,
+    "rule_mae": 0.504734375
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.504734375,
+     "gain_pct": 7.415140345125925,
+     "p_value": 2.4424245383826755e-06
+    },
+    "seasonal_naive": {
+     "mae": 0.6865234350719166,
+     "gain_pct": 31.931294861812976,
+     "p_value": 1.1195284479643467e-11
+    },
+    "average_change": {
+     "mae": 0.5662562500180952,
+     "gain_pct": 17.47418015982648,
+     "p_value": 1.5865886478980626e-06
+    },
+    "rolling_mean": {
+     "mae": 0.4652783203124998,
+     "gain_pct": -0.4361459201006834,
+     "p_value": 0.9129423330830926
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 7.6476953921071935
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P1",
+   "name": "Commercial crude oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 1.1095827692446203,
+    "rmse": 1.4618855972855007,
+    "bias": 0.09115968590055767,
+    "direction": 0.638121546961326,
+    "cover80": 0.8403908794788274,
+    "width80": 4.190310735308168,
+    "cover95": 0.9804560260586319,
+    "width95": 7.5156838134539985,
+    "rule_mae": 1.1605276243093923
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.5335808647334134,
+    "rmse": 0.6746057119290786,
+    "bias": -0.011387866542725009,
+    "direction": 0.6901960784313725,
+    "cover80": 0.8745098039215686,
+    "width80": 1.9348300600976778,
+    "cover95": 0.984313725490196,
+    "width95": 3.3140331102007337,
+    "rule_mae": 0.5743166666666667
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.6201843137254903,
+     "gain_pct": 13.96414696009385,
+     "p_value": 5.408965334697615e-07
+    },
+    "seasonal_naive": {
+     "mae": 0.8600549021372081,
+     "gain_pct": 37.95967403854307,
+     "p_value": 3.0716918024252456e-14
+    },
+    "average_change": {
+     "mae": 0.7293168632481104,
+     "gain_pct": 26.838265831803277,
+     "p_value": 2.26524833990233e-11
+    },
+    "rolling_mean": {
+     "mae": 0.5743166666666667,
+     "gain_pct": 7.092916555893092,
+     "p_value": 0.1073612455026993
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 7.613520861128004
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P1",
+   "name": "Commercial crude oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.3436018202723825,
+    "rmse": 1.7128197074634581,
+    "bias": 0.18192682823226325,
+    "direction": 0.6340782122905028,
+    "cover80": 0.842809364548495,
+    "width80": 5.02697361958671,
+    "cover95": 0.9832775919732442,
+    "width95": 8.241928944667501,
+    "rule_mae": 1.3748631284916202
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.5878992980006327,
+    "rmse": 0.74395817699072,
+    "bias": 0.002178808898654785,
+    "direction": 0.716,
+    "cover80": 0.8884462151394422,
+    "width80": 2.3687296695759525,
+    "cover95": 0.9880478087649402,
+    "width95": 4.046256548723247,
+    "rule_mae": 0.6332290836653386
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7199681274900398,
+     "gain_pct": 18.34370501230753,
+     "p_value": 6.056078425635788e-06
+    },
+    "seasonal_naive": {
+     "mae": 1.0551115521622039,
+     "gain_pct": 44.28083961398481,
+     "p_value": 1.7577590426375772e-12
+    },
+    "average_change": {
+     "mae": 0.9051051790066967,
+     "gain_pct": 35.046300514397686,
+     "p_value": 1.0698605965528766e-11
+    },
+    "rolling_mean": {
+     "mae": 0.6332290836653386,
+     "gain_pct": 7.158512903785496,
+     "p_value": 0.14759700194427453
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 8.003219855977028
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P1",
+   "name": "Commercial crude oil closing stocks, East Coast (PADD 1)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 1.4622130027046554,
+    "rmse": 1.8224614367026113,
+    "bias": 0.2599600992392143,
+    "direction": 0.6440677966101694,
+    "cover80": 0.852233676975945,
+    "width80": 5.151829691438718,
+    "cover95": 0.9450171821305842,
+    "width95": 8.281589857483711,
+    "rule_mae": 1.5805727401129943
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.5682795800346888,
+    "rmse": 0.7391906349302759,
+    "bias": -0.12045516438445357,
+    "direction": 0.7246963562753036,
+    "cover80": 0.9311740890688259,
+    "width80": 2.679544967219295,
+    "cover95": 0.9878542510121457,
+    "width95": 4.665444841668411,
+    "rule_mae": 0.6169251012145748
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7043643724696356,
+     "gain_pct": 19.320226540960263,
+     "p_value": 0.006112682435317117
+    },
+    "seasonal_naive": {
+     "mae": 1.018028338938389,
+     "gain_pct": 44.17841249612984,
+     "p_value": 3.525362422747167e-07
+    },
+    "average_change": {
+     "mae": 0.8637781394828096,
+     "gain_pct": 34.21000670670499,
+     "p_value": 3.1193271326303488e-09
+    },
+    "rolling_mean": {
+     "mae": 0.6169251012145748,
+     "gain_pct": 7.885158357816014,
+     "p_value": 0.3454730406542984
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 7.946114710632789
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P2",
+   "name": "Commercial crude oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.4886771850431446,
+    "rmse": 1.9106093045075498,
+    "bias": 0.03323726368305883,
+    "direction": 0.6520547945205479,
+    "cover80": 0.8338658146964856,
+    "width80": 5.064950670452624,
+    "cover95": 0.9712460063897763,
+    "width95": 8.49934126551166,
+    "rule_mae": 1.579038356164384
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.2869213528236458,
+    "rmse": 1.6462011307610571,
+    "bias": 0.14851645454435197,
+    "direction": 0.62109375,
+    "cover80": 0.8046875,
+    "width80": 4.354775318357619,
+    "cover95": 0.97265625,
+    "width95": 7.031475538251588,
+    "rule_mae": 1.3334218750000004
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.3334218750000004,
+     "gain_pct": 3.487307584207333,
+     "p_value": 0.01709240174417603
+    },
+    "seasonal_naive": {
+     "mae": 2.034214844163513,
+     "gain_pct": 36.736212671142944,
+     "p_value": 3.028080761797478e-19
+    },
+    "average_change": {
+     "mae": 1.4235531239710482,
+     "gain_pct": 9.597939749959139,
+     "p_value": 0.0019351801835729853
+    },
+    "rolling_mean": {
+     "mae": 2.3416162109375,
+     "gain_pct": 45.04132031489446,
+     "p_value": 3.5980405988404854e-22
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 105.8042935191106
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P2",
+   "name": "Commercial crude oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 4.251495318408248,
+    "rmse": 5.529315435702883,
+    "bias": 0.1844715574098927,
+    "direction": 0.6592797783933518,
+    "cover80": 0.8208469055374593,
+    "width80": 14.650475189335202,
+    "cover95": 0.9641693811074918,
+    "width95": 27.436645475467905,
+    "rule_mae": 4.530509944807536
+   },
+   "test": {
+    "n": 255,
+    "mae": 3.4751741890960193,
+    "rmse": 4.495809018810522,
+    "bias": 0.367169012872833,
+    "direction": 0.592156862745098,
+    "cover80": 0.8627450980392157,
+    "width80": 12.471195363808654,
+    "cover95": 0.9647058823529412,
+    "width95": 19.664286579607047,
+    "rule_mae": 4.023319997774531
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.5873803921568634,
+     "gain_pct": 3.1278033215033973,
+     "p_value": 0.3734066746010107
+    },
+    "seasonal_naive": {
+     "mae": 5.507556848167295,
+     "gain_pct": 36.90171005220899,
+     "p_value": 9.793864112749506e-10
+    },
+    "average_change": {
+     "mae": 4.023319997774531,
+     "gain_pct": 13.624216045000514,
+     "p_value": 0.0010309057708878396
+    },
+    "rolling_mean": {
+     "mae": 4.303594117647058,
+     "gain_pct": 19.24949021456438,
+     "p_value": 0.00019910841353855827
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 106.359089246147
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P2",
+   "name": "Commercial crude oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 6.8472304787175515,
+    "rmse": 8.940182225232482,
+    "bias": 0.5889991656376086,
+    "direction": 0.6759776536312849,
+    "cover80": 0.745819397993311,
+    "width80": 20.181565208783717,
+    "cover95": 0.9832775919732442,
+    "width95": 50.77009483059847,
+    "rule_mae": 7.019410056829798
+   },
+   "test": {
+    "n": 251,
+    "mae": 5.380775105288025,
+    "rmse": 6.9716098516380915,
+    "bias": 0.46937051379211353,
+    "direction": 0.5976095617529881,
+    "cover80": 0.8645418326693227,
+    "width80": 20.461190565866797,
+    "cover95": 0.9721115537848606,
+    "width95": 31.367612290890218,
+    "rule_mae": 6.2174589763076265
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.366478087649404,
+     "gain_pct": -0.26641341686506337,
+     "p_value": 0.964355061640108
+    },
+    "seasonal_naive": {
+     "mae": 8.061776878201355,
+     "gain_pct": 33.25571785746919,
+     "p_value": 5.188078383851448e-05
+    },
+    "average_change": {
+     "mae": 6.2174589763076265,
+     "gain_pct": 13.457006700130803,
+     "p_value": 0.010008966100830057
+    },
+    "rolling_mean": {
+     "mae": 5.68376593625498,
+     "gain_pct": 5.330811197453977,
+     "p_value": 0.4275780731475231
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 107.35870003902285
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P2",
+   "name": "Commercial crude oil closing stocks, Midwest (PADD 2)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 8.029847474758466,
+    "rmse": 10.759732549912988,
+    "bias": 1.1130812508886956,
+    "direction": 0.7090395480225988,
+    "cover80": 0.7835051546391752,
+    "width80": 21.777584299453707,
+    "cover95": 0.9587628865979382,
+    "width95": 61.71191075457221,
+    "rule_mae": 7.895585308496647
+   },
+   "test": {
+    "n": 247,
+    "mae": 6.4853990088465014,
+    "rmse": 8.37716841815524,
+    "bias": -0.2068337449564191,
+    "direction": 0.6032388663967612,
+    "cover80": 0.8259109311740891,
+    "width80": 22.54605296837216,
+    "cover95": 0.9554655870445344,
+    "width95": 37.35592804349031,
+    "rule_mae": 7.291479360398015
+   },
+   "against": {
+    "last_value": {
+     "mae": 6.209854251012146,
+     "gain_pct": -4.437217794434445,
+     "p_value": 0.6672810100801893
+    },
+    "seasonal_naive": {
+     "mae": 8.946971663837024,
+     "gain_pct": 27.512914396946297,
+     "p_value": 0.002470722770949285
+    },
+    "average_change": {
+     "mae": 7.291479360398015,
+     "gain_pct": 11.055100230133718,
+     "p_value": 0.010270471145036644
+    },
+    "rolling_mean": {
+     "mae": 6.295423076923077,
+     "gain_pct": -3.0176833169451633,
+     "p_value": 0.7892506689686906
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 108.49053510877951
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P3",
+   "name": "Commercial crude oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 3.2717204712519616,
+    "rmse": 4.205785070595791,
+    "bias": -0.09424658277885584,
+    "direction": 0.6328767123287671,
+    "cover80": 0.792332268370607,
+    "width80": 10.702482401445176,
+    "cover95": 0.939297124600639,
+    "width95": 16.317599393895495,
+    "rule_mae": 3.4494410958904105
+   },
+   "test": {
+    "n": 256,
+    "mae": 3.4955242606588754,
+    "rmse": 4.5071792750303095,
+    "bias": -0.06102617843812186,
+    "direction": 0.60546875,
+    "cover80": 0.83203125,
+    "width80": 11.58429555202029,
+    "cover95": 0.95703125,
+    "width95": 19.12834299789042,
+    "rule_mae": 3.628558593750001
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.628558593750001,
+     "gain_pct": 3.6663134865803193,
+     "p_value": 0.005844842093642839
+    },
+    "seasonal_naive": {
+     "mae": 4.963242191987026,
+     "gain_pct": 29.57175722147366,
+     "p_value": 2.601261633724295e-10
+    },
+    "average_change": {
+     "mae": 3.741339065844883,
+     "gain_pct": 6.570235973266348,
+     "p_value": 0.018850949540898367
+    },
+    "rolling_mean": {
+     "mae": 5.082708984375001,
+     "gain_pct": 31.227141443575977,
+     "p_value": 1.100217810898545e-11
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 242.55262390493402
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P3",
+   "name": "Commercial crude oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 8.293920194711996,
+    "rmse": 10.386672267121611,
+    "bias": -0.49686577376538155,
+    "direction": 0.6657458563535912,
+    "cover80": 0.7785016286644951,
+    "width80": 25.043647018421012,
+    "cover95": 0.9283387622149837,
+    "width95": 38.90159688195429,
+    "rule_mae": 8.657120438253886
+   },
+   "test": {
+    "n": 255,
+    "mae": 6.485440667468324,
+    "rmse": 8.240928467020488,
+    "bias": -0.17377857699711666,
+    "direction": 0.6666666666666666,
+    "cover80": 0.8705882352941177,
+    "width80": 26.124657610131045,
+    "cover95": 0.9764705882352941,
+    "width95": 40.75658576658675,
+    "rule_mae": 7.436425111057157
+   },
+   "against": {
+    "last_value": {
+     "mae": 7.422764705882354,
+     "gain_pct": 12.6276943370066,
+     "p_value": 0.0005374752072135167
+    },
+    "seasonal_naive": {
+     "mae": 10.280729400064272,
+     "gain_pct": 36.916531745035726,
+     "p_value": 1.5745786264382165e-07
+    },
+    "average_change": {
+     "mae": 7.436425111057157,
+     "gain_pct": 12.788193646633017,
+     "p_value": 0.0020622350930843353
+    },
+    "rolling_mean": {
+     "mae": 8.548552941176473,
+     "gain_pct": 24.134052721023657,
+     "p_value": 1.4619543944945316e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 242.96136529215377
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P3",
+   "name": "Commercial crude oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 12.22837159612848,
+    "rmse": 15.423023415960905,
+    "bias": -1.0043462955939106,
+    "direction": 0.7122905027932961,
+    "cover80": 0.7859531772575251,
+    "width80": 40.759263952135775,
+    "cover95": 0.9297658862876255,
+    "width95": 58.34076628153603,
+    "rule_mae": 12.51537372510068
+   },
+   "test": {
+    "n": 251,
+    "mae": 8.917732266757072,
+    "rmse": 11.06722057393235,
+    "bias": 0.08316908261988354,
+    "direction": 0.6972111553784861,
+    "cover80": 0.900398406374502,
+    "width80": 38.269696017363195,
+    "cover95": 0.9880478087649402,
+    "width95": 60.296523836975396,
+    "rule_mae": 10.476082098416635
+   },
+   "against": {
+    "last_value": {
+     "mae": 10.993768924302792,
+     "gain_pct": 18.883757443331728,
+     "p_value": 0.002231873947998242
+    },
+    "seasonal_naive": {
+     "mae": 14.860768935851905,
+     "gain_pct": 39.99144791732234,
+     "p_value": 1.1498256220174321e-06
+    },
+    "average_change": {
+     "mae": 10.476082098416635,
+     "gain_pct": 14.875311371367472,
+     "p_value": 0.009109844149564401
+    },
+    "rolling_mean": {
+     "mae": 11.067112549800799,
+     "gain_pct": 19.421328493514,
+     "p_value": 0.009454943731427903
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 249.9497799990076
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P3",
+   "name": "Commercial crude oil closing stocks, Gulf Coast (PADD 3)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 14.59292644748259,
+    "rmse": 18.913419567842226,
+    "bias": -0.8548211287906466,
+    "direction": 0.6694915254237288,
+    "cover80": 0.8144329896907216,
+    "width80": 51.31407839023109,
+    "cover95": 0.9072164948453608,
+    "width95": 68.6980829723957,
+    "rule_mae": 14.803601131080011
+   },
+   "test": {
+    "n": 247,
+    "mae": 9.544607539704437,
+    "rmse": 12.0958696173588,
+    "bias": -0.22878692429421002,
+    "direction": 0.7125506072874493,
+    "cover80": 0.9190283400809717,
+    "width80": 42.39908701410478,
+    "cover95": 1.0,
+    "width95": 76.98799870527621,
+    "rule_mae": 11.078235625150654
+   },
+   "against": {
+    "last_value": {
+     "mae": 11.884777327935222,
+     "gain_pct": 19.690480718811664,
+     "p_value": 0.09549361688177635
+    },
+    "seasonal_naive": {
+     "mae": 16.196939256235392,
+     "gain_pct": 41.07153587039591,
+     "p_value": 4.312537836312926e-05
+    },
+    "average_change": {
+     "mae": 11.078235625150654,
+     "gain_pct": 13.843613164938084,
+     "p_value": 0.0013834082849459581
+    },
+    "rolling_mean": {
+     "mae": 11.40961234817814,
+     "gain_pct": 16.34590862126444,
+     "p_value": 0.203772623701751
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 258.16831296782675
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P4",
+   "name": "Commercial crude oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 0.3474731574813934,
+    "rmse": 0.4477907769210198,
+    "bias": -0.025473391935974893,
+    "direction": 0.589041095890411,
+    "cover80": 0.8338658146964856,
+    "width80": 1.2602616018499337,
+    "cover95": 0.9744408945686901,
+    "width95": 2.104521587088542,
+    "rule_mae": 0.3603013698630137
+   },
+   "test": {
+    "n": 256,
+    "mae": 0.3085208361526054,
+    "rmse": 0.4022193180237226,
+    "bias": -0.010668263596216504,
+    "direction": 0.58203125,
+    "cover80": 0.7890625,
+    "width80": 0.9494269072761583,
+    "cover95": 0.94140625,
+    "width95": 1.5840446566380222,
+    "rule_mae": 0.31955859374999995
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.31955859374999995,
+     "gain_pct": 3.454063765855009,
+     "p_value": 0.005547482835018201
+    },
+    "seasonal_naive": {
+     "mae": 0.4238437498161634,
+     "gain_pct": 27.208827242014966,
+     "p_value": 2.359157651772922e-08
+    },
+    "average_change": {
+     "mae": 0.3452062499866475,
+     "gain_pct": 10.627100127955702,
+     "p_value": 0.0023918796016334457
+    },
+    "rolling_mean": {
+     "mae": 0.482580078125,
+     "gain_pct": 36.06846819053915,
+     "p_value": 1.1664129211069007e-16
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 24.962334764226455
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P4",
+   "name": "Commercial crude oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 0.776318512873352,
+    "rmse": 0.9748355800769443,
+    "bias": -0.1182000640078048,
+    "direction": 0.6878453038674033,
+    "cover80": 0.8534201954397395,
+    "width80": 2.9498239606770325,
+    "cover95": 0.9804560260586319,
+    "width95": 4.777952161388087,
+    "rule_mae": 0.8489513819698655
+   },
+   "test": {
+    "n": 255,
+    "mae": 0.6310077651601811,
+    "rmse": 0.786632346631466,
+    "bias": -0.0057544657723735005,
+    "direction": 0.6470588235294118,
+    "cover80": 0.803921568627451,
+    "width80": 2.0398880929671335,
+    "cover95": 0.9529411764705882,
+    "width95": 3.1091001986354967,
+    "rule_mae": 0.7235560775624649
+   },
+   "against": {
+    "last_value": {
+     "mae": 0.7229333333333332,
+     "gain_pct": 12.715635582785712,
+     "p_value": 0.0008327626365128828
+    },
+    "seasonal_naive": {
+     "mae": 0.888337256495962,
+     "gain_pct": 28.967544640738662,
+     "p_value": 3.4318907154335825e-07
+    },
+    "average_change": {
+     "mae": 0.7235560775624649,
+     "gain_pct": 12.79075876386292,
+     "p_value": 0.01706990561699835
+    },
+    "rolling_mean": {
+     "mae": 0.8188676470588234,
+     "gain_pct": 22.9414219225036,
+     "p_value": 1.991689855632514e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 24.887140994787796
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P4",
+   "name": "Commercial crude oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.0831153810631775,
+    "rmse": 1.3352454580409212,
+    "bias": -0.22129262745983766,
+    "direction": 0.7346368715083799,
+    "cover80": 0.8528428093645485,
+    "width80": 4.152107870731835,
+    "cover95": 0.9966555183946488,
+    "width95": 6.144334095628148,
+    "rule_mae": 1.2444603318447884
+   },
+   "test": {
+    "n": 251,
+    "mae": 0.7828115810177866,
+    "rmse": 0.9496365215111967,
+    "bias": 0.013446599894004783,
+    "direction": 0.7290836653386454,
+    "cover80": 0.8247011952191236,
+    "width80": 2.7044260438248977,
+    "cover95": 0.9402390438247012,
+    "width95": 3.952719885173159,
+    "rule_mae": 0.872134663011566
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.0290398406374501,
+     "gain_pct": 23.92796176551675,
+     "p_value": 0.0003017086081055678
+    },
+    "seasonal_naive": {
+     "mae": 1.0334302797522716,
+     "gain_pct": 24.251147237002,
+     "p_value": 0.004411998250871566
+    },
+    "average_change": {
+     "mae": 0.872134663011566,
+     "gain_pct": 10.241891049868157,
+     "p_value": 0.17437613763476711
+    },
+    "rolling_mean": {
+     "mae": 1.0818466135458167,
+     "gain_pct": 27.64116731372158,
+     "p_value": 0.0002867499359884327
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 24.749916504567974
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P4",
+   "name": "Commercial crude oil closing stocks, Rocky Mountain (PADD 4)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 1.1561980525933304,
+    "rmse": 1.4691965199612167,
+    "bias": -0.19023646698100735,
+    "direction": 0.7372881355932204,
+    "cover80": 0.8384879725085911,
+    "width80": 4.539808147446167,
+    "cover95": 0.9725085910652921,
+    "width95": 6.820781878284514,
+    "rule_mae": 1.374405084655608
+   },
+   "test": {
+    "n": 247,
+    "mae": 0.826559939105185,
+    "rmse": 1.0010109755012402,
+    "bias": 0.05499115662625004,
+    "direction": 0.7651821862348178,
+    "cover80": 0.8259109311740891,
+    "width80": 2.9013720890587273,
+    "cover95": 0.9433198380566802,
+    "width95": 4.537935844785737,
+    "rule_mae": 1.0510542536823062
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.2478137651821861,
+     "gain_pct": 33.75935078064284,
+     "p_value": 6.529458817787205e-05
+    },
+    "seasonal_naive": {
+     "mae": 1.0944817804263172,
+     "gain_pct": 24.479333152240557,
+     "p_value": 0.0029746498335523875
+    },
+    "average_change": {
+     "mae": 1.0510542536823062,
+     "gain_pct": 21.35896541882769,
+     "p_value": 0.006651449583519268
+    },
+    "rolling_mean": {
+     "mae": 1.274402834008097,
+     "gain_pct": 35.14139194860474,
+     "p_value": 2.3408791998496242e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 25.277564472414117
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P5",
+   "name": "Commercial crude oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.1388967998256696,
+    "rmse": 1.4007433982785462,
+    "bias": 0.0949729978327542,
+    "direction": 0.5753424657534246,
+    "cover80": 0.8210862619808307,
+    "width80": 3.762058413762561,
+    "cover95": 0.9456869009584664,
+    "width95": 5.331474985339513,
+    "rule_mae": 1.1869534246575342
+   },
+   "test": {
+    "n": 256,
+    "mae": 1.0382085989993832,
+    "rmse": 1.287561380549995,
+    "bias": 0.03657993202020643,
+    "direction": 0.66796875,
+    "cover80": 0.76953125,
+    "width80": 3.193591581235121,
+    "cover95": 0.94921875,
+    "width95": 5.242038649707467,
+    "rule_mae": 1.0925039062499997
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.0925039062499997,
+     "gain_pct": 4.969804404359901,
+     "p_value": 0.0007190619982739847
+    },
+    "seasonal_naive": {
+     "mae": 1.4758945344746064,
+     "gain_pct": 29.65563766594149,
+     "p_value": 4.459037971456433e-12
+    },
+    "average_change": {
+     "mae": 1.1670851544707532,
+     "gain_pct": 11.042600874296326,
+     "p_value": 0.00030028929660814394
+    },
+    "rolling_mean": {
+     "mae": 1.0923134765625,
+     "gain_pct": 4.9532372092839445,
+     "p_value": 0.21905416888419296
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 42.0626700138873
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P5",
+   "name": "Commercial crude oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 1.7574927692606017,
+    "rmse": 2.2506436966339707,
+    "bias": 0.20368768094796386,
+    "direction": 0.6767955801104972,
+    "cover80": 0.8338762214983714,
+    "width80": 6.0641179529138425,
+    "cover95": 0.9576547231270358,
+    "width95": 9.397067097097032,
+    "rule_mae": 2.0368480662983424
+   },
+   "test": {
+    "n": 255,
+    "mae": 1.4115767637390961,
+    "rmse": 1.772331663521522,
+    "bias": 0.11545163792789617,
+    "direction": 0.6313725490196078,
+    "cover80": 0.807843137254902,
+    "width80": 4.818674562846575,
+    "cover95": 0.9647058823529412,
+    "width95": 7.361307869502503,
+    "rule_mae": 1.5227254901960783
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.5227254901960783,
+     "gain_pct": 7.299327894134732,
+     "p_value": 0.0627895166627739
+    },
+    "seasonal_naive": {
+     "mae": 2.2475098021827202,
+     "gain_pct": 37.19374383292071,
+     "p_value": 1.4113149705477733e-12
+    },
+    "average_change": {
+     "mae": 1.6905529409351416,
+     "gain_pct": 16.502066894262878,
+     "p_value": 0.00011349270837283366
+    },
+    "rolling_mean": {
+     "mae": 1.555290196078431,
+     "gain_pct": 9.240296936333781,
+     "p_value": 0.05767111918907745
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 42.881724582708536
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P5",
+   "name": "Commercial crude oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 2.2084539343967022,
+    "rmse": 2.779376164251014,
+    "bias": 0.3618354293285857,
+    "direction": 0.7374301675977654,
+    "cover80": 0.7993311036789298,
+    "width80": 7.408176859641722,
+    "cover95": 0.959866220735786,
+    "width95": 11.294174828115349,
+    "rule_mae": 2.6622569858354503
+   },
+   "test": {
+    "n": 251,
+    "mae": 1.7543384575448362,
+    "rmse": 2.1285881505380506,
+    "bias": 0.24302893354564628,
+    "direction": 0.6374501992031872,
+    "cover80": 0.796812749003984,
+    "width80": 5.662332348797664,
+    "cover95": 0.9641434262948207,
+    "width95": 8.934472466619834,
+    "rule_mae": 2.3082940263227743
+   },
+   "against": {
+    "last_value": {
+     "mae": 1.9361075697211152,
+     "gain_pct": 9.388378777035712,
+     "p_value": 0.13822684447972108
+    },
+    "seasonal_naive": {
+     "mae": 2.8872749043942365,
+     "gain_pct": 39.23895314315751,
+     "p_value": 3.214163988772109e-06
+    },
+    "average_change": {
+     "mae": 2.3082940263227743,
+     "gain_pct": 23.998483835285768,
+     "p_value": 2.7530882864583583e-05
+    },
+    "rolling_mean": {
+     "mae": 1.8932410358565734,
+     "gain_pct": 7.33676144141322,
+     "p_value": 0.28230731363257766
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 44.288975845794
+  },
+  {
+   "key": "W.stocks_commercial.CRUDE.P5",
+   "name": "Commercial crude oil closing stocks, West Coast (PADD 5)",
+   "measure": "stocks",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "MMbbl",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "ets"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 2.3757043366475488,
+    "rmse": 2.9498898771746975,
+    "bias": 0.4026538144752501,
+    "direction": 0.7627118644067796,
+    "cover80": 0.8109965635738832,
+    "width80": 7.447607744391264,
+    "cover95": 0.9415807560137457,
+    "width95": 11.186556838248919,
+    "rule_mae": 2.941502263366352
+   },
+   "test": {
+    "n": 247,
+    "mae": 1.970437350957957,
+    "rmse": 2.3529287014703653,
+    "bias": 0.1938805346539053,
+    "direction": 0.6194331983805668,
+    "cover80": 0.8299595141700404,
+    "width80": 6.396319581755156,
+    "cover95": 0.97165991902834,
+    "width95": 10.018935432773668,
+    "rule_mae": 2.606475304244341
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.1294048582995946,
+     "gain_pct": 7.465349143073663,
+     "p_value": 0.3987683018168725
+    },
+    "seasonal_naive": {
+     "mae": 3.1905141659600096,
+     "gain_pct": 38.240758433835,
+     "p_value": 0.0002058186610293088
+    },
+    "average_change": {
+     "mae": 2.606475304244341,
+     "gain_pct": 24.402224423560448,
+     "p_value": 0.00019472397052549338
+    },
+    "rolling_mean": {
+     "mae": 2.009114372469636,
+     "gain_pct": 1.9250781360016123,
+     "p_value": 0.8496192471155943
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "ets"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 44.00346893316614
+  }
+ ]
+}

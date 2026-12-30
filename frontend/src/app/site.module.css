@@ -1,0 +1,10 @@
+/* The state of the engine and of the data, for the public site. */
+.engine { position: relative; display: inline-flex; flex: none; align-items: center; gap: 6px; height: 24px; padding: 0 7px 2px; color: var(--ink-2); font: var(--t-table); white-space: nowrap; }
+.engine b { color: var(--ink-1); font-weight: 400; }
+.engine i { position: absolute; inset: auto 7px 2px; height: 2px; background: var(--line-2); }
+.engine i::before { content: ""; position: absolute; inset: 0; background: var(--current); transform: scaleX(var(--part)); transform-origin: left; transition: transform var(--fast); }
+.more { color: var(--ink-2); }
+.why { max-width: 380px; margin-bottom: 8px; color: var(--ink-2); }
+
+@media (max-width: 1500px) { .more { display: none; } }
+@media (max-width: 760px) { .engine:not([data-starting]) span { display: none; } .engine { min-width: 54px; } }

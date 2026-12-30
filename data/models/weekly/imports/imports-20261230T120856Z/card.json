@@ -1,0 +1,5767 @@
+{
+ "name": "imports",
+ "version": "imports-20261230T120856Z",
+ "created_at": "2026-12-30T12:08:56+00:00",
+ "measure": "imports",
+ "label": "Imports",
+ "quick": false,
+ "dataset_version": "v20261230T102917Z",
+ "data_fingerprint": "db5cfa50",
+ "trained_through": "2026-12-18",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "release_times": "1a08ef94",
+ "train_start": "1996-01-01",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "horizons": [
+  1,
+  4,
+  8,
+  12
+ ],
+ "weather": true,
+ "weather_normal": "as known at the time",
+ "features": [
+  "normal_move",
+  "median_move",
+  "last_year_move",
+  "season_s1",
+  "season_c1",
+  "season_s2",
+  "season_c2",
+  "season_s3",
+  "season_c3",
+  "holidays",
+  "holiday_last_week",
+  "level_vs_normal",
+  "level_vs_year",
+  "level_vs_last_year",
+  "move_1w",
+  "move_1w_lag1",
+  "move_1w_lag2",
+  "move_1w_lag3",
+  "move_4w",
+  "move_13w",
+  "production",
+  "production_last",
+  "imports",
+  "imports_last",
+  "runs",
+  "runs_last",
+  "outflow",
+  "outflow_last",
+  "us_demand",
+  "us_demand_last",
+  "us_exports",
+  "us_exports_last",
+  "us_stocks",
+  "gulf_stocks",
+  "east_stocks",
+  "margin",
+  "east_gulf",
+  "brent_wti",
+  "price_trend",
+  "heat_last_week",
+  "heat_last_4w",
+  "cool_last_4w",
+  "heat_known",
+  "cool_known",
+  "heat_season",
+  "cool_season"
+ ],
+ "tree_settings": {
+  "boosting": {
+   "objective": "quantile",
+   "alpha": 0.5,
+   "num_leaves": 15,
+   "learning_rate": 0.04,
+   "min_child_samples": 60,
+   "feature_fraction": 0.4,
+   "bagging_fraction": 0.7,
+   "bagging_freq": 1,
+   "lambda_l2": 5.0,
+   "rounds": 200
+  },
+  "forest": {
+   "objective": "l2",
+   "boosting": "rf",
+   "num_leaves": 63,
+   "min_child_samples": 20,
+   "feature_fraction": 0.3,
+   "bagging_fraction": 0.632,
+   "bagging_freq": 1,
+   "rounds": 100
+  }
+ },
+ "ridge_penalties": [
+  0.1,
+  0.3,
+  1.0,
+  3.0,
+  10.0,
+  30.0,
+  100.0
+ ],
+ "min_gain_pct": 2.0,
+ "sarimax_order": [
+  2,
+  1,
+  1
+ ],
+ "error_weeks": 260,
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.15.0"
+ },
+ "code_fingerprint": "2e07c2cc1d42",
+ "code_files": {
+  "core/calendar.py": "e4eb0471b99d",
+  "core/normals.py": "17cc2bf2667f",
+  "forecasting/features.py": "534a0ee0d6e0",
+  "forecasting/targets.py": "8f1b35aef033",
+  "forecasting/models.py": "5f223ec8f86f",
+  "forecasting/validation.py": "2a149e264900",
+  "forecasting/train.py": "d506ac303e8a",
+  "forecasting/weekly.py": "c0f3c3c09ecc"
+ },
+ "seconds": 323.6,
+ "unavailable": {
+  "W.imports.GASOLINE.P4": "EIA reported no barrels in 50% of weeks since June 2010. A model has too little to learn from, so there is no forecast.",
+  "W.imports.DISTILLATE.P3": "EIA reported no barrels in 82% of weeks since June 2010. A model has too little to learn from, so there is no forecast.",
+  "W.imports.JET.P2": "EIA reported no barrels in 100% of weeks since June 2010. A model has too little to learn from, so there is no forecast.",
+  "W.imports.JET.P3": "EIA reported no barrels in 97% of weeks since June 2010. A model has too little to learn from, so there is no forecast.",
+  "W.imports.JET.P4": "EIA reported no barrels in 87% of weeks since June 2010. A model has too little to learn from, so there is no forecast."
+ },
+ "models": [
+  {
+   "key": "W.imports.GASOLINE.US",
+   "name": "Total motor gasoline imports, United States",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 128.81097007763105,
+    "rmse": 161.62305279303507,
+    "bias": -6.355057260257918,
+    "direction": 0.7225274725274725,
+    "cover80": 0.7987220447284346,
+    "width80": 441.27091923534965,
+    "cover95": 0.9584664536741214,
+    "width95": 678.059347264206,
+    "rule_mae": 136.3486301369863
+   },
+   "test": {
+    "n": 256,
+    "mae": 112.7585142546906,
+    "rmse": 138.5476945776119,
+    "bias": 16.13386052113534,
+    "direction": 0.6796875,
+    "cover80": 0.85546875,
+    "width80": 389.7778747574388,
+    "cover95": 0.96875,
+    "width95": 580.0739549523349,
+    "rule_mae": 117.431640625
+   },
+   "against": {
+    "last_value": {
+     "mae": 140.09765625,
+     "gain_pct": 19.51434644025989,
+     "p_value": 4.224983948046424e-06
+    },
+    "seasonal_naive": {
+     "mae": 172.9375,
+     "gain_pct": 34.798112465665,
+     "p_value": 2.5271485570925498e-11
+    },
+    "average_change": {
+     "mae": 131.02421892620515,
+     "gain_pct": 13.940708688217462,
+     "p_value": 3.193213976926607e-05
+    },
+    "rolling_mean": {
+     "mae": 117.431640625,
+     "gain_pct": 3.9794439943424798,
+     "p_value": 0.029788026934220967
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 335.49058229147835
+  },
+  {
+   "key": "W.imports.GASOLINE.US",
+   "name": "Total motor gasoline imports, United States",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 139.32453362910687,
+    "rmse": 178.06477300861891,
+    "bias": -10.450547074945813,
+    "direction": 0.7285318559556787,
+    "cover80": 0.7980456026058632,
+    "width80": 483.14047395003524,
+    "cover95": 0.9609120521172638,
+    "width95": 799.9401681493877,
+    "rule_mae": 153.9495856353591
+   },
+   "test": {
+    "n": 255,
+    "mae": 120.90000774841175,
+    "rmse": 147.35307140621558,
+    "bias": 23.83940340380508,
+    "direction": 0.7098039215686275,
+    "cover80": 0.8313725490196079,
+    "width80": 417.0738293312185,
+    "cover95": 0.9803921568627451,
+    "width95": 647.0239437597229,
+    "rule_mae": 138.50392156862745
+   },
+   "against": {
+    "last_value": {
+     "mae": 152.2,
+     "gain_pct": 20.565040901174925,
+     "p_value": 7.914237402524242e-07
+    },
+    "seasonal_naive": {
+     "mae": 172.41176470588235,
+     "gain_pct": 29.87717053145684,
+     "p_value": 1.0005336251669429e-07
+    },
+    "average_change": {
+     "mae": 134.1298041780126,
+     "gain_pct": 9.863427827004578,
+     "p_value": 0.005170270198674448
+    },
+    "rolling_mean": {
+     "mae": 138.50392156862745,
+     "gain_pct": 12.71004721082436,
+     "p_value": 3.9716873245615064e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 328.1185962570055
+  },
+  {
+   "key": "W.imports.GASOLINE.US",
+   "name": "Total motor gasoline imports, United States",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 155.48974426593884,
+    "rmse": 195.9836004757509,
+    "bias": -14.07214274784153,
+    "direction": 0.7346368715083799,
+    "cover80": 0.7926421404682275,
+    "width80": 527.9018014250187,
+    "cover95": 0.9565217391304348,
+    "width95": 860.5818473555375,
+    "rule_mae": 161.55342185702673
+   },
+   "test": {
+    "n": 251,
+    "mae": 123.81084186745663,
+    "rmse": 154.19902990441312,
+    "bias": 27.775409061229904,
+    "direction": 0.7848605577689243,
+    "cover80": 0.8366533864541833,
+    "width80": 454.8109399900265,
+    "cover95": 0.9880478087649402,
+    "width95": 724.0509302260772,
+    "rule_mae": 134.94940237274795
+   },
+   "against": {
+    "last_value": {
+     "mae": 177.20717131474103,
+     "gain_pct": 30.13214930926591,
+     "p_value": 2.2293864772593402e-10
+    },
+    "seasonal_naive": {
+     "mae": 173.66533864541833,
+     "gain_pct": 28.707223425713202,
+     "p_value": 5.528904994626387e-06
+    },
+    "average_change": {
+     "mae": 134.94940237274795,
+     "gain_pct": 8.25387909056845,
+     "p_value": 0.06151592110619249
+    },
+    "rolling_mean": {
+     "mae": 159.6324701195219,
+     "gain_pct": 22.440063869991167,
+     "p_value": 8.08013089352276e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 337.4677307407862
+  },
+  {
+   "key": "W.imports.GASOLINE.US",
+   "name": "Total motor gasoline imports, United States",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 164.30225553298462,
+    "rmse": 206.63497366400702,
+    "bias": -18.534387398298144,
+    "direction": 0.7457627118644068,
+    "cover80": 0.7972508591065293,
+    "width80": 574.8395175787233,
+    "cover95": 0.9553264604810997,
+    "width95": 838.3564424000425,
+    "rule_mae": 173.60204807192838
+   },
+   "test": {
+    "n": 247,
+    "mae": 132.36999440802506,
+    "rmse": 161.70991555178904,
+    "bias": 35.88708174568406,
+    "direction": 0.7428571428571429,
+    "cover80": 0.8704453441295547,
+    "width80": 501.9251431883381,
+    "cover95": 0.9878542510121457,
+    "width95": 745.6331017384086,
+    "rule_mae": 151.20020290501404
+   },
+   "against": {
+    "last_value": {
+     "mae": 193.6234817813765,
+     "gain_pct": 31.63536096438643,
+     "p_value": 3.9796149797699325e-08
+    },
+    "seasonal_naive": {
+     "mae": 173.17004048582996,
+     "gain_pct": 23.560684032492006,
+     "p_value": 0.00021228945393082517
+    },
+    "average_change": {
+     "mae": 151.20020290501404,
+     "gain_pct": 12.453824885948306,
+     "p_value": 0.023627766463223517
+    },
+    "rolling_mean": {
+     "mae": 181.94230769230768,
+     "gain_pct": 27.246171554621036,
+     "p_value": 2.296437207716041e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 374.5025604746339
+  },
+  {
+   "key": "W.imports.GASOLINE.P1",
+   "name": "Total motor gasoline imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 112.79791970658806,
+    "rmse": 142.4044877648655,
+    "bias": -9.609235746110263,
+    "direction": 0.7452054794520548,
+    "cover80": 0.8115015974440895,
+    "width80": 390.240073739881,
+    "cover95": 0.9552715654952076,
+    "width95": 539.8343494793394,
+    "rule_mae": 121.6445205479452
+   },
+   "test": {
+    "n": 256,
+    "mae": 102.56716170499088,
+    "rmse": 124.92999128781703,
+    "bias": 12.42382618926519,
+    "direction": 0.6875,
+    "cover80": 0.85546875,
+    "width80": 342.2694222986255,
+    "cover95": 0.9765625,
+    "width95": 510.6664984988115,
+    "rule_mae": 109.4658203125
+   },
+   "against": {
+    "last_value": {
+     "mae": 122.1875,
+     "gain_pct": 16.05756586803816,
+     "p_value": 0.00024326654887451153
+    },
+    "seasonal_naive": {
+     "mae": 159.98828125,
+     "gain_pct": 35.89082843841672,
+     "p_value": 1.1693720103715653e-13
+    },
+    "average_change": {
+     "mae": 117.01015596253437,
+     "gain_pct": 12.34336809376445,
+     "p_value": 0.0006964957523511876
+    },
+    "rolling_mean": {
+     "mae": 109.4658203125,
+     "gain_pct": 6.3021120088581295,
+     "p_value": 0.0009333283194686093
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 274.5789519186484
+  },
+  {
+   "key": "W.imports.GASOLINE.P1",
+   "name": "Total motor gasoline imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 119.70114435190267,
+    "rmse": 152.93650163826115,
+    "bias": -14.816816844519446,
+    "direction": 0.7444444444444445,
+    "cover80": 0.8078175895765473,
+    "width80": 407.00418101824926,
+    "cover95": 0.9511400651465798,
+    "width95": 651.9925642789666,
+    "rule_mae": 133.68093922651934
+   },
+   "test": {
+    "n": 255,
+    "mae": 110.69280636010156,
+    "rmse": 135.2311823267239,
+    "bias": 20.391610346627903,
+    "direction": 0.7244094488188977,
+    "cover80": 0.8156862745098039,
+    "width80": 347.9255023437205,
+    "cover95": 0.9764705882352941,
+    "width95": 588.1345668890849,
+    "rule_mae": 126.39901960784314
+   },
+   "against": {
+    "last_value": {
+     "mae": 142.7058823529412,
+     "gain_pct": 22.43290568335835,
+     "p_value": 4.0818722634745236e-10
+    },
+    "seasonal_naive": {
+     "mae": 159.92156862745097,
+     "gain_pct": 30.78306615540486,
+     "p_value": 5.834365958653952e-11
+    },
+    "average_change": {
+     "mae": 124.760588390335,
+     "gain_pct": 11.275822125990597,
+     "p_value": 0.003698625113567953
+    },
+    "rolling_mean": {
+     "mae": 126.39901960784314,
+     "gain_pct": 12.425897998632108,
+     "p_value": 0.00021634199413215574
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 274.032242728348
+  },
+  {
+   "key": "W.imports.GASOLINE.P1",
+   "name": "Total motor gasoline imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 128.83760896493496,
+    "rmse": 164.27801477138587,
+    "bias": -17.817572415001656,
+    "direction": 0.7058823529411765,
+    "cover80": 0.7993311036789298,
+    "width80": 438.5509965201619,
+    "cover95": 0.9464882943143813,
+    "width95": 726.9787071243956,
+    "rule_mae": 142.60635452113718
+   },
+   "test": {
+    "n": 251,
+    "mae": 112.09272565867528,
+    "rmse": 142.31734932926878,
+    "bias": 22.797120248546115,
+    "direction": 0.7689243027888446,
+    "cover80": 0.8406374501992032,
+    "width80": 406.64595333267727,
+    "cover95": 0.9760956175298805,
+    "width95": 627.9636186895949,
+    "rule_mae": 124.80139429047713
+   },
+   "against": {
+    "last_value": {
+     "mae": 162.402390438247,
+     "gain_pct": 30.9784016379376,
+     "p_value": 3.0481419578092033e-09
+    },
+    "seasonal_naive": {
+     "mae": 160.3625498007968,
+     "gain_pct": 30.100434423175837,
+     "p_value": 3.549644817458782e-09
+    },
+    "average_change": {
+     "mae": 124.80139429047713,
+     "gain_pct": 10.183114302571205,
+     "p_value": 0.043052987312445744
+    },
+    "rolling_mean": {
+     "mae": 143.94721115537848,
+     "gain_pct": 22.12928283988709,
+     "p_value": 1.6794225676685063e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 266.46569239502446
+  },
+  {
+   "key": "W.imports.GASOLINE.P1",
+   "name": "Total motor gasoline imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 136.60956047447485,
+    "rmse": 172.69984919799947,
+    "bias": -22.725335149272887,
+    "direction": 0.7393767705382436,
+    "cover80": 0.8109965635738832,
+    "width80": 462.45477131022255,
+    "cover95": 0.9553264604810997,
+    "width95": 696.6292915513591,
+    "rule_mae": 153.12944923854835
+   },
+   "test": {
+    "n": 247,
+    "mae": 113.53285124998112,
+    "rmse": 145.78087361800237,
+    "bias": 27.69401508281912,
+    "direction": 0.7408906882591093,
+    "cover80": 0.8582995951417004,
+    "width80": 425.7898239252751,
+    "cover95": 0.9595141700404858,
+    "width95": 631.1773690824919,
+    "rule_mae": 131.22429114078466
+   },
+   "against": {
+    "last_value": {
+     "mae": 173.748987854251,
+     "gain_pct": 34.65697115587347,
+     "p_value": 1.0901136251753292e-10
+    },
+    "seasonal_naive": {
+     "mae": 159.8825910931174,
+     "gain_pct": 28.989860325782235,
+     "p_value": 4.1341134446859705e-08
+    },
+    "average_change": {
+     "mae": 131.22429114078466,
+     "gain_pct": 13.481833079077699,
+     "p_value": 0.007818455257919561
+    },
+    "rolling_mean": {
+     "mae": 159.6568825910931,
+     "gain_pct": 28.889472594327813,
+     "p_value": 1.6051195687478934e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 270.9406049675693
+  },
+  {
+   "key": "W.imports.GASOLINE.P2",
+   "name": "Total motor gasoline imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 3.1854166018188814,
+    "rmse": 5.163449419333098,
+    "bias": -0.41604497571256843,
+    "direction": 0.714859437751004,
+    "cover80": 0.8274760383386581,
+    "width80": 11.629252233584412,
+    "cover95": 0.9424920127795527,
+    "width95": 21.09249067947668,
+    "rule_mae": 3.2732876712328767
+   },
+   "test": {
+    "n": 256,
+    "mae": 4.93908746138884,
+    "rmse": 7.183762052639674,
+    "bias": -1.063220983737156,
+    "direction": 0.7623318385650224,
+    "cover80": 0.7734375,
+    "width80": 16.288491214169614,
+    "cover95": 0.94921875,
+    "width95": 36.91750597395158,
+    "rule_mae": 5.0595703125
+   },
+   "against": {
+    "last_value": {
+     "mae": 5.66796875,
+     "gain_pct": 12.859656091278914,
+     "p_value": 0.013839987856654967
+    },
+    "seasonal_naive": {
+     "mae": 8.1875,
+     "gain_pct": 39.67526764715921,
+     "p_value": 1.3017757788129217e-12
+    },
+    "average_change": {
+     "mae": 5.547460938256898,
+     "gain_pct": 10.966701408792956,
+     "p_value": 0.0003883575484020541
+    },
+    "rolling_mean": {
+     "mae": 5.0595703125,
+     "gain_pct": 2.38128622925744,
+     "p_value": 0.3173772068476163
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 12.004851209600636
+  },
+  {
+   "key": "W.imports.GASOLINE.P2",
+   "name": "Total motor gasoline imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 3.7078200435788338,
+    "rmse": 5.732507067119625,
+    "bias": -0.31509382732820684,
+    "direction": 0.7089552238805971,
+    "cover80": 0.8469055374592834,
+    "width80": 13.321805177815762,
+    "cover95": 0.9413680781758957,
+    "width95": 22.27956972188491,
+    "rule_mae": 3.9081491712707184
+   },
+   "test": {
+    "n": 255,
+    "mae": 5.633138452123467,
+    "rmse": 8.117977054106865,
+    "bias": -1.3547386448594236,
+    "direction": 0.7142857142857143,
+    "cover80": 0.7607843137254902,
+    "width80": 17.178053908758592,
+    "cover95": 0.9450980392156862,
+    "width95": 40.88874627656575,
+    "rule_mae": 6.092156862745098
+   },
+   "against": {
+    "last_value": {
+     "mae": 6.623529411764705,
+     "gain_pct": 14.952616619805548,
+     "p_value": 0.0009135384739561104
+    },
+    "seasonal_naive": {
+     "mae": 8.215686274509803,
+     "gain_pct": 31.43435296938022,
+     "p_value": 9.446779837383651e-06
+    },
+    "average_change": {
+     "mae": 6.368823532622603,
+     "gain_pct": 11.551349738782758,
+     "p_value": 0.010083363619965546
+    },
+    "rolling_mean": {
+     "mae": 6.092156862745098,
+     "gain_pct": 7.534579640071826,
+     "p_value": 0.046746573118105816
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 11.738132911993024
+  },
+  {
+   "key": "W.imports.GASOLINE.P2",
+   "name": "Total motor gasoline imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 4.2767817150941,
+    "rmse": 6.082717543618339,
+    "bias": -0.17701454026917912,
+    "direction": 0.7208480565371025,
+    "cover80": 0.8394648829431438,
+    "width80": 16.026648851370876,
+    "cover95": 0.9431438127090301,
+    "width95": 24.088943267744437,
+    "rule_mae": 4.604748603351955
+   },
+   "test": {
+    "n": 251,
+    "mae": 6.178690972765314,
+    "rmse": 8.770656477049888,
+    "bias": -1.7783083506288813,
+    "direction": 0.7489361702127659,
+    "cover80": 0.7848605577689243,
+    "width80": 18.37647236428571,
+    "cover95": 0.9362549800796812,
+    "width95": 45.97092044177017,
+    "rule_mae": 6.7629482071713145
+   },
+   "against": {
+    "last_value": {
+     "mae": 7.49402390438247,
+     "gain_pct": 17.551757886013085,
+     "p_value": 0.002357896212195301
+    },
+    "seasonal_naive": {
+     "mae": 8.302788844621514,
+     "gain_pct": 25.582944617845783,
+     "p_value": 0.0014361185499003183
+    },
+    "average_change": {
+     "mae": 6.536055778368697,
+     "gain_pct": 5.46759112408578,
+     "p_value": 0.35981010379949807
+    },
+    "rolling_mean": {
+     "mae": 6.7629482071713145,
+     "gain_pct": 8.639090770892855,
+     "p_value": 0.11806991042482794
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 12.516307194440849
+  },
+  {
+   "key": "W.imports.GASOLINE.P2",
+   "name": "Total motor gasoline imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 4.566162059398494,
+    "rmse": 6.277344614826467,
+    "bias": -0.056182640416088406,
+    "direction": 0.7184115523465704,
+    "cover80": 0.8797250859106529,
+    "width80": 17.39831964961081,
+    "cover95": 0.9312714776632303,
+    "width95": 23.14693234323225,
+    "rule_mae": 4.922316384180791
+   },
+   "test": {
+    "n": 247,
+    "mae": 6.6460286338774806,
+    "rmse": 9.594012290482286,
+    "bias": -2.047905473554108,
+    "direction": 0.7639484978540773,
+    "cover80": 0.7530364372469636,
+    "width80": 17.282121958117,
+    "cover95": 0.9352226720647774,
+    "width95": 46.330174606610875,
+    "rule_mae": 7.480769230769231
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.37246963562753,
+     "gain_pct": 20.62045103637632,
+     "p_value": 9.591839959499776e-05
+    },
+    "seasonal_naive": {
+     "mae": 8.348178137651821,
+     "gain_pct": 20.389472717374503,
+     "p_value": 0.0212556026062646
+    },
+    "average_change": {
+     "mae": 7.380364366807114,
+     "gain_pct": 9.949857438370902,
+     "p_value": 0.08128257771837688
+    },
+    "rolling_mean": {
+     "mae": 7.480769230769231,
+     "gain_pct": 11.15848612811594,
+     "p_value": 0.033667120518740844
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 11.28625015205976
+  },
+  {
+   "key": "W.imports.GASOLINE.P3",
+   "name": "Total motor gasoline imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 36.14780264922264,
+    "rmse": 48.7664086207874,
+    "bias": -4.378678719911593,
+    "direction": 0.6897590361445783,
+    "cover80": 0.8338658146964856,
+    "width80": 162.58571915157458,
+    "cover95": 0.9616613418530351,
+    "width95": 296.06218401365635,
+    "rule_mae": 38.798630136986304
+   },
+   "test": {
+    "n": 256,
+    "mae": 27.417912329232873,
+    "rmse": 36.544193350596125,
+    "bias": 0.7037246519226634,
+    "direction": 0.708502024291498,
+    "cover80": 0.8203125,
+    "width80": 89.68984799504696,
+    "cover95": 0.9453125,
+    "width95": 155.17189759046846,
+    "rule_mae": 28.8916015625
+   },
+   "against": {
+    "last_value": {
+     "mae": 34.92578125,
+     "gain_pct": 21.496638448902637,
+     "p_value": 3.337205904962522e-06
+    },
+    "seasonal_naive": {
+     "mae": 40.41015625,
+     "gain_pct": 32.15093710697327,
+     "p_value": 2.4852552976407536e-08
+    },
+    "average_change": {
+     "mae": 35.709960988825244,
+     "gain_pct": 23.220548076731895,
+     "p_value": 6.335042096646272e-09
+    },
+    "rolling_mean": {
+     "mae": 28.8916015625,
+     "gain_pct": 5.1007529993765015,
+     "p_value": 0.0009389451683195254
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 11.95504547975345
+  },
+  {
+   "key": "W.imports.GASOLINE.P3",
+   "name": "Total motor gasoline imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 38.755704517925096,
+    "rmse": 51.82616308247963,
+    "bias": -6.703499069990724,
+    "direction": 0.6987951807228916,
+    "cover80": 0.8078175895765473,
+    "width80": 168.73414836745567,
+    "cover95": 0.9706840390879479,
+    "width95": 314.6632473138411,
+    "rule_mae": 42.38121546961326
+   },
+   "test": {
+    "n": 255,
+    "mae": 28.691570455564435,
+    "rmse": 38.01669605479294,
+    "bias": 1.1063796467407623,
+    "direction": 0.7028112449799196,
+    "cover80": 0.8274509803921568,
+    "width80": 100.33679643366844,
+    "cover95": 0.9529411764705882,
+    "width95": 173.2997099547771,
+    "rule_mae": 30.764705882352942
+   },
+   "against": {
+    "last_value": {
+     "mae": 38.08627450980392,
+     "gain_pct": 24.66690211934791,
+     "p_value": 2.457970241201611e-09
+    },
+    "seasonal_naive": {
+     "mae": 40.52156862745098,
+     "gain_pct": 29.194324337859957,
+     "p_value": 7.013190378962203e-06
+    },
+    "average_change": {
+     "mae": 37.909803975758365,
+     "gain_pct": 24.316225760725597,
+     "p_value": 2.196622935988929e-07
+    },
+    "rolling_mean": {
+     "mae": 30.764705882352942,
+     "gain_pct": 6.738681119580237,
+     "p_value": 0.004298550995785609
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 14.683396226850213
+  },
+  {
+   "key": "W.imports.GASOLINE.P3",
+   "name": "Total motor gasoline imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 39.87424156437289,
+    "rmse": 53.40183333286882,
+    "bias": -8.60780715433351,
+    "direction": 0.7151515151515152,
+    "cover80": 0.8294314381270903,
+    "width80": 178.56420954598076,
+    "cover95": 0.9632107023411371,
+    "width95": 327.43940606750965,
+    "rule_mae": 46.26187150837989
+   },
+   "test": {
+    "n": 251,
+    "mae": 28.242279428620776,
+    "rmse": 36.239995851008516,
+    "bias": 1.429388825019278,
+    "direction": 0.7459677419354839,
+    "cover80": 0.8605577689243028,
+    "width80": 100.27322333664434,
+    "cover95": 0.952191235059761,
+    "width95": 172.65168509304016,
+    "rule_mae": 31.52390438247012
+   },
+   "against": {
+    "last_value": {
+     "mae": 37.12749003984064,
+     "gain_pct": 23.931622099111337,
+     "p_value": 4.832596710614042e-06
+    },
+    "seasonal_naive": {
+     "mae": 40.65338645418327,
+     "gain_pct": 30.529085294160975,
+     "p_value": 6.171369567270354e-05
+    },
+    "average_change": {
+     "mae": 37.63545814964474,
+     "gain_pct": 24.958321707351484,
+     "p_value": 2.8134536390828475e-10
+    },
+    "rolling_mean": {
+     "mae": 31.52390438247012,
+     "gain_pct": 10.40995719957265,
+     "p_value": 0.008889609883760374
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 18.60857159242014
+  },
+  {
+   "key": "W.imports.GASOLINE.P3",
+   "name": "Total motor gasoline imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "seasonal_naive",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 41.194748548775046,
+    "rmse": 54.85308575059933,
+    "bias": -10.932551030044205,
+    "direction": 0.7694610778443114,
+    "cover80": 0.8247422680412371,
+    "width80": 179.85369422096628,
+    "cover95": 0.9587628865979382,
+    "width95": 367.06450745305364,
+    "rule_mae": 48.17231638418079
+   },
+   "test": {
+    "n": 247,
+    "mae": 28.87407665579269,
+    "rmse": 37.29862275248894,
+    "bias": 1.8462444167413947,
+    "direction": 0.7625,
+    "cover80": 0.8421052631578947,
+    "width80": 100.79121640610464,
+    "cover95": 0.951417004048583,
+    "width95": 179.98715112646937,
+    "rule_mae": 40.27935222672065
+   },
+   "against": {
+    "last_value": {
+     "mae": 39.68421052631579,
+     "gain_pct": 27.240390389912317,
+     "p_value": 6.133614246951413e-07
+    },
+    "seasonal_naive": {
+     "mae": 40.27935222672065,
+     "gain_pct": 28.315439401137866,
+     "p_value": 0.00020129224410372256
+    },
+    "average_change": {
+     "mae": 42.42044536464576,
+     "gain_pct": 31.933584365766578,
+     "p_value": 7.209186180490655e-11
+    },
+    "rolling_mean": {
+     "mae": 35.79858299595141,
+     "gain_pct": 19.3429620969686,
+     "p_value": 4.5602174069352155e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 24.554931333244557
+  },
+  {
+   "key": "W.imports.GASOLINE.P5",
+   "name": "Total motor gasoline imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 27.75858178484277,
+    "rmse": 42.66586049255212,
+    "bias": -4.276098424640828,
+    "direction": 0.7286135693215339,
+    "cover80": 0.8498402555910544,
+    "width80": 96.08747235640224,
+    "cover95": 0.9648562300319489,
+    "width95": 217.05244412829833,
+    "rule_mae": 28.684931506849313
+   },
+   "test": {
+    "n": 256,
+    "mae": 46.037315712994186,
+    "rmse": 58.836027760190206,
+    "bias": -4.534809922457452,
+    "direction": 0.7193675889328063,
+    "cover80": 0.86328125,
+    "width80": 170.77042112514306,
+    "cover95": 0.9765625,
+    "width95": 346.4780969516055,
+    "rule_mae": 47.6591796875
+   },
+   "against": {
+    "last_value": {
+     "mae": 54.2578125,
+     "gain_pct": 15.150807613200056,
+     "p_value": 0.001374600325204521
+    },
+    "seasonal_naive": {
+     "mae": 70.01171875,
+     "gain_pct": 34.243414481244706,
+     "p_value": 4.063383767479244e-12
+    },
+    "average_change": {
+     "mae": 48.50234371820008,
+     "gain_pct": 5.082286372649891,
+     "p_value": 0.1327205061872043
+    },
+    "rolling_mean": {
+     "mae": 47.6591796875,
+     "gain_pct": 3.403046349392358,
+     "p_value": 0.06888844732233022
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 35.0165578599984
+  },
+  {
+   "key": "W.imports.GASOLINE.P5",
+   "name": "Total motor gasoline imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 29.918587110401848,
+    "rmse": 45.46054426763854,
+    "bias": -5.435846711875731,
+    "direction": 0.6848137535816619,
+    "cover80": 0.8403908794788274,
+    "width80": 107.85838561646034,
+    "cover95": 0.9674267100977199,
+    "width95": 230.67184179823303,
+    "rule_mae": 31.415745856353592
+   },
+   "test": {
+    "n": 255,
+    "mae": 51.94902064436958,
+    "rmse": 67.68801155587897,
+    "bias": -6.066773460833422,
+    "direction": 0.6892430278884463,
+    "cover80": 0.8313725490196079,
+    "width80": 188.00171698268787,
+    "cover95": 0.9647058823529412,
+    "width95": 342.7245323637568,
+    "rule_mae": 56.47156862745098
+   },
+   "against": {
+    "last_value": {
+     "mae": 60.537254901960786,
+     "gain_pct": 14.186692593675954,
+     "p_value": 0.0007213390983858726
+    },
+    "seasonal_naive": {
+     "mae": 70.07058823529412,
+     "gain_pct": 25.861874500144154,
+     "p_value": 1.2729892877040937e-05
+    },
+    "average_change": {
+     "mae": 54.408627403971906,
+     "gain_pct": 4.5206190212083275,
+     "p_value": 0.27699412561095405
+    },
+    "rolling_mean": {
+     "mae": 56.47156862745098,
+     "gain_pct": 8.008539682892701,
+     "p_value": 0.0021588964653721913
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 39.11086738835256
+  },
+  {
+   "key": "W.imports.GASOLINE.P5",
+   "name": "Total motor gasoline imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 32.77224496765608,
+    "rmse": 48.59353921263815,
+    "bias": -6.288072173782592,
+    "direction": 0.6618075801749271,
+    "cover80": 0.842809364548495,
+    "width80": 110.4084908432903,
+    "cover95": 0.9698996655518395,
+    "width95": 259.8817017204352,
+    "rule_mae": 36.805865921787706
+   },
+   "test": {
+    "n": 251,
+    "mae": 55.95580324367469,
+    "rmse": 72.88411175775833,
+    "bias": -7.2286657958839635,
+    "direction": 0.6910569105691057,
+    "cover80": 0.8406374501992032,
+    "width80": 192.8650418068245,
+    "cover95": 0.9442231075697212,
+    "width95": 351.6363446393843,
+    "rule_mae": 64.36553784860558
+   },
+   "against": {
+    "last_value": {
+     "mae": 69.99203187250995,
+     "gain_pct": 20.054037943064962,
+     "p_value": 2.7829630470057253e-06
+    },
+    "seasonal_naive": {
+     "mae": 70.42231075697211,
+     "gain_pct": 20.5425061430055,
+     "p_value": 0.0013000065328279374
+    },
+    "average_change": {
+     "mae": 57.54183271151631,
+     "gain_pct": 2.7563068347042696,
+     "p_value": 0.5705430951604148
+    },
+    "rolling_mean": {
+     "mae": 64.36553784860558,
+     "gain_pct": 13.065585849234207,
+     "p_value": 0.0017403816914194497
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 50.577266737868065
+  },
+  {
+   "key": "W.imports.GASOLINE.P5",
+   "name": "Total motor gasoline imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "GASOLINE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 32.38004194823176,
+    "rmse": 49.47326642725591,
+    "bias": -7.971608153657374,
+    "direction": 0.7302052785923754,
+    "cover80": 0.8281786941580757,
+    "width80": 103.7221591044143,
+    "cover95": 0.9656357388316151,
+    "width95": 264.10863451607736,
+    "rule_mae": 37.19703389830509
+   },
+   "test": {
+    "n": 247,
+    "mae": 55.40699619860969,
+    "rmse": 73.51702351779687,
+    "bias": -8.456483194267955,
+    "direction": 0.7306122448979592,
+    "cover80": 0.8582995951417004,
+    "width80": 201.93129004655233,
+    "cover95": 0.9595141700404858,
+    "width95": 369.67364033485256,
+    "rule_mae": 69.98380566801619
+   },
+   "against": {
+    "last_value": {
+     "mae": 75.45344129554655,
+     "gain_pct": 26.567966619860528,
+     "p_value": 6.839296145265847e-07
+    },
+    "seasonal_naive": {
+     "mae": 70.25101214574899,
+     "gain_pct": 21.12996737519253,
+     "p_value": 0.0013144285237409836
+    },
+    "average_change": {
+     "mae": 61.605263224025315,
+     "gain_pct": 10.061262140664596,
+     "p_value": 0.05971615668761489
+    },
+    "rolling_mean": {
+     "mae": 69.98380566801619,
+     "gain_pct": 20.82883222806552,
+     "p_value": 3.1984353542747757e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 75.13438936544708
+  },
+  {
+   "key": "W.imports.DISTILLATE.US",
+   "name": "Distillate fuel oil imports, United States",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 60.66981327388163,
+    "rmse": 82.66959309677863,
+    "bias": -4.7178745446288275,
+    "direction": 0.7068493150684931,
+    "cover80": 0.7795527156549521,
+    "width80": 191.834896965014,
+    "cover95": 0.9488817891373802,
+    "width95": 321.2405531178542,
+    "rule_mae": 65.56712328767124
+   },
+   "test": {
+    "n": 256,
+    "mae": 46.80734850464757,
+    "rmse": 64.73130105354903,
+    "bias": 6.3123639225552095,
+    "direction": 0.70703125,
+    "cover80": 0.87890625,
+    "width80": 193.86745757417427,
+    "cover95": 0.984375,
+    "width95": 324.2538120189371,
+    "rule_mae": 48.8369140625
+   },
+   "against": {
+    "last_value": {
+     "mae": 53.94921875,
+     "gain_pct": 13.238134695606563,
+     "p_value": 0.010149307153499456
+    },
+    "seasonal_naive": {
+     "mae": 70.46484375,
+     "gain_pct": 33.573472935363505,
+     "p_value": 4.7764840250294087e-08
+    },
+    "average_change": {
+     "mae": 54.3787108158147,
+     "gain_pct": 13.923394279816549,
+     "p_value": 0.0012324949827265598
+    },
+    "rolling_mean": {
+     "mae": 48.8369140625,
+     "gain_pct": 4.155802218082516,
+     "p_value": 0.05178601820438222
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 128.57844705952843
+  },
+  {
+   "key": "W.imports.DISTILLATE.US",
+   "name": "Distillate fuel oil imports, United States",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 64.36823870527617,
+    "rmse": 89.75334394678211,
+    "bias": -6.4539458897798365,
+    "direction": 0.6629526462395543,
+    "cover80": 0.742671009771987,
+    "width80": 186.17095025813634,
+    "cover95": 0.9185667752442996,
+    "width95": 315.2134547989326,
+    "rule_mae": 72.61256906077348
+   },
+   "test": {
+    "n": 255,
+    "mae": 51.561999192100956,
+    "rmse": 70.8185222032342,
+    "bias": 9.898952315561262,
+    "direction": 0.7165354330708661,
+    "cover80": 0.8901960784313725,
+    "width80": 210.55631568139273,
+    "cover95": 0.984313725490196,
+    "width95": 373.55962067564843,
+    "rule_mae": 60.911764705882355
+   },
+   "against": {
+    "last_value": {
+     "mae": 64.56078431372549,
+     "gain_pct": 20.134180927013645,
+     "p_value": 0.0001126027649646046
+    },
+    "seasonal_naive": {
+     "mae": 68.85882352941177,
+     "gain_pct": 25.119256256132218,
+     "p_value": 0.0004392907494465969
+    },
+    "average_change": {
+     "mae": 61.620784384312536,
+     "gain_pct": 16.323688983700034,
+     "p_value": 0.0021718194683999054
+    },
+    "rolling_mean": {
+     "mae": 60.911764705882355,
+     "gain_pct": 15.349687468303596,
+     "p_value": 0.0005348182583446922
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 141.93019724958484
+  },
+  {
+   "key": "W.imports.DISTILLATE.US",
+   "name": "Distillate fuel oil imports, United States",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 68.30939827460939,
+    "rmse": 95.18588645886827,
+    "bias": -8.996533124382266,
+    "direction": 0.7513966480446927,
+    "cover80": 0.7525083612040134,
+    "width80": 199.8568036675963,
+    "cover95": 0.9230769230769231,
+    "width95": 351.7984299828636,
+    "rule_mae": 78.87569827767682
+   },
+   "test": {
+    "n": 251,
+    "mae": 51.40388700285777,
+    "rmse": 69.10690149743176,
+    "bias": 17.140404188790626,
+    "direction": 0.7529880478087649,
+    "cover80": 0.8804780876494024,
+    "width80": 219.262560451917,
+    "cover95": 0.9840637450199203,
+    "width95": 388.51268708302945,
+    "rule_mae": 59.35478085618796
+   },
+   "against": {
+    "last_value": {
+     "mae": 70.54581673306772,
+     "gain_pct": 27.134039432330148,
+     "p_value": 1.6077758733673952e-06
+    },
+    "seasonal_naive": {
+     "mae": 68.54581673306772,
+     "gain_pct": 25.00798815624934,
+     "p_value": 0.001649589061524596
+    },
+    "average_change": {
+     "mae": 59.35478085618796,
+     "gain_pct": 13.395540744383483,
+     "p_value": 0.048165394380316515
+    },
+    "rolling_mean": {
+     "mae": 62.4003984063745,
+     "gain_pct": 17.622501914015633,
+     "p_value": 0.006464883456180147
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 158.82507394786492
+  },
+  {
+   "key": "W.imports.DISTILLATE.US",
+   "name": "Distillate fuel oil imports, United States",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 70.33251292216438,
+    "rmse": 98.54516200478614,
+    "bias": -9.504617392929182,
+    "direction": 0.7329545454545454,
+    "cover80": 0.7594501718213058,
+    "width80": 200.29933500330827,
+    "cover95": 0.9037800687285223,
+    "width95": 330.4914210844278,
+    "rule_mae": 80.49971780460719
+   },
+   "test": {
+    "n": 247,
+    "mae": 52.17243795320298,
+    "rmse": 69.33654208174146,
+    "bias": 20.208474320033773,
+    "direction": 0.7591836734693878,
+    "cover80": 0.9109311740890689,
+    "width80": 221.52581160750293,
+    "cover95": 0.9878542510121457,
+    "width95": 420.8315610419287,
+    "rule_mae": 60.40101230004474
+   },
+   "against": {
+    "last_value": {
+     "mae": 76.08502024291498,
+     "gain_pct": 31.428765101680757,
+     "p_value": 7.414287181826833e-05
+    },
+    "seasonal_naive": {
+     "mae": 64.48178137651821,
+     "gain_pct": 19.08964541695777,
+     "p_value": 0.00822400237652892
+    },
+    "average_change": {
+     "mae": 60.40101230004474,
+     "gain_pct": 13.623239137062715,
+     "p_value": 0.10213439052532862
+    },
+    "rolling_mean": {
+     "mae": 68.73380566801619,
+     "gain_pct": 24.09493778767976,
+     "p_value": 0.0029401865434320637
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 141.98677870124232
+  },
+  {
+   "key": "W.imports.DISTILLATE.P1",
+   "name": "Distillate fuel oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 57.115184218132974,
+    "rmse": 80.34705237689876,
+    "bias": -7.56558999253713,
+    "direction": 0.7174515235457064,
+    "cover80": 0.7955271565495208,
+    "width80": 175.73202101506996,
+    "cover95": 0.9456869009584664,
+    "width95": 323.8118965921123,
+    "rule_mae": 61.534246575342465
+   },
+   "test": {
+    "n": 256,
+    "mae": 43.478606730492544,
+    "rmse": 63.06982495688878,
+    "bias": 3.073749821708862,
+    "direction": 0.7091633466135459,
+    "cover80": 0.890625,
+    "width80": 176.76767810776096,
+    "cover95": 0.984375,
+    "width95": 313.3566863627078,
+    "rule_mae": 45.6826171875
+   },
+   "against": {
+    "last_value": {
+     "mae": 51.4296875,
+     "gain_pct": 15.460099323970145,
+     "p_value": 0.0035397569351120197
+    },
+    "seasonal_naive": {
+     "mae": 69.09765625,
+     "gain_pct": 37.07658249190972,
+     "p_value": 1.1650480162495111e-08
+    },
+    "average_change": {
+     "mae": 52.488867285574905,
+     "gain_pct": 17.166041145564172,
+     "p_value": 0.00010665578416292924
+    },
+    "rolling_mean": {
+     "mae": 45.6826171875,
+     "gain_pct": 4.824615122118114,
+     "p_value": 0.020733431626598357
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 99.24503201502813
+  },
+  {
+   "key": "W.imports.DISTILLATE.P1",
+   "name": "Distillate fuel oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 61.3899071266427,
+    "rmse": 87.72601194497362,
+    "bias": -10.771524222526137,
+    "direction": 0.7214484679665738,
+    "cover80": 0.749185667752443,
+    "width80": 176.447403954076,
+    "cover95": 0.9218241042345277,
+    "width95": 331.67829051301055,
+    "rule_mae": 68.05317679558011
+   },
+   "test": {
+    "n": 255,
+    "mae": 48.76088690068522,
+    "rmse": 69.58965381489362,
+    "bias": 5.933732336037073,
+    "direction": 0.6944444444444444,
+    "cover80": 0.8823529411764706,
+    "width80": 196.46523066878385,
+    "cover95": 0.984313725490196,
+    "width95": 369.8050926343741,
+    "rule_mae": 57.04509803921569
+   },
+   "against": {
+    "last_value": {
+     "mae": 60.15294117647059,
+     "gain_pct": 18.938482562913283,
+     "p_value": 0.0003618714488804177
+    },
+    "seasonal_naive": {
+     "mae": 67.08235294117647,
+     "gain_pct": 27.31190132307534,
+     "p_value": 0.0003030429166243982
+    },
+    "average_change": {
+     "mae": 59.907843035316176,
+     "gain_pct": 18.60683938839148,
+     "p_value": 0.00025928018664165913
+    },
+    "rolling_mean": {
+     "mae": 57.04509803921569,
+     "gain_pct": 14.522213868114452,
+     "p_value": 0.001968627783970268
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 111.3001383277682
+  },
+  {
+   "key": "W.imports.DISTILLATE.P1",
+   "name": "Distillate fuel oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 65.72787492551497,
+    "rmse": 93.11785969137033,
+    "bias": -15.099731000658963,
+    "direction": 0.7528089887640449,
+    "cover80": 0.7558528428093646,
+    "width80": 185.08127454379465,
+    "cover95": 0.9297658862876255,
+    "width95": 359.2827107670535,
+    "rule_mae": 72.93868714911633
+   },
+   "test": {
+    "n": 251,
+    "mae": 48.2084745275525,
+    "rmse": 67.01203295389027,
+    "bias": 12.262601383293111,
+    "direction": 0.7217741935483871,
+    "cover80": 0.9043824701195219,
+    "width80": 205.89610287147374,
+    "cover95": 0.9840637450199203,
+    "width95": 388.674322628387,
+    "rule_mae": 58.285258787546795
+   },
+   "against": {
+    "last_value": {
+     "mae": 66.56175298804781,
+     "gain_pct": 27.573309951423496,
+     "p_value": 2.5640256610422495e-05
+    },
+    "seasonal_naive": {
+     "mae": 66.57370517928287,
+     "gain_pct": 27.586312947841552,
+     "p_value": 0.0014083780678971816
+    },
+    "average_change": {
+     "mae": 58.285258787546795,
+     "gain_pct": 17.288735556145973,
+     "p_value": 0.009516410748577038
+    },
+    "rolling_mean": {
+     "mae": 61.63446215139442,
+     "gain_pct": 21.7832478052024,
+     "p_value": 0.0013650619166276085
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 126.8532945855426
+  },
+  {
+   "key": "W.imports.DISTILLATE.P1",
+   "name": "Distillate fuel oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 68.61011806148178,
+    "rmse": 97.33606586568251,
+    "bias": -16.764673572037122,
+    "direction": 0.7677053824362606,
+    "cover80": 0.7422680412371134,
+    "width80": 186.89531739059385,
+    "cover95": 0.9072164948453608,
+    "width95": 344.1888051839462,
+    "rule_mae": 77.07330502814769
+   },
+   "test": {
+    "n": 247,
+    "mae": 48.647939952923124,
+    "rmse": 66.99533375121271,
+    "bias": 14.968967746838995,
+    "direction": 0.7773279352226721,
+    "cover80": 0.9190283400809717,
+    "width80": 207.82265043358368,
+    "cover95": 0.9878542510121457,
+    "width95": 421.514972296526,
+    "rule_mae": 59.648785180337576
+   },
+   "against": {
+    "last_value": {
+     "mae": 75.68016194331983,
+     "gain_pct": 35.719032962221085,
+     "p_value": 6.881899036811179e-06
+    },
+    "seasonal_naive": {
+     "mae": 62.421052631578945,
+     "gain_pct": 22.064851677441876,
+     "p_value": 0.0030924169116329945
+    },
+    "average_change": {
+     "mae": 59.648785180337576,
+     "gain_pct": 18.442697859068446,
+     "p_value": 0.018872219287723164
+    },
+    "rolling_mean": {
+     "mae": 68.84716599190283,
+     "gain_pct": 29.33922660136127,
+     "p_value": 0.0009493753464257185
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 111.16502950729719
+  },
+  {
+   "key": "W.imports.DISTILLATE.P2",
+   "name": "Distillate fuel oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 3.088015955859771,
+    "rmse": 6.683362471654103,
+    "bias": -0.4447323605690309,
+    "direction": 0.6824817518248175,
+    "cover80": 0.6805111821086262,
+    "width80": 6.6280424062461565,
+    "cover95": 0.9233226837060703,
+    "width95": 22.0984007957185,
+    "rule_mae": 3.213013698630137
+   },
+   "test": {
+    "n": 256,
+    "mae": 5.647823199551832,
+    "rmse": 8.333789069699415,
+    "bias": -0.5961851902669124,
+    "direction": 0.720164609053498,
+    "cover80": 0.89453125,
+    "width80": 25.171874987983788,
+    "cover95": 0.99609375,
+    "width95": 62.897313612528926,
+    "rule_mae": 5.98828125
+   },
+   "against": {
+    "last_value": {
+     "mae": 7.296875,
+     "gain_pct": 22.59942510250166,
+     "p_value": 1.793025540367812e-05
+    },
+    "seasonal_naive": {
+     "mae": 7.9609375,
+     "gain_pct": 29.05580279267571,
+     "p_value": 1.3383851895119214e-06
+    },
+    "average_change": {
+     "mae": 6.637304692388891,
+     "gain_pct": 14.907881115834787,
+     "p_value": 1.2414162695594447e-05
+    },
+    "rolling_mean": {
+     "mae": 5.98828125,
+     "gain_pct": 5.68540514773197,
+     "p_value": 0.0002349565216417161
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 13.333704327891004
+  },
+  {
+   "key": "W.imports.DISTILLATE.P2",
+   "name": "Distillate fuel oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 3.64552549935296,
+    "rmse": 7.687105562609458,
+    "bias": -0.5059338270630219,
+    "direction": 0.693950177935943,
+    "cover80": 0.6938110749185668,
+    "width80": 8.262945944782611,
+    "cover95": 0.9315960912052117,
+    "width95": 31.55793850618571,
+    "rule_mae": 3.9198895027624308
+   },
+   "test": {
+    "n": 255,
+    "mae": 5.610309288132115,
+    "rmse": 8.308376165459034,
+    "bias": -0.5060066261356693,
+    "direction": 0.7148936170212766,
+    "cover80": 0.9333333333333333,
+    "width80": 28.37952728014391,
+    "cover95": 0.9882352941176471,
+    "width95": 69.73825342165973,
+    "rule_mae": 6.061764705882353
+   },
+   "against": {
+    "last_value": {
+     "mae": 6.796078431372549,
+     "gain_pct": 17.447843711847135,
+     "p_value": 0.0007783937502959819
+    },
+    "seasonal_naive": {
+     "mae": 7.890196078431373,
+     "gain_pct": 28.895185463534332,
+     "p_value": 2.7530994894492567e-05
+    },
+    "average_change": {
+     "mae": 6.434313720560813,
+     "gain_pct": 12.806407461849378,
+     "p_value": 0.0015194967884691636
+    },
+    "rolling_mean": {
+     "mae": 6.061764705882353,
+     "gain_pct": 7.447590588795771,
+     "p_value": 0.0020777609658725956
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 13.106683011705027
+  },
+  {
+   "key": "W.imports.DISTILLATE.P2",
+   "name": "Distillate fuel oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 3.80203033132593,
+    "rmse": 7.895617240606424,
+    "bias": -0.5566984788614547,
+    "direction": 0.6734006734006734,
+    "cover80": 0.6588628762541806,
+    "width80": 8.956283324027655,
+    "cover95": 0.8929765886287625,
+    "width95": 29.092368196242766,
+    "rule_mae": 4.201117318435754
+   },
+   "test": {
+    "n": 251,
+    "mae": 6.097601485419162,
+    "rmse": 8.761647371121306,
+    "bias": -0.5030698228766913,
+    "direction": 0.7435897435897436,
+    "cover80": 0.9362549800796812,
+    "width80": 29.618460495721845,
+    "cover95": 0.9920318725099602,
+    "width95": 69.82347427336803,
+    "rule_mae": 7.030876494023905
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.215139442231076,
+     "gain_pct": 25.776043994170237,
+     "p_value": 4.574008807644106e-07
+    },
+    "seasonal_naive": {
+     "mae": 7.876494023904383,
+     "gain_pct": 22.584826866959553,
+     "p_value": 0.005069172898631404
+    },
+    "average_change": {
+     "mae": 7.112948209281542,
+     "gain_pct": 14.274625569991839,
+     "p_value": 0.0036063639632813046
+    },
+    "rolling_mean": {
+     "mae": 7.030876494023905,
+     "gain_pct": 13.273949690312536,
+     "p_value": 0.008415061639633539
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 11.75348562765065
+  },
+  {
+   "key": "W.imports.DISTILLATE.P2",
+   "name": "Distillate fuel oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 3.9773025262818087,
+    "rmse": 8.00949085227831,
+    "bias": -0.6311666759933814,
+    "direction": 0.6677631578947368,
+    "cover80": 0.6563573883161512,
+    "width80": 9.620198790906125,
+    "cover95": 0.8831615120274914,
+    "width95": 30.02616205568336,
+    "rule_mae": 4.3658192090395485
+   },
+   "test": {
+    "n": 247,
+    "mae": 6.116434609106793,
+    "rmse": 8.861817242826673,
+    "bias": -0.5112661518117699,
+    "direction": 0.7361702127659574,
+    "cover80": 0.9433198380566802,
+    "width80": 32.32490930072713,
+    "cover95": 0.9959514170040485,
+    "width95": 73.56106458207364,
+    "rule_mae": 7.047570850202429
+   },
+   "against": {
+    "last_value": {
+     "mae": 8.109311740890687,
+     "gain_pct": 24.575169822796894,
+     "p_value": 0.00046292477772589706
+    },
+    "seasonal_naive": {
+     "mae": 7.898785425101215,
+     "gain_pct": 22.564871940062638,
+     "p_value": 0.004249118090316597
+    },
+    "average_change": {
+     "mae": 7.283603242936302,
+     "gain_pct": 16.024604785570084,
+     "p_value": 0.0004811777168364133
+    },
+    "rolling_mean": {
+     "mae": 7.047570850202429,
+     "gain_pct": 13.21215864142593,
+     "p_value": 0.041481866242368715
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 10.83036997106138
+  },
+  {
+   "key": "W.imports.DISTILLATE.P4",
+   "name": "Distillate fuel oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "last_value",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 1.3397886359890177,
+    "rmse": 2.1619539513751818,
+    "bias": -0.2666944566083296,
+    "direction": 0.7081339712918661,
+    "cover80": 0.8146964856230032,
+    "width80": 6.6557222045321485,
+    "cover95": 0.9552715654952076,
+    "width95": 15.497521546558916,
+    "rule_mae": 1.3945205479452054
+   },
+   "test": {
+    "n": 256,
+    "mae": 2.1239488339566894,
+    "rmse": 2.8704776418593188,
+    "bias": -0.39184506380317824,
+    "direction": 0.6839622641509434,
+    "cover80": 0.79296875,
+    "width80": 7.850253917370292,
+    "cover95": 0.96484375,
+    "width95": 17.311109829975848,
+    "rule_mae": 2.3203125
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.3203125,
+     "gain_pct": 8.46281119647938,
+     "p_value": 0.09402340676070439
+    },
+    "seasonal_naive": {
+     "mae": 4.19921875,
+     "gain_pct": 49.420381256473256,
+     "p_value": 1.5434563307648707e-21
+    },
+    "average_change": {
+     "mae": 2.4527343749584913,
+     "gain_pct": 13.404857222150934,
+     "p_value": 0.0001460126677787092
+    },
+    "rolling_mean": {
+     "mae": 2.2373046875,
+     "gain_pct": 5.066625666885638,
+     "p_value": 0.01077552249291653
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 9.519462951406386
+  },
+  {
+   "key": "W.imports.DISTILLATE.P4",
+   "name": "Distillate fuel oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 1.68613579666301,
+    "rmse": 2.619394570532862,
+    "bias": -0.37816219178544375,
+    "direction": 0.728744939271255,
+    "cover80": 0.8469055374592834,
+    "width80": 8.255656497768115,
+    "cover95": 0.9446254071661238,
+    "width95": 21.808142526013665,
+    "rule_mae": 1.8522099447513811
+   },
+   "test": {
+    "n": 255,
+    "mae": 2.591584139841375,
+    "rmse": 3.4301871171477454,
+    "bias": -0.5027519869783237,
+    "direction": 0.6728971962616822,
+    "cover80": 0.796078431372549,
+    "width80": 10.073991247044006,
+    "cover95": 0.9568627450980393,
+    "width95": 21.512753448198353,
+    "rule_mae": 2.683333333333333
+   },
+   "against": {
+    "last_value": {
+     "mae": 2.835294117647059,
+     "gain_pct": 8.595580130075986,
+     "p_value": 0.045327001904094624
+    },
+    "seasonal_naive": {
+     "mae": 4.203921568627451,
+     "gain_pct": 38.353175778026994,
+     "p_value": 8.226276649557575e-08
+    },
+    "average_change": {
+     "mae": 2.946470586594287,
+     "gain_pct": 12.044459169813459,
+     "p_value": 0.01169303075957135
+    },
+    "rolling_mean": {
+     "mae": 2.683333333333333,
+     "gain_pct": 3.4192246021847783,
+     "p_value": 0.3055376297643116
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 8.997391282290769
+  },
+  {
+   "key": "W.imports.DISTILLATE.P4",
+   "name": "Distillate fuel oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 1.8048327706899832,
+    "rmse": 2.757161712505104,
+    "bias": -0.4939502982829838,
+    "direction": 0.764,
+    "cover80": 0.8260869565217391,
+    "width80": 8.781600451489654,
+    "cover95": 0.9431438127090301,
+    "width95": 23.194180789054688,
+    "rule_mae": 2.0405027932960893
+   },
+   "test": {
+    "n": 251,
+    "mae": 2.9413407857584293,
+    "rmse": 3.9226539112401952,
+    "bias": -0.6250160579619368,
+    "direction": 0.676056338028169,
+    "cover80": 0.8087649402390438,
+    "width80": 11.165610803675001,
+    "cover95": 0.9601593625498008,
+    "width95": 22.92759988814343,
+    "rule_mae": 3.1294820717131473
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.298804780876494,
+     "gain_pct": 10.836167001767427,
+     "p_value": 0.047042211560486005
+    },
+    "seasonal_naive": {
+     "mae": 4.250996015936255,
+     "gain_pct": 30.80819707353648,
+     "p_value": 0.000631773396317019
+    },
+    "average_change": {
+     "mae": 3.41872509535768,
+     "gain_pct": 13.963810961211697,
+     "p_value": 0.008535976711527017
+    },
+    "rolling_mean": {
+     "mae": 3.1294820717131473,
+     "gain_pct": 6.011898507273616,
+     "p_value": 0.23119796771027104
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 8.881817189125897
+  },
+  {
+   "key": "W.imports.DISTILLATE.P4",
+   "name": "Distillate fuel oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 1.787599710177113,
+    "rmse": 2.7265825433620723,
+    "bias": -0.578659462510681,
+    "direction": 0.7315175097276264,
+    "cover80": 0.8144329896907216,
+    "width80": 8.876422647427765,
+    "cover95": 0.9312714776632303,
+    "width95": 22.85839339865718,
+    "rule_mae": 2.0466101694915255
+   },
+   "test": {
+    "n": 247,
+    "mae": 3.1173104029191974,
+    "rmse": 4.109854430826213,
+    "bias": -0.8029584235604391,
+    "direction": 0.6757990867579908,
+    "cover80": 0.8016194331983806,
+    "width80": 11.694168008761695,
+    "cover95": 0.9757085020242915,
+    "width95": 24.60079332100044,
+    "rule_mae": 3.3502024291497974
+   },
+   "against": {
+    "last_value": {
+     "mae": 3.5587044534412957,
+     "gain_pct": 12.403223035148836,
+     "p_value": 0.09217095931205686
+    },
+    "seasonal_naive": {
+     "mae": 4.2591093117408905,
+     "gain_pct": 26.808396433361047,
+     "p_value": 0.007846858220488787
+    },
+    "average_change": {
+     "mae": 3.7054655853320675,
+     "gain_pct": 15.872639183077508,
+     "p_value": 0.00131106857166337
+    },
+    "rolling_mean": {
+     "mae": 3.3502024291497974,
+     "gain_pct": 6.951580722532713,
+     "p_value": 0.29505353004700896
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 9.827859942967589
+  },
+  {
+   "key": "W.imports.DISTILLATE.P5",
+   "name": "Distillate fuel oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 12.454813222970552,
+    "rmse": 18.453144633341537,
+    "bias": -2.0403853857921517,
+    "direction": 0.7346938775510204,
+    "cover80": 0.8690095846645367,
+    "width80": 43.83436146453993,
+    "cover95": 0.9776357827476039,
+    "width95": 124.80009210629595,
+    "rule_mae": 13.90958904109589
+   },
+   "test": {
+    "n": 256,
+    "mae": 10.848739035544058,
+    "rmse": 14.675286670644292,
+    "bias": -1.1123864710054934,
+    "direction": 0.692,
+    "cover80": 0.75,
+    "width80": 30.536396566310408,
+    "cover95": 0.953125,
+    "width95": 69.6290471858976,
+    "rule_mae": 11.5322265625
+   },
+   "against": {
+    "last_value": {
+     "mae": 13.99609375,
+     "gain_pct": 22.487379483693026,
+     "p_value": 1.5208684354272607e-06
+    },
+    "seasonal_naive": {
+     "mae": 14.265625,
+     "gain_pct": 23.95188408819061,
+     "p_value": 2.5700640056122664e-05
+    },
+    "average_change": {
+     "mae": 12.87207032995,
+     "gain_pct": 15.718771281867294,
+     "p_value": 2.9435193840983065e-05
+    },
+    "rolling_mean": {
+     "mae": 11.5322265625,
+     "gain_pct": 5.926761178786388,
+     "p_value": 0.004261204733468166
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 5.558728562587389
+  },
+  {
+   "key": "W.imports.DISTILLATE.P5",
+   "name": "Distillate fuel oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 12.24927726007308,
+    "rmse": 18.51680050924453,
+    "bias": -2.450908662089814,
+    "direction": 0.7591463414634146,
+    "cover80": 0.8762214983713354,
+    "width80": 43.40234131888288,
+    "cover95": 0.9804560260586319,
+    "width95": 131.9542613330255,
+    "rule_mae": 14.192679558011049
+   },
+   "test": {
+    "n": 255,
+    "mae": 11.103049010232246,
+    "rmse": 14.892586780056785,
+    "bias": -0.5404346236148595,
+    "direction": 0.7366255144032922,
+    "cover80": 0.7529411764705882,
+    "width80": 29.034626108265012,
+    "cover95": 0.9490196078431372,
+    "width95": 69.17715494481752,
+    "rule_mae": 12.799019607843137
+   },
+   "against": {
+    "last_value": {
+     "mae": 13.996078431372549,
+     "gain_pct": 20.670285861327464,
+     "p_value": 7.902725212566164e-05
+    },
+    "seasonal_naive": {
+     "mae": 14.098039215686274,
+     "gain_pct": 21.244019537991022,
+     "p_value": 0.00013314610176123524
+    },
+    "average_change": {
+     "mae": 13.91803921902004,
+     "gain_pct": 20.225479785549815,
+     "p_value": 6.612709256901411e-08
+    },
+    "rolling_mean": {
+     "mae": 12.799019607843137,
+     "gain_pct": 13.250785213045646,
+     "p_value": 1.4102941216125128e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 7.408826006579796
+  },
+  {
+   "key": "W.imports.DISTILLATE.P5",
+   "name": "Distillate fuel oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 12.007532219662306,
+    "rmse": 17.957665869592578,
+    "bias": -2.3144631024770614,
+    "direction": 0.7477203647416414,
+    "cover80": 0.8662207357859532,
+    "width80": 39.25908139312301,
+    "cover95": 0.9832775919732442,
+    "width95": 129.16546549532302,
+    "rule_mae": 13.458798882681565
+   },
+   "test": {
+    "n": 251,
+    "mae": 10.801743725266421,
+    "rmse": 14.30486400287358,
+    "bias": -0.7584481278787002,
+    "direction": 0.7283950617283951,
+    "cover80": 0.7569721115537849,
+    "width80": 29.26624974541178,
+    "cover95": 0.9561752988047809,
+    "width95": 67.83109125587362,
+    "rule_mae": 12.723107569721115
+   },
+   "against": {
+    "last_value": {
+     "mae": 15.370517928286853,
+     "gain_pct": 29.724269698240757,
+     "p_value": 1.5368787276260166e-07
+    },
+    "seasonal_naive": {
+     "mae": 14.01593625498008,
+     "gain_pct": 22.932414012453904,
+     "p_value": 6.56961618727959e-05
+    },
+    "average_change": {
+     "mae": 12.564741034967343,
+     "gain_pct": 14.031306373880259,
+     "p_value": 0.00018832799038698622
+    },
+    "rolling_mean": {
+     "mae": 12.723107569721115,
+     "gain_pct": 15.101372317461347,
+     "p_value": 0.00024547435052307517
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 9.69021065279031
+  },
+  {
+   "key": "W.imports.DISTILLATE.P5",
+   "name": "Distillate fuel oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "DISTILLATE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 11.828752372752206,
+    "rmse": 17.898233289616854,
+    "bias": -2.362549222921612,
+    "direction": 0.7244582043343654,
+    "cover80": 0.8487972508591065,
+    "width80": 38.64236954753893,
+    "cover95": 0.9690721649484536,
+    "width95": 119.57108048941772,
+    "rule_mae": 13.942090395480227
+   },
+   "test": {
+    "n": 247,
+    "mae": 10.57779238413375,
+    "rmse": 13.988628189043999,
+    "bias": -0.682887286488845,
+    "direction": 0.7383966244725738,
+    "cover80": 0.7489878542510121,
+    "width80": 26.776807185673334,
+    "cover95": 0.9595141700404858,
+    "width95": 67.91354911634333,
+    "rule_mae": 13.074898785425102
+   },
+   "against": {
+    "last_value": {
+     "mae": 14.955465587044534,
+     "gain_pct": 29.27139364155289,
+     "p_value": 6.938895313020118e-06
+    },
+    "seasonal_naive": {
+     "mae": 14.121457489878543,
+     "gain_pct": 25.094188105474878,
+     "p_value": 2.3152892593754112e-05
+    },
+    "average_change": {
+     "mae": 13.457894721861981,
+     "gain_pct": 21.40083866943605,
+     "p_value": 6.145678502762698e-07
+    },
+    "rolling_mean": {
+     "mae": 13.074898785425102,
+     "gain_pct": 19.098475959714012,
+     "p_value": 0.0007030338268664538
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 12.275298389777353
+  },
+  {
+   "key": "W.imports.JET.US",
+   "name": "Kerosene-type jet fuel imports, United States",
+   "measure": "imports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 60.84036379500126,
+    "rmse": 75.92919224981138,
+    "bias": -3.2443133539389075,
+    "direction": 0.7493112947658402,
+    "cover80": 0.8466453674121406,
+    "width80": 226.44515540826768,
+    "cover95": 0.9840255591054313,
+    "width95": 378.7133067702119,
+    "rule_mae": 63.36917808219178
+   },
+   "test": {
+    "n": 256,
+    "mae": 48.73593644030836,
+    "rmse": 62.54548590705265,
+    "bias": 2.0818266343865717,
+    "direction": 0.78515625,
+    "cover80": 0.875,
+    "width80": 184.15434959597508,
+    "cover95": 0.97265625,
+    "width95": 271.4589844477169,
+    "rule_mae": 51.73046875
+   },
+   "against": {
+    "last_value": {
+     "mae": 67.25390625,
+     "gain_pct": 27.534415236574674,
+     "p_value": 3.335511308493264e-11
+    },
+    "seasonal_naive": {
+     "mae": 67.0546875,
+     "gain_pct": 27.319120769434114,
+     "p_value": 4.921299220614252e-07
+    },
+    "average_change": {
+     "mae": 57.66816401169061,
+     "gain_pct": 15.489009793291652,
+     "p_value": 1.2975420908683193e-05
+    },
+    "rolling_mean": {
+     "mae": 51.73046875,
+     "gain_pct": 5.78872061678668,
+     "p_value": 7.250005589452012e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 76.02392233019935
+  },
+  {
+   "key": "W.imports.JET.US",
+   "name": "Kerosene-type jet fuel imports, United States",
+   "measure": "imports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 60.071304829604735,
+    "rmse": 74.2173787323505,
+    "bias": -3.6335813839506894,
+    "direction": 0.7375690607734806,
+    "cover80": 0.8403908794788274,
+    "width80": 226.1776385535457,
+    "cover95": 0.9869706840390879,
+    "width95": 358.7949563848248,
+    "rule_mae": 62.31491712707182
+   },
+   "test": {
+    "n": 255,
+    "mae": 47.51227566764371,
+    "rmse": 60.504371587581566,
+    "bias": 4.56502206416374,
+    "direction": 0.7176470588235294,
+    "cover80": 0.8784313725490196,
+    "width80": 179.61003357601928,
+    "cover95": 0.9764705882352941,
+    "width95": 258.80705529818886,
+    "rule_mae": 47.90294117647059
+   },
+   "against": {
+    "last_value": {
+     "mae": 62.51372549019608,
+     "gain_pct": 23.997049775740876,
+     "p_value": 1.7721792560712533e-07
+    },
+    "seasonal_naive": {
+     "mae": 67.27450980392157,
+     "gain_pct": 29.37551562081524,
+     "p_value": 1.182104638424434e-07
+    },
+    "average_change": {
+     "mae": 55.315686212435956,
+     "gain_pct": 14.10704825178124,
+     "p_value": 6.504253123674031e-05
+    },
+    "rolling_mean": {
+     "mae": 47.90294117647059,
+     "gain_pct": 0.8155355375522699,
+     "p_value": 0.6598051583563006
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 80.73457552534725
+  },
+  {
+   "key": "W.imports.JET.US",
+   "name": "Kerosene-type jet fuel imports, United States",
+   "measure": "imports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 62.12296742677524,
+    "rmse": 76.5607446964174,
+    "bias": -4.147296437949124,
+    "direction": 0.7366946778711485,
+    "cover80": 0.862876254180602,
+    "width80": 237.30934071124716,
+    "cover95": 0.9832775919732442,
+    "width95": 385.746603555909,
+    "rule_mae": 65.31005586592178
+   },
+   "test": {
+    "n": 251,
+    "mae": 49.62689824568531,
+    "rmse": 62.67027579419819,
+    "bias": 7.472072214910924,
+    "direction": 0.7091633466135459,
+    "cover80": 0.8645418326693227,
+    "width80": 186.04850472555097,
+    "cover95": 0.9760956175298805,
+    "width95": 270.4907896757998,
+    "rule_mae": 51.94721115537848
+   },
+   "against": {
+    "last_value": {
+     "mae": 62.191235059760956,
+     "gain_pct": 20.20274529361299,
+     "p_value": 1.3763670040131018e-05
+    },
+    "seasonal_naive": {
+     "mae": 68.13147410358566,
+     "gain_pct": 27.16009906048177,
+     "p_value": 8.57445873230978e-07
+    },
+    "average_change": {
+     "mae": 58.19541844418152,
+     "gain_pct": 14.723702359344248,
+     "p_value": 3.0962611665241046e-05
+    },
+    "rolling_mean": {
+     "mae": 51.94721115537848,
+     "gain_pct": 4.466674645445201,
+     "p_value": 0.0075600224209519
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 89.64725453641671
+  },
+  {
+   "key": "W.imports.JET.US",
+   "name": "Kerosene-type jet fuel imports, United States",
+   "measure": "imports",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 63.435872859423604,
+    "rmse": 78.92029541116206,
+    "bias": -5.258859983434906,
+    "direction": 0.7585227272727273,
+    "cover80": 0.8556701030927835,
+    "width80": 250.45052358736024,
+    "cover95": 0.9965635738831615,
+    "width95": 414.9277167568194,
+    "rule_mae": 67.53531073446328
+   },
+   "test": {
+    "n": 247,
+    "mae": 50.42700631447025,
+    "rmse": 63.95856979068659,
+    "bias": 10.175301698203423,
+    "direction": 0.728744939271255,
+    "cover80": 0.8704453441295547,
+    "width80": 194.09844069641838,
+    "cover95": 0.9838056680161943,
+    "width95": 282.46000386112775,
+    "rule_mae": 50.33400809716599
+   },
+   "against": {
+    "last_value": {
+     "mae": 66.74089068825911,
+     "gain_pct": 24.443612012895667,
+     "p_value": 5.403403355235381e-08
+    },
+    "seasonal_naive": {
+     "mae": 67.95546558704453,
+     "gain_pct": 25.794038965301446,
+     "p_value": 2.398842045530263e-06
+    },
+    "average_change": {
+     "mae": 57.74473684471008,
+     "gain_pct": 12.672549794311172,
+     "p_value": 0.007326648915129839
+    },
+    "rolling_mean": {
+     "mae": 50.33400809716599,
+     "gain_pct": -0.1847621932366872,
+     "p_value": 0.9431974737064368
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 89.0237674978805
+  },
+  {
+   "key": "W.imports.JET.P1",
+   "name": "Kerosene-type jet fuel imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 32.41229058090468,
+    "rmse": 41.47314932467432,
+    "bias": -1.4482571505010355,
+    "direction": 0.7458563535911602,
+    "cover80": 0.8178913738019169,
+    "width80": 108.0632792534965,
+    "cover95": 0.9584664536741214,
+    "width95": 197.53103869847305,
+    "rule_mae": 33.7472602739726
+   },
+   "test": {
+    "n": 256,
+    "mae": 21.06152333377755,
+    "rmse": 30.71241180974581,
+    "bias": 1.3410014156702383,
+    "direction": 0.695067264573991,
+    "cover80": 0.89453125,
+    "width80": 72.69983207898822,
+    "cover95": 0.96484375,
+    "width95": 137.0784532345535,
+    "rule_mae": 22.1142578125
+   },
+   "against": {
+    "last_value": {
+     "mae": 24.00390625,
+     "gain_pct": 12.257933711195236,
+     "p_value": 0.043719914171121935
+    },
+    "seasonal_naive": {
+     "mae": 31.32421875,
+     "gain_pct": 32.76281364949429,
+     "p_value": 3.89028381519562e-07
+    },
+    "average_change": {
+     "mae": 27.49726561337448,
+     "gain_pct": 23.40502641275949,
+     "p_value": 3.470086974523729e-11
+    },
+    "rolling_mean": {
+     "mae": 22.1142578125,
+     "gain_pct": 4.760433235644901,
+     "p_value": 0.02577197266548155
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 10.346744231481079
+  },
+  {
+   "key": "W.imports.JET.P1",
+   "name": "Kerosene-type jet fuel imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 32.47701832541824,
+    "rmse": 41.773814484428556,
+    "bias": -1.8233663631980774,
+    "direction": 0.7254901960784313,
+    "cover80": 0.8078175895765473,
+    "width80": 102.16794727983401,
+    "cover95": 0.9576547231270358,
+    "width95": 198.12184867713054,
+    "rule_mae": 34.85013812154696
+   },
+   "test": {
+    "n": 255,
+    "mae": 21.67567362894581,
+    "rmse": 31.702249327650957,
+    "bias": 2.4355018120455214,
+    "direction": 0.7253218884120172,
+    "cover80": 0.8941176470588236,
+    "width80": 77.58758946799759,
+    "cover95": 0.9647058823529412,
+    "width95": 138.70691680606902,
+    "rule_mae": 22.823529411764707
+   },
+   "against": {
+    "last_value": {
+     "mae": 26.63529411764706,
+     "gain_pct": 18.620483283551515,
+     "p_value": 0.00046912277818213834
+    },
+    "seasonal_naive": {
+     "mae": 31.91764705882353,
+     "gain_pct": 32.08874830591988,
+     "p_value": 4.923214079418195e-06
+    },
+    "average_change": {
+     "mae": 28.640392224404152,
+     "gain_pct": 24.31781848826702,
+     "p_value": 2.845517059293177e-07
+    },
+    "rolling_mean": {
+     "mae": 22.823529411764707,
+     "gain_pct": 5.0292650278147555,
+     "p_value": 0.11059024492496049
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 10.036174381002775
+  },
+  {
+   "key": "W.imports.JET.P1",
+   "name": "Kerosene-type jet fuel imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 33.15492653236281,
+    "rmse": 42.745978056998325,
+    "bias": -1.255600853034338,
+    "direction": 0.7365439093484419,
+    "cover80": 0.8461538461538461,
+    "width80": 108.84171749896171,
+    "cover95": 0.9565217391304348,
+    "width95": 188.74611788205516,
+    "rule_mae": 36.45460893854749
+   },
+   "test": {
+    "n": 251,
+    "mae": 23.040301798113372,
+    "rmse": 32.37142529843405,
+    "bias": 3.5962070626557425,
+    "direction": 0.6978723404255319,
+    "cover80": 0.8884462151394422,
+    "width80": 81.12515452729863,
+    "cover95": 0.9681274900398407,
+    "width95": 138.92596562173642,
+    "rule_mae": 24.07171314741036
+   },
+   "against": {
+    "last_value": {
+     "mae": 28.426294820717132,
+     "gain_pct": 18.947221424997107,
+     "p_value": 0.00046727976692246366
+    },
+    "seasonal_naive": {
+     "mae": 32.17529880478088,
+     "gain_pct": 28.391335421911144,
+     "p_value": 9.401428078529787e-05
+    },
+    "average_change": {
+     "mae": 30.592031908203303,
+     "gain_pct": 24.68528449744759,
+     "p_value": 6.0128696622989034e-06
+    },
+    "rolling_mean": {
+     "mae": 24.07171314741036,
+     "gain_pct": 4.284744268016283,
+     "p_value": 0.27322728492558224
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 14.261562620752283
+  },
+  {
+   "key": "W.imports.JET.P1",
+   "name": "Kerosene-type jet fuel imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 33.548199589907846,
+    "rmse": 43.17897542599581,
+    "bias": -1.467700992112115,
+    "direction": 0.7685714285714286,
+    "cover80": 0.852233676975945,
+    "width80": 114.05433591721226,
+    "cover95": 0.9484536082474226,
+    "width95": 183.14542051807393,
+    "rule_mae": 36.98446327683616
+   },
+   "test": {
+    "n": 247,
+    "mae": 23.03785792180544,
+    "rmse": 33.03201398746228,
+    "bias": 4.795833177874397,
+    "direction": 0.6883116883116883,
+    "cover80": 0.9068825910931174,
+    "width80": 81.60931222380742,
+    "cover95": 0.9676113360323887,
+    "width95": 143.42083628328285,
+    "rule_mae": 24.55060728744939
+   },
+   "against": {
+    "last_value": {
+     "mae": 27.587044534412957,
+     "gain_pct": 16.490300753068045,
+     "p_value": 0.00882623630543635
+    },
+    "seasonal_naive": {
+     "mae": 31.975708502024293,
+     "gain_pct": 27.952001687947035,
+     "p_value": 0.0004392402499740263
+    },
+    "average_change": {
+     "mae": 31.24898788318487,
+     "gain_pct": 26.27646691174229,
+     "p_value": 6.100623555892368e-07
+    },
+    "rolling_mean": {
+     "mae": 24.55060728744939,
+     "gain_pct": 6.161759454387472,
+     "p_value": 0.18525388705339657
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 14.64853370460649
+  },
+  {
+   "key": "W.imports.JET.P5",
+   "name": "Kerosene-type jet fuel imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 46.743732826371215,
+    "rmse": 60.31299175237422,
+    "bias": -4.827968329937372,
+    "direction": 0.7513966480446927,
+    "cover80": 0.853035143769968,
+    "width80": 194.46420869816754,
+    "cover95": 0.9776357827476039,
+    "width95": 319.6125518162614,
+    "rule_mae": 49.337671232876716
+   },
+   "test": {
+    "n": 256,
+    "mae": 43.01344775810317,
+    "rmse": 52.51638952873236,
+    "bias": -0.2121912140458343,
+    "direction": 0.796812749003984,
+    "cover80": 0.85546875,
+    "width80": 153.62771779772035,
+    "cover95": 0.9765625,
+    "width95": 242.7481490232932,
+    "rule_mae": 44.8720703125
+   },
+   "against": {
+    "last_value": {
+     "mae": 59.54296875,
+     "gain_pct": 27.760659804012256,
+     "p_value": 9.920763960959802e-13
+    },
+    "seasonal_naive": {
+     "mae": 57.15234375,
+     "gain_pct": 24.738960931758513,
+     "p_value": 2.1102714785266583e-07
+    },
+    "average_change": {
+     "mae": 48.99218754255425,
+     "gain_pct": 12.20345545758289,
+     "p_value": 0.00022843251267450857
+    },
+    "rolling_mean": {
+     "mae": 44.8720703125,
+     "gain_pct": 4.142047695711238,
+     "p_value": 0.0017253786093586114
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 66.08634816502709
+  },
+  {
+   "key": "W.imports.JET.P5",
+   "name": "Kerosene-type jet fuel imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 46.538211697197966,
+    "rmse": 59.873055151547156,
+    "bias": -6.035514817519603,
+    "direction": 0.6912181303116147,
+    "cover80": 0.8566775244299675,
+    "width80": 186.16454448451051,
+    "cover95": 0.9869706840390879,
+    "width95": 330.79211652267287,
+    "rule_mae": 48.88190607734806
+   },
+   "test": {
+    "n": 255,
+    "mae": 40.630114317939665,
+    "rmse": 49.91605744789237,
+    "bias": 1.0619731044227703,
+    "direction": 0.6929133858267716,
+    "cover80": 0.8666666666666667,
+    "width80": 149.71592319245127,
+    "cover95": 0.9725490196078431,
+    "width95": 231.9748079396133,
+    "rule_mae": 41.38921568627451
+   },
+   "against": {
+    "last_value": {
+     "mae": 53.03137254901961,
+     "gain_pct": 23.384758181804223,
+     "p_value": 1.5812979611784158e-06
+    },
+    "seasonal_naive": {
+     "mae": 57.470588235294116,
+     "gain_pct": 29.30276935465974,
+     "p_value": 8.820412434210887e-12
+    },
+    "average_change": {
+     "mae": 46.83686271477841,
+     "gain_pct": 13.251844886870135,
+     "p_value": 5.019685257082167e-05
+    },
+    "rolling_mean": {
+     "mae": 41.38921568627451,
+     "gain_pct": 1.8340559388434596,
+     "p_value": 0.24739437002643197
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1122,
+   "latest": 70.76074107548769
+  },
+  {
+   "key": "W.imports.JET.P5",
+   "name": "Kerosene-type jet fuel imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 48.10566355769612,
+    "rmse": 61.078346945789825,
+    "bias": -6.941078531464737,
+    "direction": 0.7295774647887324,
+    "cover80": 0.882943143812709,
+    "width80": 196.86376636350008,
+    "cover95": 0.9899665551839465,
+    "width95": 349.0171787113672,
+    "rule_mae": 49.84846368715084
+   },
+   "test": {
+    "n": 251,
+    "mae": 41.896449254490584,
+    "rmse": 51.42986917453088,
+    "bias": 2.976052492139031,
+    "direction": 0.7389558232931727,
+    "cover80": 0.8764940239043825,
+    "width80": 155.8107024484487,
+    "cover95": 0.9760956175298805,
+    "width95": 236.42259613272543,
+    "rule_mae": 43.83665338645418
+   },
+   "against": {
+    "last_value": {
+     "mae": 54.74900398406375,
+     "gain_pct": 23.47541287383833,
+     "p_value": 2.895735986325038e-06
+    },
+    "seasonal_naive": {
+     "mae": 57.93625498007968,
+     "gain_pct": 27.685265005658533,
+     "p_value": 4.311460619027256e-11
+    },
+    "average_change": {
+     "mae": 47.58127488757896,
+     "gain_pct": 11.947611001428616,
+     "p_value": 1.2275426690111685e-05
+    },
+    "rolling_mean": {
+     "mae": 43.83665338645418,
+     "gain_pct": 4.4259859776684785,
+     "p_value": 0.0045282799756506216
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1118,
+   "latest": 71.41352524624168
+  },
+  {
+   "key": "W.imports.JET.P5",
+   "name": "Kerosene-type jet fuel imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "JET",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 48.5962892957331,
+    "rmse": 62.00138124750595,
+    "bias": -8.572552732368964,
+    "direction": 0.7630057803468208,
+    "cover80": 0.8694158075601375,
+    "width80": 203.06044454535095,
+    "cover95": 0.9965635738831615,
+    "width95": 379.3430822095125,
+    "rule_mae": 51.273305084745765
+   },
+   "test": {
+    "n": 247,
+    "mae": 41.70160867390345,
+    "rmse": 51.49408796577331,
+    "bias": 3.7721215430641615,
+    "direction": 0.7530364372469636,
+    "cover80": 0.8502024291497976,
+    "width80": 148.4828141358229,
+    "cover95": 0.97165991902834,
+    "width95": 232.74309700940393,
+    "rule_mae": 43.0414979757085
+   },
+   "against": {
+    "last_value": {
+     "mae": 57.86234817813765,
+     "gain_pct": 27.929629565811975,
+     "p_value": 1.0693178117405303e-11
+    },
+    "seasonal_naive": {
+     "mae": 57.78542510121458,
+     "gain_pct": 27.833690587443762,
+     "p_value": 5.369898039447567e-10
+    },
+    "average_change": {
+     "mae": 47.64736839655173,
+     "gain_pct": 12.478673896874803,
+     "p_value": 2.098792637068665e-05
+    },
+    "rolling_mean": {
+     "mae": 43.0414979757085,
+     "gain_pct": 3.1130173549286044,
+     "p_value": 0.14089097130520867
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1114,
+   "latest": 71.77505553996681
+  },
+  {
+   "key": "W.imports.CRUDE.US",
+   "name": "Crude oil imports, United States",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 374.5130084849295,
+    "rmse": 480.8726765048717,
+    "bias": -0.718749422859854,
+    "direction": 0.7041095890410959,
+    "cover80": 0.8019169329073482,
+    "width80": 1224.3276205409309,
+    "cover95": 0.9552715654952076,
+    "width95": 2029.8739019992468,
+    "rule_mae": 377.47328767123287
+   },
+   "test": {
+    "n": 256,
+    "mae": 379.37115416973086,
+    "rmse": 484.6615341704241,
+    "bias": 7.7800076753004355,
+    "direction": 0.7254901960784313,
+    "cover80": 0.8046875,
+    "width80": 1260.0219669931728,
+    "cover95": 0.96875,
+    "width95": 2015.4669429900011,
+    "rule_mae": 408.9287109375
+   },
+   "against": {
+    "last_value": {
+     "mae": 528.46484375,
+     "gain_pct": 28.21260323057566,
+     "p_value": 1.3408457366609436e-11
+    },
+    "seasonal_naive": {
+     "mae": 540.109375,
+     "gain_pct": 29.76030935035504,
+     "p_value": 1.2717618355539316e-08
+    },
+    "average_change": {
+     "mae": 443.3646486377256,
+     "gain_pct": 14.43360327996832,
+     "p_value": 6.975197072483339e-06
+    },
+    "rolling_mean": {
+     "mae": 408.9287109375,
+     "gain_pct": 7.22804635067228,
+     "p_value": 1.0113533613681632e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 6034.019074084204
+  },
+  {
+   "key": "W.imports.CRUDE.US",
+   "name": "Crude oil imports, United States",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 416.9850074127493,
+    "rmse": 527.2137678981666,
+    "bias": 12.833652096428949,
+    "direction": 0.6906077348066298,
+    "cover80": 0.8045602605863192,
+    "width80": 1361.0718665682894,
+    "cover95": 0.9543973941368078,
+    "width95": 2136.0754444746085,
+    "rule_mae": 430.8232044198895
+   },
+   "test": {
+    "n": 255,
+    "mae": 394.13716379009753,
+    "rmse": 503.05207954603907,
+    "bias": 5.088792390123936,
+    "direction": 0.7019607843137254,
+    "cover80": 0.8156862745098039,
+    "width80": 1337.5961407858408,
+    "cover95": 0.9647058823529412,
+    "width95": 2138.6805412224476,
+    "rule_mae": 414.89607843137253
+   },
+   "against": {
+    "last_value": {
+     "mae": 526.5803921568628,
+     "gain_pct": 25.151568561882907,
+     "p_value": 4.565962345110449e-10
+    },
+    "seasonal_naive": {
+     "mae": 537.4117647058823,
+     "gain_pct": 26.66011619492493,
+     "p_value": 1.097500012214268e-05
+    },
+    "average_change": {
+     "mae": 460.35470617943895,
+     "gain_pct": 14.384026382371962,
+     "p_value": 1.2809329590034723e-06
+    },
+    "rolling_mean": {
+     "mae": 414.89607843137253,
+     "gain_pct": 5.003401025085541,
+     "p_value": 0.0517310615298101
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 6050.976923724329
+  },
+  {
+   "key": "W.imports.CRUDE.US",
+   "name": "Crude oil imports, United States",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 454.1809665078326,
+    "rmse": 576.4892830971735,
+    "bias": 25.224864662067695,
+    "direction": 0.6983240223463687,
+    "cover80": 0.7892976588628763,
+    "width80": 1503.5920067194777,
+    "cover95": 0.939799331103679,
+    "width95": 2404.0370835651893,
+    "rule_mae": 480.34986033519556
+   },
+   "test": {
+    "n": 251,
+    "mae": 417.6728329652323,
+    "rmse": 531.3798678167785,
+    "bias": 15.031873284163458,
+    "direction": 0.7290836653386454,
+    "cover80": 0.8286852589641435,
+    "width80": 1487.3981887818618,
+    "cover95": 0.952191235059761,
+    "width95": 2303.019988100403,
+    "rule_mae": 458.9113545816733
+   },
+   "against": {
+    "last_value": {
+     "mae": 542.0478087649402,
+     "gain_pct": 22.945388541113587,
+     "p_value": 9.317326120538537e-09
+    },
+    "seasonal_naive": {
+     "mae": 532.4541832669323,
+     "gain_pct": 21.557037940324964,
+     "p_value": 0.0011902540759624197
+    },
+    "average_change": {
+     "mae": 481.03784914354867,
+     "gain_pct": 13.172563508491686,
+     "p_value": 0.0003851469877502127
+    },
+    "rolling_mean": {
+     "mae": 458.9113545816733,
+     "gain_pct": 8.986162840540857,
+     "p_value": 0.0017630436461639244
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 6061.479649421186
+  },
+  {
+   "key": "W.imports.CRUDE.US",
+   "name": "Crude oil imports, United States",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 479.1400771926817,
+    "rmse": 603.0718257563249,
+    "bias": 30.994630486247956,
+    "direction": 0.6798866855524079,
+    "cover80": 0.7903780068728522,
+    "width80": 1511.4970978871013,
+    "cover95": 0.9450171821305842,
+    "width95": 2501.046607479344,
+    "rule_mae": 501.96617263020977
+   },
+   "test": {
+    "n": 247,
+    "mae": 427.5879425387402,
+    "rmse": 544.0028953289582,
+    "bias": 26.78358624254094,
+    "direction": 0.6869918699186992,
+    "cover80": 0.8218623481781376,
+    "width80": 1533.1552266862266,
+    "cover95": 0.9595141700404858,
+    "width95": 2444.2132744520263,
+    "rule_mae": 511.53967583976873
+   },
+   "against": {
+    "last_value": {
+     "mae": 565.5303643724696,
+     "gain_pct": 24.391691503036217,
+     "p_value": 1.5732086465562438e-11
+    },
+    "seasonal_naive": {
+     "mae": 530.0890688259109,
+     "gain_pct": 19.336585550462193,
+     "p_value": 0.0050852220690381904
+    },
+    "average_change": {
+     "mae": 511.53967583976873,
+     "gain_pct": 16.411578078124478,
+     "p_value": 0.0003487449630918769
+    },
+    "rolling_mean": {
+     "mae": 492.21457489878543,
+     "gain_pct": 13.129768124670926,
+     "p_value": 1.016822839208073e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 6039.823494403567
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P1",
+   "name": "Crude oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 143.6776456761308,
+    "rmse": 183.32024638324114,
+    "bias": -5.0117197131139966,
+    "direction": 0.7472527472527473,
+    "cover80": 0.853035143769968,
+    "width80": 536.2321891224822,
+    "cover95": 0.9648562300319489,
+    "width95": 776.8880024356203,
+    "rule_mae": 149.47808219178083
+   },
+   "test": {
+    "n": 256,
+    "mae": 111.96927059312003,
+    "rmse": 144.23695400163908,
+    "bias": 2.2412220681316857,
+    "direction": 0.7647058823529411,
+    "cover80": 0.74609375,
+    "width80": 323.8235273865254,
+    "cover95": 0.921875,
+    "width95": 580.7454902398351,
+    "rule_mae": 119.0224609375
+   },
+   "against": {
+    "last_value": {
+     "mae": 154.18359375,
+     "gain_pct": 27.37925750085195,
+     "p_value": 1.0757463746322051e-10
+    },
+    "seasonal_naive": {
+     "mae": 161.3203125,
+     "gain_pct": 30.591957790113977,
+     "p_value": 3.9760282789998384e-10
+    },
+    "average_change": {
+     "mae": 135.58281253212576,
+     "gain_pct": 17.41632401482349,
+     "p_value": 7.392054975165406e-09
+    },
+    "rolling_mean": {
+     "mae": 119.0224609375,
+     "gain_pct": 5.9259322054210255,
+     "p_value": 0.0005988680762408382
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 513.450645587929
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P1",
+   "name": "Crude oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 147.9297809573583,
+    "rmse": 186.4463683930292,
+    "bias": -2.269511994809926,
+    "direction": 0.6980609418282548,
+    "cover80": 0.8566775244299675,
+    "width80": 540.0815128238777,
+    "cover95": 0.9641693811074918,
+    "width95": 787.4728400754129,
+    "rule_mae": 153.06698895027625
+   },
+   "test": {
+    "n": 255,
+    "mae": 115.47335708726749,
+    "rmse": 147.14669077521043,
+    "bias": 2.345971603376347,
+    "direction": 0.7549407114624506,
+    "cover80": 0.7254901960784313,
+    "width80": 329.4008078279778,
+    "cover95": 0.9058823529411765,
+    "width95": 536.6132866304922,
+    "rule_mae": 123.74019607843137
+   },
+   "against": {
+    "last_value": {
+     "mae": 154.45882352941177,
+     "gain_pct": 25.240038446052736,
+     "p_value": 1.9557291154127614e-10
+    },
+    "seasonal_naive": {
+     "mae": 162.93333333333334,
+     "gain_pct": 29.12846332614516,
+     "p_value": 2.7882984246830884e-08
+    },
+    "average_change": {
+     "mae": 133.88666667026848,
+     "gain_pct": 13.752907620255172,
+     "p_value": 1.6894176985958568e-05
+    },
+    "rolling_mean": {
+     "mae": 123.74019607843137,
+     "gain_pct": 6.68080320959249,
+     "p_value": 0.001566760418020242
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 518.3159257931218
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P1",
+   "name": "Crude oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 154.3660172518541,
+    "rmse": 194.7680015249419,
+    "bias": -2.0908348439837625,
+    "direction": 0.7352112676056338,
+    "cover80": 0.8729096989966555,
+    "width80": 535.8301508124354,
+    "cover95": 0.9665551839464883,
+    "width95": 857.0449855800636,
+    "rule_mae": 160.84916201117318
+   },
+   "test": {
+    "n": 251,
+    "mae": 123.35082967342399,
+    "rmse": 157.27833390791906,
+    "bias": 2.022243220827151,
+    "direction": 0.7290836653386454,
+    "cover80": 0.7171314741035857,
+    "width80": 344.26169912436296,
+    "cover95": 0.9043824701195219,
+    "width95": 555.9181042299823,
+    "rule_mae": 136.30478087649402
+   },
+   "against": {
+    "last_value": {
+     "mae": 168.84860557768926,
+     "gain_pct": 26.945899700268004,
+     "p_value": 3.4436908304751547e-10
+    },
+    "seasonal_naive": {
+     "mae": 162.37051792828686,
+     "gain_pct": 24.03126426688892,
+     "p_value": 6.824436062789508e-07
+    },
+    "average_change": {
+     "mae": 148.75000004070938,
+     "gain_pct": 17.07507251114907,
+     "p_value": 1.3031760529737975e-08
+    },
+    "rolling_mean": {
+     "mae": 136.30478087649402,
+     "gain_pct": 9.503666063487259,
+     "p_value": 0.0009435701552030935
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 514.7800045994534
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P1",
+   "name": "Crude oil imports, East Coast (PADD 1)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P1",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 159.2305077359581,
+    "rmse": 200.92146523253263,
+    "bias": -5.3520276602054615,
+    "direction": 0.7090395480225988,
+    "cover80": 0.8625429553264605,
+    "width80": 564.682768310095,
+    "cover95": 0.9656357388316151,
+    "width95": 922.8359054547944,
+    "rule_mae": 166.09816384180792
+   },
+   "test": {
+    "n": 247,
+    "mae": 120.24939346752447,
+    "rmse": 157.70051201570544,
+    "bias": 1.6206614721551964,
+    "direction": 0.7206477732793523,
+    "cover80": 0.7246963562753036,
+    "width80": 339.6065334000427,
+    "cover95": 0.8947368421052632,
+    "width95": 532.7718473145326,
+    "rule_mae": 134.2925101214575
+   },
+   "against": {
+    "last_value": {
+     "mae": 158.04453441295547,
+     "gain_pct": 23.914234735049966,
+     "p_value": 8.947138848897101e-08
+    },
+    "seasonal_naive": {
+     "mae": 163.77327935222672,
+     "gain_pct": 26.575694189462716,
+     "p_value": 2.489870537210162e-08
+    },
+    "average_change": {
+     "mae": 145.21619462246096,
+     "gain_pct": 17.19284906194258,
+     "p_value": 2.172581056551729e-05
+    },
+    "rolling_mean": {
+     "mae": 134.2925101214575,
+     "gain_pct": 10.457110855424535,
+     "p_value": 0.0002870096296294838
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 487.5084364792317
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P2",
+   "name": "Crude oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 153.4768620644448,
+    "rmse": 193.49284467561438,
+    "bias": -18.587427518293637,
+    "direction": 0.7060439560439561,
+    "cover80": 0.8178913738019169,
+    "width80": 490.69063326674416,
+    "cover95": 0.9488817891373802,
+    "width95": 805.1193249408777,
+    "rule_mae": 155.96917808219177
+   },
+   "test": {
+    "n": 256,
+    "mae": 159.88889311202553,
+    "rmse": 199.98918254844605,
+    "bias": 9.709107466298946,
+    "direction": 0.72265625,
+    "cover80": 0.84375,
+    "width80": 569.8326603472497,
+    "cover95": 0.97265625,
+    "width95": 919.5953859172844,
+    "rule_mae": 169.337890625
+   },
+   "against": {
+    "last_value": {
+     "mae": 220.44140625,
+     "gain_pct": 27.4687565136028,
+     "p_value": 5.738114766347733e-12
+    },
+    "seasonal_naive": {
+     "mae": 208.67578125,
+     "gain_pct": 23.37927662028315,
+     "p_value": 9.873232280200128e-06
+    },
+    "average_change": {
+     "mae": 179.49316396938042,
+     "gain_pct": 10.922015314577195,
+     "p_value": 0.0004258833916781731
+    },
+    "rolling_mean": {
+     "mae": 169.337890625,
+     "gain_pct": 5.579966467102948,
+     "p_value": 7.565751745201888e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3033.3135750475044
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P2",
+   "name": "Crude oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 164.48569509330565,
+    "rmse": 210.87909510062488,
+    "bias": -21.679166719610308,
+    "direction": 0.6685082872928176,
+    "cover80": 0.8110749185667753,
+    "width80": 539.8861535285937,
+    "cover95": 0.9478827361563518,
+    "width95": 912.2228180220296,
+    "rule_mae": 170.7189226519337
+   },
+   "test": {
+    "n": 255,
+    "mae": 153.09985357986196,
+    "rmse": 194.91648038781565,
+    "bias": 15.613744500174587,
+    "direction": 0.7294117647058823,
+    "cover80": 0.8627450980392157,
+    "width80": 567.0586187815445,
+    "cover95": 0.9803921568627451,
+    "width95": 995.2711444718416,
+    "rule_mae": 163.3470588235294
+   },
+   "against": {
+    "last_value": {
+     "mae": 206.3764705882353,
+     "gain_pct": 25.815257357836806,
+     "p_value": 1.238523996982085e-07
+    },
+    "seasonal_naive": {
+     "mae": 209.7450980392157,
+     "gain_pct": 27.00670718357521,
+     "p_value": 8.540017685371282e-08
+    },
+    "average_change": {
+     "mae": 171.40529378168742,
+     "gain_pct": 10.679623597355414,
+     "p_value": 0.0009254998438271648
+    },
+    "rolling_mean": {
+     "mae": 163.3470588235294,
+     "gain_pct": 6.273271963064808,
+     "p_value": 0.0009267909969051082
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3036.6610035345516
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P2",
+   "name": "Crude oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 183.3222701980226,
+    "rmse": 228.72747943037191,
+    "bias": -24.150150841815616,
+    "direction": 0.6815642458100558,
+    "cover80": 0.8327759197324415,
+    "width80": 642.0995514572411,
+    "cover95": 0.9565217391304348,
+    "width95": 941.0921383877417,
+    "rule_mae": 197.38498611076014
+   },
+   "test": {
+    "n": 251,
+    "mae": 166.0687196189464,
+    "rmse": 205.4482844732235,
+    "bias": 21.636750943604117,
+    "direction": 0.714859437751004,
+    "cover80": 0.8685258964143426,
+    "width80": 644.9314031478879,
+    "cover95": 0.9800796812749004,
+    "width95": 989.1942880391582,
+    "rule_mae": 175.06414362210867
+   },
+   "against": {
+    "last_value": {
+     "mae": 221.57370517928288,
+     "gain_pct": 25.05034860315465,
+     "p_value": 1.108099057241917e-08
+    },
+    "seasonal_naive": {
+     "mae": 210.11155378486055,
+     "gain_pct": 20.961643171232225,
+     "p_value": 3.7506990977811715e-05
+    },
+    "average_change": {
+     "mae": 175.06414362210867,
+     "gain_pct": 5.138358899227069,
+     "p_value": 0.15290041057540119
+    },
+    "rolling_mean": {
+     "mae": 182.30179282868525,
+     "gain_pct": 8.904505522331085,
+     "p_value": 0.0010077446635513255
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 2978.2816143846035
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P2",
+   "name": "Crude oil imports, Midwest (PADD 2)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P2",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 195.0140354978487,
+    "rmse": 239.8284406600425,
+    "bias": -23.062517494748487,
+    "direction": 0.6581920903954802,
+    "cover80": 0.8384879725085911,
+    "width80": 665.6888483620119,
+    "cover95": 0.9587628865979382,
+    "width95": 1006.3661870196648,
+    "rule_mae": 204.32973148892881
+   },
+   "test": {
+    "n": 247,
+    "mae": 166.59596895146632,
+    "rmse": 212.0216758473409,
+    "bias": 31.524784676771795,
+    "direction": 0.7489878542510121,
+    "cover80": 0.8663967611336032,
+    "width80": 675.1900182026698,
+    "cover95": 0.9838056680161943,
+    "width95": 1050.087961177512,
+    "rule_mae": 188.11032416468078
+   },
+   "against": {
+    "last_value": {
+     "mae": 230.99595141700405,
+     "gain_pct": 27.87926890947108,
+     "p_value": 8.179512922345109e-13
+    },
+    "seasonal_naive": {
+     "mae": 210.27125506072875,
+     "gain_pct": 20.770925677239383,
+     "p_value": 8.848840258485229e-05
+    },
+    "average_change": {
+     "mae": 188.11032416468078,
+     "gain_pct": 11.437094326826935,
+     "p_value": 0.00735577240292355
+    },
+    "rolling_mean": {
+     "mae": 191.28542510121457,
+     "gain_pct": 12.907128777158194,
+     "p_value": 0.00010531214336801399
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 2976.254675532608
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P3",
+   "name": "Crude oil imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 249.6821708315714,
+    "rmse": 333.7263466960503,
+    "bias": 24.336715466794146,
+    "direction": 0.7232876712328767,
+    "cover80": 0.7795527156549521,
+    "width80": 753.8687589388234,
+    "cover95": 0.9648562300319489,
+    "width95": 1410.0899911155213,
+    "rule_mae": 260.72739726027396
+   },
+   "test": {
+    "n": 256,
+    "mae": 224.96662949363517,
+    "rmse": 279.6074596380263,
+    "bias": 3.9726691388731386,
+    "direction": 0.70703125,
+    "cover80": 0.83203125,
+    "width80": 747.7414040326285,
+    "cover95": 0.96875,
+    "width95": 1188.1094150863357,
+    "rule_mae": 237.6337890625
+   },
+   "against": {
+    "last_value": {
+     "mae": 298.76953125,
+     "gain_pct": 24.702285218839503,
+     "p_value": 1.839799549023825e-09
+    },
+    "seasonal_naive": {
+     "mae": 321.12109375,
+     "gain_pct": 29.94336595378666,
+     "p_value": 5.221486071311096e-10
+    },
+    "average_change": {
+     "mae": 263.1853513805305,
+     "gain_pct": 14.521599202394897,
+     "p_value": 9.816511208188352e-06
+    },
+    "rolling_mean": {
+     "mae": 237.6337890625,
+     "gain_pct": 5.330538059776191,
+     "p_value": 0.0021139454577053973
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1082.4711525725538
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P3",
+   "name": "Crude oil imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 274.63554394776986,
+    "rmse": 367.66686766138173,
+    "bias": 49.29631674165953,
+    "direction": 0.6933701657458563,
+    "cover80": 0.7882736156351792,
+    "width80": 846.0773481009304,
+    "cover95": 0.9478827361563518,
+    "width95": 1612.8317707233175,
+    "rule_mae": 294.4109116022099
+   },
+   "test": {
+    "n": 255,
+    "mae": 234.0178628725693,
+    "rmse": 292.4061506446905,
+    "bias": 2.6009610635628384,
+    "direction": 0.7137254901960784,
+    "cover80": 0.8156862745098039,
+    "width80": 764.8147255001943,
+    "cover95": 0.9490196078431372,
+    "width95": 1225.8008757782704,
+    "rule_mae": 252.8950980392157
+   },
+   "against": {
+    "last_value": {
+     "mae": 298.1058823529412,
+     "gain_pct": 21.49840820802561,
+     "p_value": 9.393610529751565e-08
+    },
+    "seasonal_naive": {
+     "mae": 321.26666666666665,
+     "gain_pct": 27.157751751638514,
+     "p_value": 1.302865801376477e-07
+    },
+    "average_change": {
+     "mae": 277.22470526795547,
+     "gain_pct": 15.58549493401895,
+     "p_value": 5.037101244653114e-06
+    },
+    "rolling_mean": {
+     "mae": 252.8950980392157,
+     "gain_pct": 7.464452776272934,
+     "p_value": 0.002136550911796688
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1106.917116440968
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P3",
+   "name": "Crude oil imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 293.2553325778847,
+    "rmse": 392.8450163107749,
+    "bias": 67.08200034299936,
+    "direction": 0.6955307262569832,
+    "cover80": 0.7792642140468228,
+    "width80": 898.4186366381841,
+    "cover95": 0.9331103678929766,
+    "width95": 1561.7383751531472,
+    "rule_mae": 318.15013966480444
+   },
+   "test": {
+    "n": 251,
+    "mae": 239.49244083226975,
+    "rmse": 307.00849506545137,
+    "bias": -0.933396862252451,
+    "direction": 0.76,
+    "cover80": 0.8087649402390438,
+    "width80": 811.2905439214219,
+    "cover95": 0.9561752988047809,
+    "width95": 1286.0260197234597,
+    "rule_mae": 260.05776892430276
+   },
+   "against": {
+    "last_value": {
+     "mae": 317.33067729083666,
+     "gain_pct": 24.52906133220376,
+     "p_value": 1.2966772039319344e-09
+    },
+    "seasonal_naive": {
+     "mae": 320.39043824701196,
+     "gain_pct": 25.249816398194803,
+     "p_value": 6.322804150328103e-06
+    },
+    "average_change": {
+     "mae": 295.9388448176821,
+     "gain_pct": 19.07367179870796,
+     "p_value": 3.056998276563583e-07
+    },
+    "rolling_mean": {
+     "mae": 260.05776892430276,
+     "gain_pct": 7.9079845132483335,
+     "p_value": 0.0240405738712881
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1116.076445268557
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P3",
+   "name": "Crude oil imports, Gulf Coast (PADD 3)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P3",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 309.17826741979724,
+    "rmse": 409.7435217032458,
+    "bias": 78.55902531745679,
+    "direction": 0.6875,
+    "cover80": 0.7285223367697594,
+    "width80": 886.1260247951008,
+    "cover95": 0.9312714776632303,
+    "width95": 1562.2863518169656,
+    "rule_mae": 323.7576971978705
+   },
+   "test": {
+    "n": 247,
+    "mae": 245.1877835503266,
+    "rmse": 310.49846538119516,
+    "bias": -7.107331303826663,
+    "direction": 0.6951219512195121,
+    "cover80": 0.8097165991902834,
+    "width80": 844.1181886259743,
+    "cover95": 0.9635627530364372,
+    "width95": 1363.0120727031149,
+    "rule_mae": 310.5927125706437
+   },
+   "against": {
+    "last_value": {
+     "mae": 321.5263157894737,
+     "gain_pct": 23.74254563011614,
+     "p_value": 7.14246258973424e-08
+    },
+    "seasonal_naive": {
+     "mae": 323.7125506072874,
+     "gain_pct": 24.25756026748043,
+     "p_value": 1.2265664568597981e-05
+    },
+    "average_change": {
+     "mae": 310.5927125706437,
+     "gain_pct": 21.058101614486812,
+     "p_value": 4.979946547496351e-07
+    },
+    "rolling_mean": {
+     "mae": 275.0313765182186,
+     "gain_pct": 10.850977566886854,
+     "p_value": 0.006097082002930243
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1158.7216024854729
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P4",
+   "name": "Crude oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 44.39221962539403,
+    "rmse": 58.25715005320421,
+    "bias": -3.563663578068876,
+    "direction": 0.7780821917808219,
+    "cover80": 0.7699680511182109,
+    "width80": 135.31481346605864,
+    "cover95": 0.939297124600639,
+    "width95": 233.19070349034797,
+    "rule_mae": 46.0
+   },
+   "test": {
+    "n": 256,
+    "mae": 65.29002193750483,
+    "rmse": 82.90157056058938,
+    "bias": 1.8773449713693229,
+    "direction": 0.78125,
+    "cover80": 0.828125,
+    "width80": 235.27168525607985,
+    "cover95": 0.9765625,
+    "width95": 378.2515655253464,
+    "rule_mae": 69.9775390625
+   },
+   "against": {
+    "last_value": {
+     "mae": 97.9375,
+     "gain_pct": 33.335012699420716,
+     "p_value": 4.214189481193778e-15
+    },
+    "seasonal_naive": {
+     "mae": 90.25390625,
+     "gain_pct": 27.659616463963488,
+     "p_value": 2.948128554530367e-09
+    },
+    "average_change": {
+     "mae": 76.24238289060042,
+     "gain_pct": 14.365187101787003,
+     "p_value": 5.085448890435078e-07
+    },
+    "rolling_mean": {
+     "mae": 69.9775390625,
+     "gain_pct": 6.6986024198543825,
+     "p_value": 4.4368735627426304e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 450.2613197787499
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P4",
+   "name": "Crude oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 46.15820062195752,
+    "rmse": 59.18940618479091,
+    "bias": -4.694549815773066,
+    "direction": 0.7318435754189944,
+    "cover80": 0.8045602605863192,
+    "width80": 140.72463737245232,
+    "cover95": 0.9446254071661238,
+    "width95": 240.43825589106802,
+    "rule_mae": 48.805939226519335
+   },
+   "test": {
+    "n": 255,
+    "mae": 65.68292862851494,
+    "rmse": 81.34009244775895,
+    "bias": 3.6360313149625343,
+    "direction": 0.7125984251968503,
+    "cover80": 0.8352941176470589,
+    "width80": 241.93793926236557,
+    "cover95": 0.9764705882352941,
+    "width95": 349.1253438747431,
+    "rule_mae": 68.77450980392157
+   },
+   "against": {
+    "last_value": {
+     "mae": 91.03529411764706,
+     "gain_pct": 27.848941155030104,
+     "p_value": 7.591753723024195e-10
+    },
+    "seasonal_naive": {
+     "mae": 90.2078431372549,
+     "gain_pct": 27.187119939697812,
+     "p_value": 2.6944126508629574e-09
+    },
+    "average_change": {
+     "mae": 73.61039212475421,
+     "gain_pct": 10.769489561750845,
+     "p_value": 0.0005024605801590308
+    },
+    "rolling_mean": {
+     "mae": 68.77450980392157,
+     "gain_pct": 4.495242763955476,
+     "p_value": 0.0029719041582362054
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 453.5724281540265
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P4",
+   "name": "Crude oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 47.47083927921439,
+    "rmse": 60.16833695912024,
+    "bias": -5.229309418920833,
+    "direction": 0.7346368715083799,
+    "cover80": 0.7993311036789298,
+    "width80": 151.6599100503861,
+    "cover95": 0.9431438127090301,
+    "width95": 241.7775056200811,
+    "rule_mae": 50.898743016759774
+   },
+   "test": {
+    "n": 251,
+    "mae": 64.81484745466527,
+    "rmse": 81.69663624063021,
+    "bias": 6.031624118511635,
+    "direction": 0.7250996015936255,
+    "cover80": 0.8366533864541833,
+    "width80": 235.20620273239916,
+    "cover95": 0.9880478087649402,
+    "width95": 377.69287296639766,
+    "rule_mae": 67.5308764940239
+   },
+   "against": {
+    "last_value": {
+     "mae": 87.0597609561753,
+     "gain_pct": 25.55131470290599,
+     "p_value": 3.368306759951162e-08
+    },
+    "seasonal_naive": {
+     "mae": 90.56573705179282,
+     "gain_pct": 28.433368330454933,
+     "p_value": 3.3938225440731526e-09
+    },
+    "average_change": {
+     "mae": 69.94661356436748,
+     "gain_pct": 7.3366898670223275,
+     "p_value": 0.021229757829011164
+    },
+    "rolling_mean": {
+     "mae": 67.5308764940239,
+     "gain_pct": 4.021906985908863,
+     "p_value": 0.08888925054165935
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 456.53648992129877
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P4",
+   "name": "Crude oil imports, Rocky Mountain (PADD 4)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P4",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 47.804968747208,
+    "rmse": 60.75905022300003,
+    "bias": -5.270109234319682,
+    "direction": 0.748587570621469,
+    "cover80": 0.7766323024054983,
+    "width80": 157.8356282283,
+    "cover95": 0.9484536082474226,
+    "width95": 251.66466375280362,
+    "rule_mae": 52.82203389830509
+   },
+   "test": {
+    "n": 247,
+    "mae": 66.1626773531588,
+    "rmse": 82.70641345128844,
+    "bias": 8.758815227404817,
+    "direction": 0.7327935222672065,
+    "cover80": 0.8582995951417004,
+    "width80": 245.2444495865531,
+    "cover95": 0.9838056680161943,
+    "width95": 380.1107684218883,
+    "rule_mae": 69.67004048582996
+   },
+   "against": {
+    "last_value": {
+     "mae": 91.19433198380567,
+     "gain_pct": 27.44869564381699,
+     "p_value": 2.2360208065189658e-13
+    },
+    "seasonal_naive": {
+     "mae": 91.1497975708502,
+     "gain_pct": 27.413248173446636,
+     "p_value": 1.1216021621345323e-08
+    },
+    "average_change": {
+     "mae": 74.96477736070922,
+     "gain_pct": 11.741647634324604,
+     "p_value": 0.00014955040541209742
+    },
+    "rolling_mean": {
+     "mae": 69.67004048582996,
+     "gain_pct": 5.034248736204649,
+     "p_value": 0.04186750457864684
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 457.18677712241004
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P5",
+   "name": "Crude oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 162.20655003255953,
+    "rmse": 207.35836300477496,
+    "bias": -3.7689398805947723,
+    "direction": 0.7232876712328767,
+    "cover80": 0.792332268370607,
+    "width80": 527.634760146141,
+    "cover95": 0.9297124600638977,
+    "width95": 795.8702482101509,
+    "rule_mae": 173.04383561643834
+   },
+   "test": {
+    "n": 256,
+    "mae": 184.90364430617302,
+    "rmse": 242.8319630933197,
+    "bias": 14.310119914784934,
+    "direction": 0.7686274509803922,
+    "cover80": 0.7890625,
+    "width80": 633.5096094781409,
+    "cover95": 0.94921875,
+    "width95": 941.2995722855501,
+    "rule_mae": 197.880859375
+   },
+   "against": {
+    "last_value": {
+     "mae": 274.734375,
+     "gain_pct": 32.697302874395305,
+     "p_value": 4.09846786359848e-15
+    },
+    "seasonal_naive": {
+     "mae": 263.203125,
+     "gain_pct": 29.74868960762794,
+     "p_value": 5.880936742320549e-09
+    },
+    "average_change": {
+     "mae": 214.82851540742632,
+     "gain_pct": 13.929655029501188,
+     "p_value": 2.474869776442646e-06
+    },
+    "rolling_mean": {
+     "mae": 197.880859375,
+     "gain_pct": 6.558095163834987,
+     "p_value": 0.00019631421526005428
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 993.2563590641661
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P5",
+   "name": "Crude oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 166.61443355641174,
+    "rmse": 213.13995798450034,
+    "bias": -0.5297442840156975,
+    "direction": 0.7209944751381215,
+    "cover80": 0.7947882736156352,
+    "width80": 541.2618816349984,
+    "cover95": 0.9446254071661238,
+    "width95": 817.3407083585947,
+    "rule_mae": 170.21477900552486
+   },
+   "test": {
+    "n": 255,
+    "mae": 188.219806049851,
+    "rmse": 242.98559740946013,
+    "bias": 21.1249814019806,
+    "direction": 0.7450980392156863,
+    "cover80": 0.796078431372549,
+    "width80": 598.2389773181749,
+    "cover95": 0.9333333333333333,
+    "width95": 960.941043676994,
+    "rule_mae": 196.4607843137255
+   },
+   "against": {
+    "last_value": {
+     "mae": 251.20392156862746,
+     "gain_pct": 25.072902972802346,
+     "p_value": 7.441886843472019e-09
+    },
+    "seasonal_naive": {
+     "mae": 263.09411764705885,
+     "gain_pct": 28.45913556214581,
+     "p_value": 2.1799921984574493e-08
+    },
+    "average_change": {
+     "mae": 205.38529408848245,
+     "gain_pct": 8.357700640064502,
+     "p_value": 0.003545984679501157
+    },
+    "rolling_mean": {
+     "mae": 196.4607843137255,
+     "gain_pct": 4.194719212112375,
+     "p_value": 0.03654823248576031
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 986.9347452364015
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P5",
+   "name": "Crude oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "boosting",
+    "ridge",
+    "forest"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 181.637216683861,
+    "rmse": 230.10909104591968,
+    "bias": 3.006186305518882,
+    "direction": 0.6899441340782123,
+    "cover80": 0.782608695652174,
+    "width80": 565.8845547704236,
+    "cover95": 0.9264214046822743,
+    "width95": 826.6404552496568,
+    "rule_mae": 191.32332402234636
+   },
+   "test": {
+    "n": 251,
+    "mae": 192.33524999966312,
+    "rmse": 248.7117670309718,
+    "bias": 30.92409985851731,
+    "direction": 0.7211155378486056,
+    "cover80": 0.8047808764940239,
+    "width80": 656.6331340134772,
+    "cover95": 0.9442231075697212,
+    "width95": 1036.4286996641124,
+    "rule_mae": 210.4113545816733
+   },
+   "against": {
+    "last_value": {
+     "mae": 264.7569721115538,
+     "gain_pct": 27.354037755567095,
+     "p_value": 6.522220383539243e-10
+    },
+    "seasonal_naive": {
+     "mae": 262.44223107569724,
+     "gain_pct": 26.713300214176616,
+     "p_value": 2.458889931152626e-06
+    },
+    "average_change": {
+     "mae": 216.1478091890993,
+     "gain_pct": 11.016794145992703,
+     "p_value": 0.0002360683146504292
+    },
+    "rolling_mean": {
+     "mae": 210.4113545816733,
+     "gain_pct": 8.59084084029018,
+     "p_value": 0.00035976988062030537
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "boosting",
+     "ridge",
+     "forest"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1007.0233400130472
+  },
+  {
+   "key": "W.commercial_imports.CRUDE.P5",
+   "name": "Crude oil imports, West Coast (PADD 5)",
+   "measure": "imports",
+   "product": "CRUDE",
+   "region": "P5",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 186.43182639882278,
+    "rmse": 240.8840221301858,
+    "bias": 2.266054376218876,
+    "direction": 0.7422096317280453,
+    "cover80": 0.7766323024054983,
+    "width80": 566.1104043966769,
+    "cover95": 0.9175257731958762,
+    "width95": 856.9408757255682,
+    "rule_mae": 198.00296602957292
+   },
+   "test": {
+    "n": 247,
+    "mae": 197.32778544896567,
+    "rmse": 250.00225178873305,
+    "bias": 41.179464875078935,
+    "direction": 0.7327935222672065,
+    "cover80": 0.8016194331983806,
+    "width80": 688.4152329029479,
+    "cover95": 0.9595141700404858,
+    "width95": 1054.5644962667718,
+    "rule_mae": 221.4540486444593
+   },
+   "against": {
+    "last_value": {
+     "mae": 275.417004048583,
+     "gain_pct": 28.353085485543428,
+     "p_value": 5.473407879110997e-09
+    },
+    "seasonal_naive": {
+     "mae": 260.6194331983806,
+     "gain_pct": 24.28508379927219,
+     "p_value": 1.0303097816284807e-05
+    },
+    "average_change": {
+     "mae": 221.4540486444593,
+     "gain_pct": 10.894478264530594,
+     "p_value": 5.1101780182315674e-05
+    },
+    "rolling_mean": {
+     "mae": 220.3582995951417,
+     "gain_pct": 10.451394019870985,
+     "p_value": 0.0014465723818362954
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 986.2997405793432
+  }
+ ]
+}

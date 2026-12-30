@@ -1,0 +1,194 @@
+{
+  "about": [
+    "What the public site saves, and what it leaves to the engine in the browser.",
+    "first: what a screen asks for as it opens with the usual market (East Coast distillate). The page fetches these together with the program. Each one must be in 'saved' as well.",
+    "saved: every address here is asked once for each member of the set in 'for' (answers.py builds the sets). Places stand in braces. A date can move by days: {week-364}.",
+    "sets: rows of our own, for questions whose starting point stands in the code of a screen.",
+    "engine: what a screen may ask the engine for while it opens, and what a reader's own choice asks for. The browser test (visit.py) fails for anything that is in neither list.",
+    "Every figure that a reader sees by choosing another product, region or frequency at the latest date should be in 'saved'. So should the first click on any switch, tab or figure of a screen. Then the engine loads only for own scenarios, past dates and rare questions."
+  ],
+  "sets": {
+    "landing": [
+      { "to": "new_york_harbor", "grade": "ULSD" }, { "to": "new_york_harbor", "grade": "GASOLINE_CONV" }, { "to": "new_york_harbor", "grade": "JET" },
+      { "to": "boston", "grade": "ULSD" }, { "to": "boston", "grade": "GASOLINE_CONV" }, { "to": "boston", "grade": "JET" },
+      { "to": "atlanta", "grade": "ULSD" }, { "to": "atlanta", "grade": "GASOLINE_CONV" }, { "to": "atlanta", "grade": "JET" },
+      { "to": "chicago", "grade": "ULSD" }, { "to": "chicago", "grade": "GASOLINE_CONV" }, { "to": "chicago", "grade": "JET" },
+      { "to": "houston", "grade": "ULSD" }, { "to": "houston", "grade": "GASOLINE_CONV" }, { "to": "houston", "grade": "JET" },
+      { "to": "denver", "grade": "ULSD" }, { "to": "denver", "grade": "GASOLINE_CONV" }, { "to": "denver", "grade": "JET" },
+      { "to": "los_angeles", "grade": "ULSD_CARB" }, { "to": "los_angeles", "grade": "RBOB" }, { "to": "los_angeles", "grade": "JET" }
+    ],
+    "network": [{ "product": "DISTILLATE" }, { "product": "GASOLINE" }, { "product": "JET" }],
+    "unit of prices": [{ "unit": "%24%2Fbbl" }, { "unit": "%24%2Fgal" }, { "unit": "c%2Fgal" }]
+  },
+  "first": {
+    "frame": ["/api/balance?product={product}&region={region}&freq={freq}&periods=1"],
+    "overview": [
+      "/api/regions?product={product}", "/api/brief", "/api/watchlist", "/api/signals/tightness/board", "/api/series?keys={keys}&start={week-364}&end={week}",
+      "/api/map/gauges?product={product}", "/api/flows/network?product={product}&scope=all&by_mode=true", "/api/map/refineries", "/api/signals/anomalies?status=active", "/api/map/events", "/api/map/basins",
+      "/api/map/weather", "/api/prices/board", "/api/prices/spreads"
+    ],
+    "map": ["/api/regions?product={product}", "/api/map/gauges?product={product}", "/api/flows/network?product={product}&scope=all&by_mode=true", "/api/map/refineries", "/api/signals/anomalies?status=active", "/api/map/events", "/api/map/basins", "/api/map/weather", "/api/map/playback?product={product}"],
+    "balance": ["/api/balance?product={product}&region={region}&freq={freq}&periods={periods}", "/api/balance/waterfall?product={product}&region={region}&freq={freq}", "/api/balance/attribution?product={product}&region={region}&freq={freq}&versus=previous"],
+    "flows": ["/api/flows/network?product={product}", "/api/flows/sankey?product={product}&region={region}", "/api/flows/dependency?product={product}&region={region}&start={ten_years}"],
+    "inventories": [
+      "/api/inventory/reading?product={product}&region={region}&freq={freq}&years=5&exclude_pandemic=false", "/api/inventory/same-week?product={product}&region={region}&freq={freq}&years=5&exclude_pandemic=false&history=20",
+      "/api/inventory/changes?product={product}&region={region}&freq={freq}&years=5&exclude_pandemic=false&periods=13", "/api/seasonal?key={key}&years=5&exclude_pandemic=false",
+      "/api/inventory/timeline?product={product}&region=US&freq={freq}&years=5&exclude_pandemic=false&by=region&measure=deviation_pct&periods={heatmap}"
+    ],
+    "forecasts": ["/api/nowcast"],
+    "scenarios": ["/api/scenario/templates", "/api/scenario/options"],
+    "refineries": ["/api/refineries"]
+  },
+  "saved": [
+    { "screen": "frame", "for": "once", "ask": ["/api/meta", "/api/data/checks"] },
+    { "screen": "frame", "for": "balance", "ask": ["/api/balance?product={product}&region={region}&freq={freq}&periods=1"] },
+    { "screen": "frame", "for": "product", "ask": ["/api/regions?product={product}"] },
+    { "screen": "frame", "for": "figure", "ask": ["/api/lineage?ref={ref}"] },
+    { "screen": "frame", "for": "figure of a series", "ask": ["/api/seasonal?key={key}&at={day}"] },
+
+    { "screen": "overview", "for": "once", "ask": ["/api/brief", "/api/brief/forecasts", "/api/watchlist", "/api/signals/tightness/board", "/api/signals/anomalies?status=active", "/api/prices/board", "/api/prices/spreads"] },
+    { "screen": "overview", "for": "product with stocks", "ask": ["/api/series?keys={keys}&start={week-364}&end={week}"] },
+
+    { "screen": "map", "for": "once", "ask": ["/api/map/refineries", "/api/map/basins", "/api/map/events", "/api/map/weather", "/api/nowcast"] },
+    { "screen": "map", "for": "product", "ask": ["/api/map/gauges?product={product}", "/api/map/playback?product={product}", "/api/flows/network?product={product}&scope=all&by_mode=true", "/api/map/hubs?product={product}", "/api/map/states?product={product}", "/api/map/demand?product={product}"] },
+    { "screen": "map", "for": "series of stocks", "ask": ["/api/series?keys={key}&start=2016-01-01", "/api/seasonal?key={key}"] },
+    { "screen": "map", "for": "balance", "ask": ["/api/balance?product={product}&region={region}&freq={freq}&periods=14"] },
+    { "screen": "map", "for": "product and PADD", "ask": ["/api/forecast/fan?product={product}&region={region}"] },
+
+    { "screen": "balance", "for": "balance", "ask": [
+      "/api/balance?product={product}&region={region}&freq={freq}&periods={periods}",
+      "/api/balance/waterfall?product={product}&region={region}&freq={freq}",
+      "/api/balance/attribution?product={product}&region={region}&freq={freq}&versus=previous",
+      "/api/balance/attribution?product={product}&region={region}&freq={freq}&versus=average",
+      "/api/balance/attribution?product={product}&region={region}&freq={freq}&versus=year_ago",
+      "/api/balance/export.csv?product={product}&region={region}&freq={freq}&periods={export}"
+    ] },
+    { "screen": "balance", "for": "line of a balance", "ask": ["/api/balance/detail?product={product}&region={region}&freq={freq}&at={at}&row={row}&periods={periods}"] },
+
+    { "screen": "flows", "for": "product", "ask": [
+      "/api/flows/network?product={product}",
+      "/api/flows/network?product={product}&mode=pipeline&scope=domestic", "/api/flows/network?product={product}&mode=marine&scope=domestic", "/api/flows/network?product={product}&mode=rail&scope=domestic"
+    ] },
+    { "screen": "flows", "for": "product and PADD", "ask": [
+      "/api/flows/sankey?product={product}&region={region}", "/api/flows/dependency?product={product}&region={region}&start={ten_years}",
+      "/api/flows/trade?product={product}&region={region}&direction=imports&top=6", "/api/flows/trade?product={product}&region={region}&direction=exports&top=6"
+    ] },
+    { "screen": "flows", "for": "corridor", "ask": ["/api/flows/corridor?product={product}&origin={origin}&destination={destination}"] },
+
+    { "screen": "inventories", "for": "stocks", "ask": [
+      "/api/inventory/reading?product={product}&region={region}&freq={freq}&years=5&exclude_pandemic=false",
+      "/api/inventory/same-week?product={product}&region={region}&freq={freq}&years=5&exclude_pandemic=false&history=20",
+      "/api/inventory/changes?product={product}&region={region}&freq={freq}&years=5&exclude_pandemic=false&periods=13",
+      "/api/seasonal?key={key}&years=5&exclude_pandemic=false",
+      "/api/seasonal/history?key={key}&years=5&start={decade}&exclude_pandemic=false"
+    ] },
+    { "screen": "inventories", "for": "stocks of a main product", "ask": [
+      "/api/seasonal/history?key={key}&years=5&start={decades}&exclude_pandemic=false", "/api/seasonal/history?key={key}&years=5&start=1900-01-01&exclude_pandemic=false"
+    ] },
+    { "screen": "inventories", "for": "monthly balance", "ask": [
+      "/api/seasonal?key=M.days_supply.{product}.{region}&years=5&exclude_pandemic=false", "/api/inventory/changes?product={product}&region={region}&freq=M&at={at}&years=5&exclude_pandemic=false&periods=13"
+    ] },
+    { "screen": "inventories", "for": "weekly balance of the country", "ask": ["/api/seasonal?key=W.days_supply.{product}.US&years=5&exclude_pandemic=false"] },
+    { "screen": "inventories", "for": "product and frequency", "ask": [
+      "/api/inventory/timeline?product={product}&region=US&freq={freq}&years=5&exclude_pandemic=false&by=region&measure=deviation_pct&periods={heatmap}",
+      "/api/inventory/timeline?product={product}&region=US&freq={freq}&years=5&exclude_pandemic=false&by=region&measure=percentile&periods={heatmap}",
+      "/api/inventory/timeline?product={product}&region=US&freq={freq}&years=5&exclude_pandemic=false&by=region&measure=robust_z&periods={heatmap}",
+      "/api/inventory/compare?product={product}&freq={freq}&years=5&exclude_pandemic=false"
+    ] },
+    { "screen": "inventories", "for": "region and frequency", "ask": ["/api/inventory/timeline?product=DISTILLATE&region={region}&freq={freq}&years=5&exclude_pandemic=false&by=product&measure=deviation_pct&periods={heatmap}"] },
+    { "screen": "inventories", "for": "frequency", "ask": ["/api/inventory/heatmap?freq={freq}&years=5&exclude_pandemic=false"] },
+
+    { "screen": "prices", "for": "once", "ask": ["/api/prices/fair-value", "/api/prices/imports", "/api/prices/detail?id=ULSD_NYH", "/api/prices/arbitrage/tariffs"] },
+    { "screen": "prices", "for": "price", "ask": ["/api/prices/detail?id={id}"] },
+    { "screen": "prices", "for": "average price", "ask": [
+      "/api/prices/average?id={id}", "/api/prices/average?id={id}&unit=%24%2Fbbl", "/api/prices/average?id={id}&unit=%24%2Fgal", "/api/prices/average?id={id}&unit=c%2Fgal"
+    ] },
+    { "screen": "prices", "for": "unit of prices", "ask": ["/api/prices/board?unit={unit}", "/api/prices/spreads?unit={unit}"] },
+
+    { "screen": "forecasts", "for": "once", "ask": ["/api/forecast/targets", "/api/ledger", "/api/monitoring"] },
+    { "screen": "forecasts", "for": "measure of a forecast", "ask": ["/api/forecast/validation?measure={measure}"] },
+    { "screen": "forecasts", "for": "forecast", "ask": [
+      "/api/forecast/fan?product={product}&region={region}&measure={measure}&weeks=52",
+      "/api/forecast/validation?measure={measure}&product={product}&region={region}&horizon=4"
+    ] },
+    { "screen": "forecasts", "for": "product and region", "ask": ["/api/forecast/fan?product={product}&region={region}&measure=stocks&weeks=52", "/api/forecast/forward-balance?product={product}&region={region}"] },
+    { "screen": "forecasts", "for": "nowcast", "ask": [
+      "/api/nowcast/history?product={product}&region={region}&measure={measure}&weeks=53", "/api/nowcast/history?product={product}&region={region}&measure={measure}&weeks=105", "/api/nowcast/history?product={product}&region={region}&measure={measure}&weeks=261"
+    ] },
+    { "screen": "forecasts", "for": "once", "ask": ["/api/nowcast?at={week-7}", "/api/balance?product=DISTILLATE&region=P1&freq=W&periods=1&at={week-7}"] },
+    { "screen": "forecasts", "for": "monthly balance", "ask": ["/api/balance?product={product}&region={region}&freq=M&periods=36"] },
+
+    { "screen": "scenarios", "for": "once", "ask": ["/api/scenario/templates", "/api/scenario/options", "/api/scenario/saved"] },
+    { "screen": "scenarios", "for": "scenario", "ask": [{ "post": "/api/scenario/run", "body": "{scenario}" }] },
+
+    { "screen": "scenarios", "for": "main product and PADD alone", "ask": [{ "post": "/api/scenario/reverse", "body": {
+      "question": "loss", "region": "{region}", "product": "{product}", "target": null, "value": null, "days": null, "start": null, "hold_from": null, "limit_kbd": null, "scenario": null, "overrides": []
+    } }] },
+
+    { "screen": "marginal", "for": "once", "ask": ["/api/marginal/options"] },
+    { "screen": "marginal", "for": "landing", "ask": [{ "post": "/api/marginal/run", "body": {
+      "destination": "{to}", "grade": "{grade}", "modes": [], "rvp_psi": null, "order_date": null, "needed_by": null, "prices": [], "edits": [], "waits": []
+    } }] },
+    { "screen": "marginal", "for": "network", "ask": [{ "post": "/api/network/optimize", "body": {
+      "product": "{product}", "month": null, "cost_case": "mid", "committed_pct": 0, "keep_two_way": true, "fuel_credits": null, "demand": [], "edits": [], "prices": [],
+      "stocks_cost": null, "exports_cost": null, "output_cost": null, "unmet_cost": null
+    } }] },
+
+    { "screen": "signals", "for": "once", "ask": ["/api/signals/tightness/history?start={week-371}", "/api/signals/anomalies?status=active&limit=500", "/api/signals/anomalies?status=ended&limit=500", "/api/signals/anomalies?status=all&limit=500"] },
+    { "screen": "signals", "for": "product and region", "ask": ["/api/signals/coverage?product={product}&region={region}"] },
+    { "screen": "signals", "for": "market with tightness", "ask": ["/api/signals/tightness?product={product}&region={region}"] },
+    { "screen": "signals", "for": "other product with tightness", "ask": [
+      "/api/signals/tightness/board?products=GASOLINE,DISTILLATE,JET,CRUDE,{product}", "/api/signals/tightness/history?start={week-371}&products=GASOLINE,DISTILLATE,JET,CRUDE,{product}"
+    ] },
+    { "screen": "signals", "for": "market with anomalies", "ask": ["/api/signals/anomalies/chart?product={product}&region={region}&measure=stocks"] },
+    { "screen": "signals", "for": "series with alerts", "ask": ["/api/signals/anomalies/chart?product={product}&region={region}&measure={measure}"] },
+    { "screen": "signals", "for": "market with regimes", "ask": ["/api/signals/regimes?product={product}&region={region}", "/api/signals/regimes/board?product={product}"] },
+    { "screen": "signals", "for": "market with analogs", "ask": ["/api/signals/analogs?product={product}&region={region}&count=10&metric=mahalanobis"] },
+
+    { "screen": "refineries", "for": "once", "ask": ["/api/refineries", "/api/refining/parameters", "/api/refining/calibration"] },
+    { "screen": "refineries", "for": "PADD", "ask": ["/api/refining/parameters?region={region}", "/api/refining/calibration?region={region}", "/api/seasonal?key=W.utilization.CRUDE.{region}"] },
+    { "screen": "refineries", "for": "PADD alone", "ask": ["/api/refineries?padd={region}"] },
+    { "screen": "refineries", "for": "refinery", "ask": ["/api/refineries/{id}"] },
+    { "screen": "refineries", "for": "state with refineries", "ask": ["/api/refineries?state={state}", "/api/refineries?padd={region}&state={state}"] },
+    { "screen": "refineries", "for": "PADD", "ask": [
+      { "post": "/api/refining/run", "body": { "region": "{region}", "size_kbd": 100, "running_pct": {}, "limits_kbd": {}, "shift_pct": 0, "extra_gain_pct": 0, "overrides": {} } },
+      { "post": "/api/refining/economics", "body": { "region": "{region}", "size_kbd": 100, "running_pct": {}, "limits_kbd": {}, "shift_pct": 0, "extra_gain_pct": 0, "overrides": {}, "prices": {}, "yields": {}, "turnaround": 0, "days": 1 } }
+    ] },
+
+    { "screen": "specs", "for": "once", "ask": ["/api/specs/options"] },
+    { "screen": "specs", "for": "day of the specifications", "ask": [
+      "/api/specs/map?date={day}&level=terminal", "/api/specs/map?date={day}&level=refinery", "/api/specs/map?date={day}&level=retail", "/api/specs/changes?first={year_before}&last={day}&level=terminal",
+      "/api/specs/calendar?year={year}", "/api/specs/fragmentation?level=terminal&year={year}", "/api/specs/fragmentation?level=refinery&year={year}", "/api/specs/fragmentation?level=retail&year={year}"
+    ] },
+    { "screen": "specs", "for": "area and day", "ask": ["/api/specs/area/{id}?date={day}&level=terminal", { "post": "/api/specs/compatibility", "body": {
+      "area": "{id}", "date": "{day}", "level": "terminal", "type": "CBOB", "octane": "REGULAR", "rvp": 9, "rvp_after_ethanol": false, "ethanol": 10, "sulfur": null
+    } }] },
+    { "screen": "specs", "for": "opening area, day and other level", "ask": ["/api/specs/area/{id}?date={day}&level={level}", { "post": "/api/specs/compatibility", "body": {
+      "area": "{id}", "date": "{day}", "level": "{level}", "type": "CBOB", "octane": "REGULAR", "rvp": 9, "rvp_after_ethanol": false, "ethanol": 10, "sulfur": null
+    } }] },
+
+    { "screen": "replay", "for": "once", "ask": ["/api/events?limit=500", "/api/events/moves?limit=200"] },
+    { "screen": "replay", "for": "case and product", "ask": ["/api/replay/frames?product={product}&mode=blind&start={first}&end={last}", "/api/replay/frames?product={product}&mode=research&start={first}&end={last}"] },
+    { "screen": "replay", "for": "case", "ask": ["/api/meta?as_of={eve+5}", "/api/map/basins?as_of={first}", "/api/map/refineries?as_of={first}"] },
+    { "screen": "replay", "for": "case and product", "ask": ["/api/map/gauges?product={product}&as_of={first}", "/api/flows/network?product={product}&scope=all&by_mode=true&as_of={first}"] },
+    { "screen": "replay", "for": "case and market", "ask": [
+      "/api/autopsy/{case}?product={product}&region={region}",
+      "/api/balance?product={product}&region={region}&freq=M&periods=1&as_of={eve+5}", "/api/balance?product={product}&region={region}&freq=M&at={eve}&periods=1"
+    ] },
+
+    { "screen": "assistant", "for": "once", "ask": ["/api/assistant/examples"] },
+    { "screen": "assistant", "for": "example question", "ask": [{ "post": "/api/assistant/ask", "body": { "question": "{question}", "context": { "product": "DISTILLATE", "region": "P1", "at": null }, "previous": null, "choices": {} } }] },
+
+    { "screen": "data", "for": "once", "ask": ["/api/data/sources", "/api/data/revisions", "/api/data/documents", "/api/data/edition"] },
+    { "screen": "data", "for": "document", "ask": ["/api/data/documents/{id}"] },
+    { "screen": "data", "for": "product", "ask": ["/api/data/weekly-against-monthly?product={product}"] },
+    { "screen": "data", "for": "product and frequency", "ask": ["/api/data/coverage?product={product}&freq={freq}"] },
+    { "screen": "data", "for": "line with gaps", "ask": ["/api/series?keys={key}"] }
+  ],
+  "engine": {
+    "calculates": ["/api/scenario/run", "/api/scenario/compare", "/api/scenario/reverse", "/api/marginal/run", "/api/network/optimize", "/api/prices/arbitrage", "/api/refining/run", "/api/refining/compare", "/api/refining/economics", "/api/specs/compatibility", "/api/assistant/ask"],
+    "past": "any request with as_of or at",
+    "own": ["/api/watchlist", "/api/scenario/saved", "/api/prices/import", "/api/prices/imports", "/api/replay/decisions"],
+    "rare": ["/api/lineage", "/api/series", "/api/network/assumptions", "/api/prices/arbitrage/tariffs"]
+  }
+}

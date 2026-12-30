@@ -1,0 +1,62 @@
+/* Market: the map, a band of lists under it, and one line of prices. */
+.market { display: flex; flex-direction: column; height: 100%; min-width: 0; background: var(--bg-1); container: overview / inline-size; }
+.main { flex: 1; min-height: 0; min-width: 0; }
+.views > div { height: 28px; }
+/* The switch stands where it stands on the map that comes next. */
+.room { position: relative; display: grid; height: 100%; background: var(--bg-0); }
+.room > .views { position: absolute; top: 8px; right: 8px; }
+.fill { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; }
+.quiet { color: var(--ink-3); font: inherit; }
+.small { font: var(--t-caption); }
+
+/* Regions */
+.lost { flex: none; padding: 4px 10px; border-bottom: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.region { display: flex; flex: 1; align-items: baseline; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.region small { flex: none; width: 14px; color: var(--ink-3); font: inherit; }
+.region[data-part] { padding-left: 8px; color: var(--ink-2); }
+.apart { display: flex; align-items: center; justify-content: flex-end; height: 100%; }
+.figure { flex: none; min-width: 36px; }
+.bar { position: relative; flex: 1; align-self: stretch; margin: 6px 0; background: linear-gradient(var(--line-2), var(--line-2)) center / 1px 100% no-repeat; }
+.bar::after { content: ""; position: absolute; top: 1px; bottom: 1px; left: var(--from); width: var(--long); background: var(--above); }
+.bar[data-low]::after { background: var(--below); }
+
+/* Changes and watchlist */
+.said { display: flex; flex: 1; align-items: center; gap: 7px; min-width: 0; }
+.said > i { flex: none; width: 6px; height: 6px; border-radius: 1px; }
+.said > span, .link { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.link { flex: 1; }
+.link small { margin-left: 7px; color: var(--ink-3); font: inherit; }
+/* Percent and points of one column: the figures end in one line. */
+.unit { display: inline-block; width: 18px; margin-left: 1px; font: inherit; text-align: left; }
+/* Figures end in one line, and their units start in one. */
+.usual { color: var(--ink-2); }
+.overFigures { margin-right: 38px; }
+.usual small { display: inline-block; width: 34px; margin-left: 4px; color: var(--ink-3); font: inherit; text-align: left; }
+:is(.said > span, .link):hover { text-decoration: underline dotted var(--ink-3) 1px; text-underline-offset: 3px; }
+
+/* Prices */
+.prices { display: flex; flex: none; flex-wrap: wrap; align-items: center; column-gap: 17px; min-height: 28px; padding: 0 12px; border-top: 1px solid var(--line-1); background: var(--bg-0); color: var(--ink-1); font: var(--t-table); }
+.group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.group small { margin-left: -8px; color: var(--ink-3); font: var(--t-caption); }
+.price { display: inline-flex; align-items: baseline; gap: 6px; line-height: 27px; white-space: nowrap; }
+.price > button:first-child { color: var(--ink-2); text-decoration-color: transparent; }
+.price > button:first-child:hover { color: var(--ink-1); text-decoration-color: currentColor; }
+.when { color: var(--ink-3); }
+.elsewhere { margin-left: auto; color: var(--ink-2); }
+.failed, .none { color: var(--ink-1); line-height: 27px; }
+.none { color: var(--ink-3); }
+/* A little closer together, the prices fit on one line on a small laptop. On two lines, everything in dollars a barrel stands first. */
+@container overview (max-width: 1206px) { .prices { column-gap: 13px; } .group { column-gap: 11px; } }
+@container overview (max-width: 1172px) { .group:nth-of-type(2) { order: 1; } }
+/* On a phone the whole screen scrolls, and the prices come last. The panes wait for a height before they draw, so there is one from the start. */
+@media (max-width: 760px) {
+  .market { height: auto; }
+  .main { flex: none; min-height: 60vh; }
+  .prices { padding: 4px 10px; }
+}
+.wait { display: inline-block; width: 62px; height: 8px; border-radius: 1px; background: var(--bg-3); }
+
+/* The panel of a region */
+.watch { display: flex; flex-wrap: wrap; gap: 6px; }
+.go { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+.go:hover { color: var(--ink-1); }

@@ -1,0 +1,7 @@
+[
+  {"url": "/api/meta", "key": "/api/meta", "name": "3196b275d7a7595b"},
+  {"url": "/api/balance?region=P1&product=JET", "key": "/api/balance?product=JET&region=P1", "name": "37ec327cc01cf549"},
+  {"url": "/api/series?keys=D.price_spot.WTI.Cushing%2C+OK", "key": "/api/series?keys=D.price_spot.WTI.Cushing%2C+OK", "name": "0871ff86d15b265d"},
+  {"url": "/api/events?text=a~b*c d", "key": "/api/events?text=a%7Eb*c+d", "name": "d420d4b4cb8d837a"},
+  {"url": "/api/scenario/run", "body": {"b": [2, 1], "a": {"y": 1.0, "x": null, "w": 0.35}, "name": "Größe − 3"}, "key": "POST /api/scenario/run {\"a\":{\"w\":0.35,\"x\":null,\"y\":1},\"b\":[2,1],\"name\":\"Größe − 3\"}", "name": "35f557e8ba7772c9"}
+]

@@ -1,0 +1,13 @@
+{
+ "about": "Facts about the four Strategic Petroleum Reserve sites that EIA's map file does not carry. EIA's file supplies the position, capacity and number of caverns.",
+ "sources": [
+  {"publisher": "US Department of Energy", "title": "SPR Storage Sites", "url": "https://www.energy.gov/hgeo/opr/spr-storage-sites", "updated": "2025-03-18", "accessed": "2026-12-29"},
+  {"publisher": "US Department of Energy", "title": "SPR Distribution Brochure 2026", "url": "https://www.energy.gov/documents/spr-distribution-brochure-2026", "updated": "2026-03", "accessed": "2026-12-29"}
+ ],
+ "sites": [
+  {"name": "Bryan Mound", "max_drawdown_mbd": 1500, "place": "About 3 miles southwest of Freeport, Brazoria County, Texas"},
+  {"name": "Big Hill", "max_drawdown_mbd": 1100, "place": "24784 Big Hill Road, Winnie, Texas"},
+  {"name": "West Hackberry", "max_drawdown_mbd": 1300, "place": "1450 Black Lake Road, Hackberry, Louisiana"},
+  {"name": "Bayou Choctaw", "max_drawdown_mbd": 500, "place": "60825 Highway 1148, Plaquemine, Louisiana"}
+ ]
+}

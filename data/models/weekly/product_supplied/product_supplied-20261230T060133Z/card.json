@@ -1,0 +1,1013 @@
+{
+ "name": "product_supplied",
+ "version": "product_supplied-20261230T060133Z",
+ "created_at": "2026-12-30T06:01:34+00:00",
+ "measure": "product_supplied",
+ "label": "Product supplied (implied demand)",
+ "quick": false,
+ "dataset_version": "v20261230T001625Z",
+ "data_fingerprint": "e0b7e164",
+ "trained_through": "2026-12-18",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "release_times": "1a08ef94",
+ "train_start": "1996-01-01",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "horizons": [
+  1,
+  4,
+  8,
+  12
+ ],
+ "weather": true,
+ "features": [
+  "normal_move",
+  "median_move",
+  "last_year_move",
+  "season_s1",
+  "season_c1",
+  "season_s2",
+  "season_c2",
+  "season_s3",
+  "season_c3",
+  "holidays",
+  "holiday_last_week",
+  "level_vs_normal",
+  "level_vs_year",
+  "level_vs_last_year",
+  "move_1w",
+  "move_1w_lag1",
+  "move_1w_lag2",
+  "move_1w_lag3",
+  "move_4w",
+  "move_13w",
+  "production",
+  "production_last",
+  "imports",
+  "imports_last",
+  "runs",
+  "runs_last",
+  "outflow",
+  "outflow_last",
+  "us_demand",
+  "us_demand_last",
+  "us_exports",
+  "us_exports_last",
+  "us_stocks",
+  "gulf_stocks",
+  "east_stocks",
+  "margin",
+  "east_gulf",
+  "brent_wti",
+  "price_trend",
+  "heat_last_week",
+  "heat_last_4w",
+  "cool_last_4w",
+  "heat_known",
+  "cool_known",
+  "heat_season",
+  "cool_season"
+ ],
+ "tree_settings": {
+  "boosting": {
+   "objective": "quantile",
+   "alpha": 0.5,
+   "num_leaves": 15,
+   "learning_rate": 0.04,
+   "min_child_samples": 60,
+   "feature_fraction": 0.4,
+   "bagging_fraction": 0.7,
+   "bagging_freq": 1,
+   "lambda_l2": 5.0,
+   "rounds": 200
+  },
+  "forest": {
+   "objective": "l2",
+   "boosting": "rf",
+   "num_leaves": 63,
+   "min_child_samples": 20,
+   "feature_fraction": 0.3,
+   "bagging_fraction": 0.632,
+   "bagging_freq": 1,
+   "rounds": 100
+  }
+ },
+ "ridge_penalties": [
+  0.1,
+  0.3,
+  1.0,
+  3.0,
+  10.0,
+  30.0,
+  100.0
+ ],
+ "min_gain_pct": 2.0,
+ "sarimax_order": [
+  2,
+  1,
+  1
+ ],
+ "error_weeks": 260,
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.10.0",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.15.0"
+ },
+ "seconds": 186.8,
+ "unavailable": {},
+ "models": [
+  {
+   "key": "W.product_supplied.GASOLINE_FIN.US",
+   "name": "Total motor gasoline supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 252.45660388173837,
+    "rmse": 411.03264569697564,
+    "bias": 5.35257328667977,
+    "direction": 0.7115384615384616,
+    "cover80": 0.7795527156549521,
+    "width80": 715.9103576554792,
+    "cover95": 0.9361022364217252,
+    "width95": 1233.8673369349294,
+    "rule_mae": 273.33541042955915
+   },
+   "test": {
+    "n": 256,
+    "mae": 246.95784153143578,
+    "rmse": 317.123800262651,
+    "bias": 13.689573544708647,
+    "direction": 0.78515625,
+    "cover80": 0.87890625,
+    "width80": 937.7273783875144,
+    "cover95": 0.9921875,
+    "width95": 1640.838688243427,
+    "rule_mae": 286.14414059623147
+   },
+   "against": {
+    "last_value": {
+     "mae": 340.0546875,
+     "gain_pct": 27.3770218116944,
+     "p_value": 6.607698908206936e-13
+    },
+    "seasonal_naive": {
+     "mae": 345.40234375,
+     "gain_pct": 28.50139959959789,
+     "p_value": 3.9144703758502214e-08
+    },
+    "average_change": {
+     "mae": 286.14414059623147,
+     "gain_pct": 13.694601253460636,
+     "p_value": 1.9198994764328217e-05
+    },
+    "rolling_mean": {
+     "mae": 296.38671875,
+     "gain_pct": 16.67715659697192,
+     "p_value": 1.1664139477515838e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 8440.100284093376
+  },
+  {
+   "key": "W.product_supplied.GASOLINE_FIN.US",
+   "name": "Total motor gasoline supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 310.96359791226,
+    "rmse": 564.7927588124021,
+    "bias": -11.042467185259321,
+    "direction": 0.7348066298342542,
+    "cover80": 0.7785016286644951,
+    "width80": 824.5182297250539,
+    "cover95": 0.9348534201954397,
+    "width95": 1533.3166946826077,
+    "rule_mae": 330.66028939045
+   },
+   "test": {
+    "n": 255,
+    "mae": 245.56115006906296,
+    "rmse": 315.57592567555685,
+    "bias": 11.231518547976984,
+    "direction": 0.7843137254901961,
+    "cover80": 0.9019607843137255,
+    "width80": 1029.9402639559532,
+    "cover95": 0.996078431372549,
+    "width95": 2160.807514558931,
+    "rule_mae": 289.42980331498796
+   },
+   "against": {
+    "last_value": {
+     "mae": 392.0078431372549,
+     "gain_pct": 37.35810281145729,
+     "p_value": 1.1313181331337379e-15
+    },
+    "seasonal_naive": {
+     "mae": 343.69019607843137,
+     "gain_pct": 28.55159883204088,
+     "p_value": 7.697997142870757e-08
+    },
+    "average_change": {
+     "mae": 289.42980331498796,
+     "gain_pct": 15.156923282770062,
+     "p_value": 0.00018660177150143047
+    },
+    "rolling_mean": {
+     "mae": 313.64607843137253,
+     "gain_pct": 21.707565643039572,
+     "p_value": 2.066950497995775e-09
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 8213.683846770444
+  },
+  {
+   "key": "W.product_supplied.GASOLINE_FIN.US",
+   "name": "Total motor gasoline supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "seasonal_regression"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 374.7427226648469,
+    "rmse": 669.6963525881198,
+    "bias": -11.169621596608941,
+    "direction": 0.7597765363128491,
+    "cover80": 0.7692307692307693,
+    "width80": 916.9436616802827,
+    "cover95": 0.9096989966555183,
+    "width95": 1967.286710001163,
+    "rule_mae": 397.53205321569004
+   },
+   "test": {
+    "n": 251,
+    "mae": 261.3658275434996,
+    "rmse": 339.86869382303524,
+    "bias": 12.932284923082964,
+    "direction": 0.8007968127490039,
+    "cover80": 0.9282868525896414,
+    "width80": 1240.7099509256982,
+    "cover95": 1.0,
+    "width95": 3467.3063065409065,
+    "rule_mae": 318.7434268547438
+   },
+   "against": {
+    "last_value": {
+     "mae": 408.42629482071715,
+     "gain_pct": 36.006611019442616,
+     "p_value": 6.232401110342058e-13
+    },
+    "seasonal_naive": {
+     "mae": 335.31474103585657,
+     "gain_pct": 22.05358263221995,
+     "p_value": 8.736097867554066e-06
+    },
+    "average_change": {
+     "mae": 318.7434268547438,
+     "gain_pct": 18.00118668404479,
+     "p_value": 0.0001667274105887365
+    },
+    "rolling_mean": {
+     "mae": 340.1235059760956,
+     "gain_pct": 23.15561172597439,
+     "p_value": 0.00012565472782497013
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "seasonal_regression"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 8414.826526136681
+  },
+  {
+   "key": "W.product_supplied.GASOLINE_FIN.US",
+   "name": "Total motor gasoline supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "GASOLINE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 415.0453338576535,
+    "rmse": 708.7230028863357,
+    "bias": -30.04335782519655,
+    "direction": 0.7796610169491526,
+    "cover80": 0.7628865979381443,
+    "width80": 983.8241082251099,
+    "cover95": 0.9037800687285223,
+    "width95": 2058.126832181014,
+    "rule_mae": 440.35021171306147
+   },
+   "test": {
+    "n": 247,
+    "mae": 266.38375744949354,
+    "rmse": 346.4465614486018,
+    "bias": 13.937028908505,
+    "direction": 0.8097165991902834,
+    "cover80": 0.9352226720647774,
+    "width80": 1348.6924044662462,
+    "cover95": 1.0,
+    "width95": 3820.7904735962934,
+    "rule_mae": 364.8864373872747
+   },
+   "against": {
+    "last_value": {
+     "mae": 437.36842105263156,
+     "gain_pct": 39.09396640745635,
+     "p_value": 1.3615391475295604e-13
+    },
+    "seasonal_naive": {
+     "mae": 336.085020242915,
+     "gain_pct": 20.739175683296708,
+     "p_value": 0.0010393248897325588
+    },
+    "average_change": {
+     "mae": 364.8864373872747,
+     "gain_pct": 26.99543470102581,
+     "p_value": 1.6832601688026573e-07
+    },
+    "rolling_mean": {
+     "mae": 382.8188259109312,
+     "gain_pct": 30.41518874741236,
+     "p_value": 1.395454225129408e-07
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 8723.28771504141
+  },
+  {
+   "key": "W.product_supplied.DISTILLATE.US",
+   "name": "Distillate fuel oil supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 253.67402972352997,
+    "rmse": 322.6241530307712,
+    "bias": 1.533937967253136,
+    "direction": 0.7616438356164383,
+    "cover80": 0.7891373801916933,
+    "width80": 845.3047446344968,
+    "cover95": 0.9361022364217252,
+    "width95": 1285.8384769743368,
+    "rule_mae": 276.8084238608682
+   },
+   "test": {
+    "n": 256,
+    "mae": 231.8970344787938,
+    "rmse": 296.64665644258116,
+    "bias": 10.70657761789954,
+    "direction": 0.74609375,
+    "cover80": 0.8125,
+    "width80": 821.7693261253955,
+    "cover95": 0.94921875,
+    "width95": 1302.5255277859603,
+    "rule_mae": 261.81894558508276
+   },
+   "against": {
+    "last_value": {
+     "mae": 326.2890625,
+     "gain_pct": 28.928958665663572,
+     "p_value": 1.525137831748604e-11
+    },
+    "seasonal_naive": {
+     "mae": 314.6484375,
+     "gain_pct": 26.299638949011527,
+     "p_value": 1.3024445680108384e-07
+    },
+    "average_change": {
+     "mae": 261.81894558508276,
+     "gain_pct": 11.428474375459308,
+     "p_value": 0.0008767813883836363
+    },
+    "rolling_mean": {
+     "mae": 276.994140625,
+     "gain_pct": 16.28088812436632,
+     "p_value": 1.101596642791506e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3540.6631962223146
+  },
+  {
+   "key": "W.product_supplied.DISTILLATE.US",
+   "name": "Distillate fuel oil supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 255.52599201152637,
+    "rmse": 331.2062997389359,
+    "bias": 10.458710594446757,
+    "direction": 0.7624309392265194,
+    "cover80": 0.8241042345276873,
+    "width80": 889.5732304381426,
+    "cover95": 0.9478827361563518,
+    "width95": 1407.176698841394,
+    "rule_mae": 271.9441295213484
+   },
+   "test": {
+    "n": 255,
+    "mae": 231.9380222919378,
+    "rmse": 298.6069830079158,
+    "bias": 23.88194310146822,
+    "direction": 0.7176470588235294,
+    "cover80": 0.8235294117647058,
+    "width80": 800.1618084574088,
+    "cover95": 0.9450980392156862,
+    "width95": 1325.7434368078364,
+    "rule_mae": 253.47803981034647
+   },
+   "against": {
+    "last_value": {
+     "mae": 334.0705882352941,
+     "gain_pct": 30.572151377607003,
+     "p_value": 9.977881261122765e-12
+    },
+    "seasonal_naive": {
+     "mae": 312.69803921568626,
+     "gain_pct": 25.826838289844055,
+     "p_value": 1.3261276862129747e-06
+    },
+    "average_change": {
+     "mae": 253.47803981034647,
+     "gain_pct": 8.497784476527048,
+     "p_value": 0.014574670138746259
+    },
+    "rolling_mean": {
+     "mae": 270.44803921568626,
+     "gain_pct": 14.239340405435941,
+     "p_value": 1.8942614636212e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 3839.024446101938
+  },
+  {
+   "key": "W.product_supplied.DISTILLATE.US",
+   "name": "Distillate fuel oil supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "seasonal_regression"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 281.6735438202655,
+    "rmse": 358.3197761339491,
+    "bias": 16.231497133223954,
+    "direction": 0.7625698324022346,
+    "cover80": 0.7859531772575251,
+    "width80": 895.6046321022754,
+    "cover95": 0.9431438127090301,
+    "width95": 1632.0152028525054,
+    "rule_mae": 303.48861732998716
+   },
+   "test": {
+    "n": 251,
+    "mae": 246.7936480705534,
+    "rmse": 315.7231739003651,
+    "bias": 32.3465058464718,
+    "direction": 0.796812749003984,
+    "cover80": 0.8087649402390438,
+    "width80": 843.79853238569,
+    "cover95": 0.9561752988047809,
+    "width95": 1407.9745750417621,
+    "rule_mae": 272.2410361325818
+   },
+   "against": {
+    "last_value": {
+     "mae": 365.3625498007968,
+     "gain_pct": 32.452396063824715,
+     "p_value": 1.2136096294950387e-13
+    },
+    "seasonal_naive": {
+     "mae": 313.26693227091636,
+     "gain_pct": 21.21937470976867,
+     "p_value": 0.001250187085150269
+    },
+    "average_change": {
+     "mae": 272.2410361325818,
+     "gain_pct": 9.347374085674398,
+     "p_value": 0.0031675724934384737
+    },
+    "rolling_mean": {
+     "mae": 297.9093625498008,
+     "gain_pct": 17.158143014287607,
+     "p_value": 5.549716539299255e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "seasonal_regression"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 3976.125337392757
+  },
+  {
+   "key": "W.product_supplied.DISTILLATE.US",
+   "name": "Distillate fuel oil supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "DISTILLATE",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 281.9349847232572,
+    "rmse": 357.91023696759135,
+    "bias": 24.888477329197023,
+    "direction": 0.6892655367231638,
+    "cover80": 0.8247422680412371,
+    "width80": 923.770952273426,
+    "cover95": 0.9484536082474226,
+    "width95": 1509.208180631659,
+    "rule_mae": 314.5027541548687
+   },
+   "test": {
+    "n": 247,
+    "mae": 253.2678761069061,
+    "rmse": 317.9201747800431,
+    "bias": 47.15218817839714,
+    "direction": 0.7449392712550608,
+    "cover80": 0.8259109311740891,
+    "width80": 852.5743493242643,
+    "cover95": 0.9635627530364372,
+    "width95": 1401.6190559965626,
+    "rule_mae": 285.5441294251069
+   },
+   "against": {
+    "last_value": {
+     "mae": 370.1417004048583,
+     "gain_pct": 31.57542751063078,
+     "p_value": 8.473294958808374e-13
+    },
+    "seasonal_naive": {
+     "mae": 311.63157894736844,
+     "gain_pct": 18.728430230852634,
+     "p_value": 0.009723920882797563
+    },
+    "average_change": {
+     "mae": 285.5441294251069,
+     "gain_pct": 11.303420379604157,
+     "p_value": 0.0169223267234995
+    },
+    "rolling_mean": {
+     "mae": 312.2692307692308,
+     "gain_pct": 18.894386269496756,
+     "p_value": 2.1587749082325576e-06
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 3877.496016584222
+  },
+  {
+   "key": "W.product_supplied.JET.US",
+   "name": "Kerosene-type jet fuel supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 1,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "rolling_mean",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 365,
+    "mae": 128.9596355013695,
+    "rmse": 167.86044256697645,
+    "bias": -1.876155882798629,
+    "direction": 0.8,
+    "cover80": 0.805111821086262,
+    "width80": 447.9076354890228,
+    "cover95": 0.9456869009584664,
+    "width95": 660.6558198002077,
+    "rule_mae": 134.82808219178082
+   },
+   "test": {
+    "n": 256,
+    "mae": 112.14878632455246,
+    "rmse": 141.68422124503348,
+    "bias": -7.764443869100013,
+    "direction": 0.7843137254901961,
+    "cover80": 0.85546875,
+    "width80": 418.8387607977359,
+    "cover95": 0.96875,
+    "width95": 619.1423686678622,
+    "rule_mae": 126.912109375
+   },
+   "against": {
+    "last_value": {
+     "mae": 170.7734375,
+     "gain_pct": 34.328905029769366,
+     "p_value": 1.0923131226412233e-16
+    },
+    "seasonal_naive": {
+     "mae": 165.140625,
+     "gain_pct": 32.0889173547984,
+     "p_value": 5.087179806493635e-10
+    },
+    "average_change": {
+     "mae": 136.06816414887214,
+     "gain_pct": 17.578967111035247,
+     "p_value": 1.1841543639790434e-08
+    },
+    "rolling_mean": {
+     "mae": 126.912109375,
+     "gain_pct": 11.632714264345623,
+     "p_value": 1.595162383822925e-08
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1697.8959051567092
+  },
+  {
+   "key": "W.product_supplied.JET.US",
+   "name": "Kerosene-type jet fuel supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 4,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "boosting"
+   ],
+   "choose": {
+    "n": 362,
+    "mae": 136.61183208872993,
+    "rmse": 193.40063971699567,
+    "bias": -1.7993725204116762,
+    "direction": 0.7166666666666667,
+    "cover80": 0.8013029315960912,
+    "width80": 451.1619761363338,
+    "cover95": 0.9446254071661238,
+    "width95": 626.4292658792081,
+    "rule_mae": 145.14841147144284
+   },
+   "test": {
+    "n": 255,
+    "mae": 111.7222766021407,
+    "rmse": 140.6179372261233,
+    "bias": -14.15527413916339,
+    "direction": 0.7019607843137254,
+    "cover80": 0.8549019607843137,
+    "width80": 431.0021246444043,
+    "cover95": 0.9725490196078431,
+    "width95": 652.5642854873462,
+    "rule_mae": 129.18725482747416
+   },
+   "against": {
+    "last_value": {
+     "mae": 157.53725490196078,
+     "gain_pct": 29.0819960829785,
+     "p_value": 5.591966377009859e-12
+    },
+    "seasonal_naive": {
+     "mae": 161.90196078431373,
+     "gain_pct": 30.99387057394726,
+     "p_value": 7.829496186221949e-08
+    },
+    "average_change": {
+     "mae": 129.18725482747416,
+     "gain_pct": 13.519118622543258,
+     "p_value": 8.568784990278034e-05
+    },
+    "rolling_mean": {
+     "mae": 121.08529411764705,
+     "gain_pct": 7.732580230931429,
+     "p_value": 0.0016240858717866335
+    }
+   },
+   "settings": {
+    "ridge_alpha": 1.0,
+    "blend": [
+     "ridge",
+     "forest",
+     "boosting"
+    ]
+   },
+   "trained_rows": 1612,
+   "latest": 1660.3996891433915
+  },
+  {
+   "key": "W.product_supplied.JET.US",
+   "name": "Kerosene-type jet fuel supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 8,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "forest",
+    "seasonal_regression"
+   ],
+   "choose": {
+    "n": 358,
+    "mae": 148.98408657190453,
+    "rmse": 227.23996786422921,
+    "bias": 0.46013900882695585,
+    "direction": 0.7067039106145251,
+    "cover80": 0.7591973244147158,
+    "width80": 423.42953691293695,
+    "cover95": 0.939799331103679,
+    "width95": 746.3812787947346,
+    "rule_mae": 161.23596376943507
+   },
+   "test": {
+    "n": 251,
+    "mae": 117.29680063753538,
+    "rmse": 147.8105322973598,
+    "bias": -19.60369850466131,
+    "direction": 0.7330677290836654,
+    "cover80": 0.8645418326693227,
+    "width80": 434.1191527961483,
+    "cover95": 0.9800796812749004,
+    "width95": 793.6493886254282,
+    "rule_mae": 145.37151375601286
+   },
+   "against": {
+    "last_value": {
+     "mae": 158.6613545816733,
+     "gain_pct": 26.070969867362937,
+     "p_value": 3.875892109304139e-09
+    },
+    "seasonal_naive": {
+     "mae": 159.88844621513945,
+     "gain_pct": 26.638351041509566,
+     "p_value": 2.455193792601999e-05
+    },
+    "average_change": {
+     "mae": 145.37151375601286,
+     "gain_pct": 19.312389609973536,
+     "p_value": 8.663433540096418e-07
+    },
+    "rolling_mean": {
+     "mae": 131.61155378486055,
+     "gain_pct": 10.87651709569879,
+     "p_value": 5.373739699499096e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "forest",
+     "seasonal_regression"
+    ]
+   },
+   "trained_rows": 1608,
+   "latest": 1614.732682106162
+  },
+  {
+   "key": "W.product_supplied.JET.US",
+   "name": "Kerosene-type jet fuel supplied (implied demand), United States",
+   "measure": "product_supplied",
+   "product": "JET",
+   "region": "US",
+   "unit": "kb/d",
+   "horizon": 12,
+   "model": "blend",
+   "chosen": "blend",
+   "rule": "average_change",
+   "switched": false,
+   "members": [
+    "ridge",
+    "boosting",
+    "forest"
+   ],
+   "choose": {
+    "n": 354,
+    "mae": 165.88681285893705,
+    "rmse": 263.88196916055506,
+    "bias": 1.0457516751358182,
+    "direction": 0.731638418079096,
+    "cover80": 0.7663230240549829,
+    "width80": 469.07971227526474,
+    "cover95": 0.9278350515463918,
+    "width95": 890.3850340686366,
+    "rule_mae": 183.14823440483488
+   },
+   "test": {
+    "n": 247,
+    "mae": 115.13508901407594,
+    "rmse": 146.8161502140141,
+    "bias": -35.96914764051958,
+    "direction": 0.7276422764227642,
+    "cover80": 0.8906882591093117,
+    "width80": 471.16082196901084,
+    "cover95": 1.0,
+    "width95": 1339.1306570469485,
+    "rule_mae": 151.89089075946325
+   },
+   "against": {
+    "last_value": {
+     "mae": 159.75708502024293,
+     "gain_pct": 27.931153100667117,
+     "p_value": 4.8544878471644336e-11
+    },
+    "seasonal_naive": {
+     "mae": 155.7408906882591,
+     "gain_pct": 26.072665627335034,
+     "p_value": 2.8184986896321785e-05
+    },
+    "average_change": {
+     "mae": 151.89089075946325,
+     "gain_pct": 24.198819008570016,
+     "p_value": 1.2925043105633608e-06
+    },
+    "rolling_mean": {
+     "mae": 130.65485829959513,
+     "gain_pct": 11.878447910396062,
+     "p_value": 1.9098001596311166e-05
+    }
+   },
+   "settings": {
+    "ridge_alpha": 0.3,
+    "blend": [
+     "ridge",
+     "boosting",
+     "forest"
+    ]
+   },
+   "trained_rows": 1604,
+   "latest": 1705.0389056724675
+  }
+ ]
+}

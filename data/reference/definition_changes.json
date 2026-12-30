@@ -1,0 +1,152 @@
+{
+ "about": "Dates on which EIA changed what a series holds. An average that reaches back across such a date mixes figures that do not compare, so BARREL says so beside the average and marks the date on the chart. Every entry quotes a page of EIA. 'date' is the first day of the first period that follows the new definition. 'series' lists BARREL's series, and a star stands for any part of a name. A change that EIA carried back through the whole history is no break, so it is not here. 'wrong_weeks' lists periods that EIA itself calls wrong and has not corrected: 'date' is their first week and 'until' their last.",
+ "checked_on": "2026-12-29",
+ "sources": {
+  "monthly_notes": {
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Petroleum Supply Monthly and Petroleum Supply Annual Explanatory Notes, August 2026",
+   "url": "https://www.eia.gov/petroleum/supply/monthly/pdf/psmnotes.pdf",
+   "accessed": "2026-12-29"
+  },
+  "monthly_table": {
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Supply and Disposition of Crude Oil and Petroleum Products, notes under the table",
+   "url": "https://www.eia.gov/dnav/pet/pet_sum_snd_d_nus_mbbl_m_cur.htm",
+   "accessed": "2026-12-29"
+  },
+  "weekly_table": {
+   "publisher": "U.S. Energy Information Administration",
+   "title": "U.S. Weekly Supply Estimates, notes under the table",
+   "url": "https://www.eia.gov/dnav/pet/pet_sum_sndw_dcus_nus_w.htm",
+   "accessed": "2026-12-29"
+  },
+  "export_method": {
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Weekly Petroleum Status Report, Appendix D: Statistical Methodology of Estimating Petroleum Exports Using Data from U.S. Customs and Border Protection, June 2023",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/pdf/appendixd.pdf",
+   "accessed": "2026-12-30"
+  },
+  "weekly_notes": {
+   "publisher": "U.S. Energy Information Administration",
+   "title": "Weekly Petroleum Status Report, Appendix B: Explanatory Notes and Detailed Methods Report, Note 6",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/pdf/appendixb.pdf",
+   "accessed": "2026-12-30"
+  }
+ },
+ "changes": [
+  {
+   "id": "lease_stocks",
+   "date": "2005-01-01",
+   "series": ["M.stocks_end.CRUDE.*", "M.stocks_commercial.CRUDE.*", "M.stocks_end.TOTAL.*"],
+   "label": "Lease stocks left out",
+   "what": "Since January 2005, crude oil stocks leave out the oil held where it is produced (lease stocks). Older figures include it.",
+   "source": "monthly_notes",
+   "quote": "Historical crude oil stocks were revised beginning with data for January 2005 to exclude lease stocks."
+  },
+  {
+   "id": "ethanol_plants",
+   "date": "2009-01-01",
+   "series": ["M.adjustments.ETHANOL.*"],
+   "label": "Ethanol output split off",
+   "what": "Since January 2009, EIA shows the output of ethanol plants on a line of its own. Until then it was part of the adjustment.",
+   "source": "monthly_notes",
+   "quote": "Biofuels production included fuel ethanol beginning with data for January 2009, biodiesel beginning with data for January 2011"
+  },
+  {
+   "id": "biodiesel_plants",
+   "date": "2011-01-01",
+   "series": ["M.adjustments.BIODIESEL.*"],
+   "label": "Biodiesel output split off",
+   "what": "Since January 2011, EIA shows the output of biodiesel plants on a line of its own. Until then it was part of the adjustment.",
+   "source": "monthly_notes",
+   "quote": "Therefore, the calculation of adjustments to biofuels (excluding fuel ethanol) caused production to be included in the adjustment."
+  },
+  {
+   "id": "biodiesel_into_distillate",
+   "date": "2011-01-01",
+   "series": ["M.adjustments.DISTILLATE.*", "M.adjustments.ULSD.*", "M.product_supplied.DISTILLATE.*", "M.product_supplied.ULSD.*"],
+   "label": "Biodiesel counted in",
+   "what": "From January 2011 to December 2020, EIA added biodiesel that was blended into diesel without a report to the supply of distillate, and so to its demand.",
+   "source": "monthly_notes",
+   "quote": "We added biodiesel adjustment quantities to supply of distillate fuel oil (15 ppm sulfur and under) and total distillate fuel oil."
+  },
+  {
+   "id": "weekly_exports",
+   "date": "2016-08-26",
+   "date_basis": "EIA names 31 August 2016. That is the day of the report on the week ending 26 August 2016.",
+   "series": ["W.exports.*.US", "W.product_supplied.*.US"],
+   "label": "Exports from customs data",
+   "what": "Since the week ending 26 August 2016, EIA estimates weekly exports from customs records, and it works out weekly demand with them. Until then it used a model of the monthly figures.",
+   "source": "export_method",
+   "quote": "On August 31, 2016, we started incorporating export data collected by U.S. Customs and Border Protection (CBP) through the Automated Commercial Environment (ACE) system to help estimate U.S. petroleum exports reported in the Weekly Petroleum Status Report (WPSR)."
+  },
+  {
+   "id": "resid_in_pipelines",
+   "date": "2020-01-01",
+   "series": ["M.stocks_end.RESID.*"],
+   "label": "Pipeline stocks left out",
+   "what": "Since January 2020, stocks of residual fuel oil leave out what pipelines hold. Older figures include it.",
+   "source": "monthly_table",
+   "quote": "Prior to data for January 2020, total residual fuel oil stocks include stocks held at pipelines."
+  },
+  {
+   "id": "biodiesel_out_of_distillate",
+   "date": "2021-01-01",
+   "series": ["M.adjustments.DISTILLATE.*", "M.adjustments.ULSD.*", "M.product_supplied.DISTILLATE.*", "M.product_supplied.ULSD.*"],
+   "label": "Biodiesel taken out",
+   "what": "Since January 2021, EIA no longer adds unreported biodiesel to distillate. It counts these barrels as demand for biofuels.",
+   "source": "monthly_notes",
+   "quote": "We discontinued calculating biodiesel and distillate fuel oil adjustment quantities beginning with data for January 2021. We now include barrels of biodiesel formerly reported in adjustment quantities as product supplied of biofuels (excluding fuel ethanol)."
+  },
+  {
+   "id": "biofuel_demand",
+   "date": "2021-01-01",
+   "series": ["M.product_supplied.BIODIESEL.*", "M.product_supplied.RENEWABLE_DIESEL.*", "M.product_supplied.OTHER_BIOFUELS.*"],
+   "label": "Demand first shown",
+   "what": "Since January 2021, EIA shows demand for biodiesel, renewable diesel and other biofuels. Until then it set demand to zero and put the difference into the adjustment.",
+   "source": "monthly_notes",
+   "quote": "Beginning with data for January 2021, we discontinued calculating adjustment quantities for biodiesel, renewable diesel fuel, and other biofuels (for example, sustainable aviation fuel). These adjustment quantities are now included as product supplied."
+  },
+  {
+   "id": "gas_liquids_of_users",
+   "date": "2021-01-01",
+   "series": ["M.stocks_end.TOTAL.*"],
+   "label": "More gas liquids counted",
+   "what": "Since January 2021, total stocks also include natural gas liquids that large storage operators hold for end users.",
+   "source": "monthly_notes",
+   "quote": "Beginning with PSA data for January 2021, we include tertiary stocks of natural gas liquids (NGLs) (ethane, propane, normal butane, isobutane, and natural gasoline)"
+  },
+  {
+   "id": "crude_transfers",
+   "date": "2022-01-01",
+   "series": ["M.adjustments.CRUDE.*", "M.adjustments.TOTAL.*"],
+   "label": "Transfers split off",
+   "what": "Since January 2022, EIA shows transfers to crude oil supply on a line of their own: unfinished oils and gas liquids blended into crude. Until then these barrels were part of the adjustment.",
+   "source": "monthly_notes",
+   "quote": "We added Transfers to crude oil supply as a component of the crude oil supply balance beginning with PSA data for January 2022."
+  },
+  {
+   "id": "weekly_gasoline_exports",
+   "date": "2023-05-26",
+   "date_basis": "EIA names 1 June 2023. That is the day of the report on the week ending 26 May 2023.",
+   "series": ["W.exports.GASOLINE.US"],
+   "label": "Components counted in",
+   "what": "Since the week ending 26 May 2023, weekly gasoline exports include blending components. Until then EIA counted these with other oils.",
+   "source": "weekly_table",
+   "quote": "Beginning with June 1, 2023, Motor Gasoline Blending Components exports are included with Total Motor Gasoline exports. They were previously included with Other Oil Exports."
+  }
+ ],
+ "wrong_weeks": [
+  {
+   "id": "weekly_exports_too_low",
+   "date": "2021-11-05",
+   "until": "2022-02-25",
+   "date_basis": "EIA names the months November 2021 to February 2022. These are the weeks that end in them.",
+   "series": ["W.exports.CRUDE.US", "W.exports.GASOLINE.US", "W.exports.DISTILLATE.US", "W.exports.TOTAL.US", "W.product_supplied.GASOLINE_FIN.US", "W.product_supplied.DISTILLATE.US", "W.product_supplied.TOTAL.US"],
+   "label": "Exports too low",
+   "what": "From November 2021 to February 2022, a processing error made EIA's weekly exports too low and its weekly demand too high. EIA warns against comparing years with these weeks. Its monthly figures are right.",
+   "source": "weekly_notes",
+   "quote": "As a result of a processing error, we underestimated export quantities for most products (including crude oil, finished motor gasoline, distillate fuel oil, propane and propylene, and other oils) in WPSR for November 2021 through February 2022."
+  }
+ ]
+}

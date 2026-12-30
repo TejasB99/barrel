@@ -1,0 +1,61 @@
+{
+  "title": "Throughput, yields, cost and margin that owners publish for one refinery",
+  "as_of": "2026-12-30",
+  "how": "Copied by hand from the owners' tables and checked against their totals. Throughput is crude and other feeds, in thousand barrels a day. Yields are percent of that throughput, as the owner rounds them.",
+  "cost_and_margin": "Dollars a barrel of throughput. Cost is cash operating cost without depreciation. Margin is products less crude, other feeds and renewable fuel credits, before operating cost. For Par Pacific in 2025 it leaves out the gain from credits of earlier years that EPA excused.",
+  "slate": "Percent of throughput, only where the owner publishes it. PBF calls crude heavy below 24 degrees API and light above 35.",
+  "sources_in": "data/reference/refining_process.json, section sources",
+  "why_only_these": "Most owners publish figures for several refineries together. These six stand alone in their owner's table.",
+  "reports": [
+    {
+      "refinery_id": "kapolei-hi", "owner": "Par Pacific Holdings", "source_id": "parpacific_10k_2025", "locator": "Form 10-K, page 37, Hawaii Refinery",
+      "years": {
+        "2025": {"throughput": 84.1, "gasoline": 27.8, "distillate": 38.1, "fuel_oil": 29.9, "other": 1.0, "total": 96.8, "cost": 4.43, "margin": 11.69},
+        "2024": {"throughput": 81.1, "gasoline": 26.2, "distillate": 38.9, "fuel_oil": 31.3, "other": 0.2, "total": 96.6, "cost": 4.58, "margin": 9.34},
+        "2023": {"throughput": 80.8, "gasoline": 26.3, "distillate": 40.4, "fuel_oil": 28.9, "other": 1.1, "total": 96.7, "cost": 4.57, "margin": 15.25}
+      }
+    },
+    {
+      "refinery_id": "billings-par-mt", "owner": "Par Pacific Holdings", "source_id": "parpacific_10k_2025", "locator": "Form 10-K, page 37, Montana Refinery",
+      "note": "2023 covers June to December. Par Pacific bought the refinery on 1 June 2023.",
+      "years": {
+        "2025": {"throughput": 51.7, "gasoline": 47.0, "distillate": 32.9, "asphalt": 11.2, "other": 3.2, "total": 94.3, "cost": 11.11, "margin": 12.78},
+        "2024": {"throughput": 49.9, "gasoline": 48.0, "distillate": 31.9, "asphalt": 10.9, "other": 3.9, "total": 94.7, "cost": 12.42, "margin": 11.37},
+        "2023": {"throughput": 54.4, "gasoline": 48.1, "distillate": 32.0, "asphalt": 12.1, "other": 3.2, "total": 95.4, "cost": 10.78, "margin": 21.14}
+      }
+    },
+    {
+      "refinery_id": "tacoma-wa", "owner": "Par Pacific Holdings", "source_id": "parpacific_10k_2025", "locator": "Form 10-K, page 38, Washington Refinery",
+      "years": {
+        "2025": {"throughput": 38.7, "gasoline": 23.2, "distillate": 34.9, "asphalt": 18.9, "other": 19.4, "total": 96.4, "cost": 4.19, "margin": 8.42},
+        "2024": {"throughput": 38.2, "gasoline": 23.9, "distillate": 34.5, "asphalt": 18.8, "other": 19.3, "total": 96.5, "cost": 4.28, "margin": 3.25},
+        "2023": {"throughput": 40.0, "gasoline": 23.5, "distillate": 34.5, "asphalt": 19.7, "other": 18.7, "total": 96.4, "cost": 4.12, "margin": 9.41}
+      }
+    },
+    {
+      "refinery_id": "newcastle-wy", "owner": "Par Pacific Holdings", "source_id": "parpacific_10k_2025", "locator": "Form 10-K, page 38, Wyoming Refinery",
+      "note": "An incident on 12 February 2025 stopped the refinery until late April, for 66 days, so the throughput of 2025 is low.",
+      "years": {
+        "2025": {"throughput": 13.3, "gasoline": 46.6, "distillate": 45.8, "fuel_oil": 3.4, "other": 2.2, "total": 98.0, "cost": 14.24, "margin": 16.41},
+        "2024": {"throughput": 17.5, "gasoline": 46.9, "distillate": 47.1, "fuel_oil": 2.4, "other": 2.1, "total": 98.5, "cost": 8.1, "margin": 13.73},
+        "2023": {"throughput": 17.6, "gasoline": 47.1, "distillate": 46.7, "fuel_oil": 2.5, "other": 1.5, "total": 97.8, "cost": 7.5, "margin": 25.15}
+      }
+    },
+    {
+      "refinery_id": "toledo-pbf-oh", "owner": "PBF Energy", "source_id": "pbf_fy_2025", "locator": "Supplemental operating information, Mid-Continent (Toledo), year ended 31 December",
+      "note": "PBF rounds yields to whole points.",
+      "years": {
+        "2025": {"throughput": 147.0, "gasoline": 53, "distillate": 38, "chemicals": 4, "other": 7, "total": 102, "cost": 6.26, "margin": 9.53, "slate": {"medium": 39, "light": 58, "other_feeds": 3}},
+        "2024": {"throughput": 140.7, "gasoline": 54, "distillate": 37, "chemicals": 4, "other": 7, "total": 102, "cost": 6.1, "margin": 10.33, "slate": {"medium": 38, "light": 59, "other_feeds": 3}}
+      }
+    },
+    {
+      "refinery_id": "chalmette-la", "owner": "PBF Energy", "source_id": "pbf_fy_2025", "locator": "Supplemental operating information, Gulf Coast (Chalmette), year ended 31 December",
+      "note": "PBF rounds yields to whole points. Other feeds made up 20% of the throughput in 2025 and 17% in 2024.",
+      "years": {
+        "2025": {"throughput": 174.8, "gasoline": 47, "distillate": 32, "chemicals": 1, "other": 22, "total": 102, "cost": 5.55, "margin": 9.04, "slate": {"heavy": 12, "medium": 42, "light": 26, "other_feeds": 20}},
+        "2024": {"throughput": 162.2, "gasoline": 42, "distillate": 35, "chemicals": 1, "other": 22, "total": 100, "cost": 6.0, "margin": 7.83, "slate": {"heavy": 14, "medium": 50, "light": 19, "other_feeds": 17}}
+      }
+    }
+  ]
+}

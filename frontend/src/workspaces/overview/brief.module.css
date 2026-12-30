@@ -1,0 +1,103 @@
+/* The morning brief: a document, not a grid of panels. First what changed, then figures on the left and sentences on the right. */
+.frame { container-type: inline-size; min-height: 100%; }
+.page { --gap: 26px; display: grid; grid-template: "head" "changes" "rest" "foot" / minmax(0, 1fr); gap: var(--gap) 40px; padding: 16px 20px 28px; color: var(--ink-2); font: var(--t-body); }
+.page h2 { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--ink-1); font: 600 13px/18px var(--font); }
+.page a { color: inherit; }
+.quiet { color: var(--ink-3); }
+.page .usual { color: var(--ink-2); }
+
+.head { grid-area: head; margin-bottom: -10px; }
+.lead { max-width: 900px; margin-bottom: 14px; color: var(--ink-1); font: 400 17px/24px var(--font); text-wrap: pretty; }
+.alert { margin-bottom: 10px; padding-left: 10px; border-left: 2px solid var(--ink-3); color: var(--ink-1); }
+.late { color: var(--ink-1); }
+
+/* What changed: the sentence, the lines behind it, and the scale. The headings share the columns of the items. */
+.changes { grid-area: changes; }
+.changes ol { border-top: 1px solid var(--line-2); }
+.top, .item { display: grid; grid-template-columns: minmax(0, 1fr) 246px 192px; column-gap: 32px; }
+.top { align-items: end; margin-bottom: 4px; color: var(--ink-3); font: var(--t-caption); }
+.top h2 { margin-bottom: 0; }
+.top > span, .top .rare { height: 16px; }
+.top .rare { align-self: end; color: var(--ink-3); font: var(--t-caption); }
+.item { padding: 9px 0 10px; border-bottom: 1px solid var(--line-1); }
+.say { color: var(--ink-1); font: 500 13px/18px var(--font); }
+.context { max-width: 760px; margin-top: 1px; font: var(--t-table); }
+.check { max-width: 760px; margin-top: 2px; color: var(--ink-1); font: var(--t-table); }
+.from { margin-top: 3px; color: var(--ink-3); font: var(--t-caption); }
+.from a:hover, .list a:hover { color: var(--ink-1); }
+.why table { width: 100%; border-spacing: 0; font: var(--t-table); }
+.why td { padding: 1px 0; text-align: right; vertical-align: top; white-space: nowrap; }
+.why td:first-child { width: 100%; padding-right: 10px; text-align: left; white-space: normal; }
+.why td:last-child { min-width: 42px; padding-left: 4px; color: var(--ink-3); text-align: left; }
+.why caption { display: none; padding-top: 1px; color: var(--ink-3); font: var(--t-caption); text-align: left; }
+/* Around imports or production, the balance shows what else moved. It does not explain them, so it says so. */
+.why table[data-around] caption { display: table-caption; }
+.why p { padding-top: 1px; color: var(--ink-3); font: var(--t-caption); text-wrap: pretty; }
+.rare { display: grid; grid-template-columns: 118px 1fr; align-items: center; align-self: start; gap: 10px; height: 18px; color: var(--ink-1); font: var(--t-table); text-align: right; white-space: nowrap; }
+.scale { display: block; overflow: visible; }
+.scale text { fill: var(--ink-3); font: 11px var(--font); }
+.base { stroke: var(--line-2); }
+.tick { stroke: var(--ink-3); }
+.up { fill: var(--above); }
+.down { fill: var(--below); }
+.short { align-items: center; grid-template-columns: minmax(0, 1fr) 192px; padding: 3px 0; }
+.more { padding: 8px 0 6px; }
+.more:last-of-type { border: 0; }
+.note { margin-top: 6px; color: var(--ink-3); font: var(--t-caption); text-wrap: pretty; }
+.none { color: var(--ink-3); }
+
+/* Tables and lists. They run through two columns of the same height, the figures that everybody asks for first. */
+.rest { grid-area: rest; columns: 2; column-gap: 40px; min-width: 0; margin-bottom: calc(-1 * var(--gap)); }
+.figures, .lists, .moves { display: contents; }
+.rest section { break-inside: avoid; padding-bottom: var(--gap); }
+.table { width: 100%; border-spacing: 0; font: var(--t-table); }
+.table :is(th, td) { height: 24px; padding: 0 0 0 12px; border-bottom: 1px solid var(--line-1); color: var(--ink-1); font-weight: 400; text-align: right; white-space: nowrap; }
+.table thead th { border-bottom-color: var(--line-2); color: var(--ink-3); }
+.table :is(th, td):first-child { width: 99%; padding-left: 0; overflow: hidden; text-align: left; text-overflow: ellipsis; }
+.figures .table td:nth-child(3) { padding-left: 4px; color: var(--ink-3); text-align: left; }
+.head .table :is(th, td) { text-align: left; }
+.head .table :is(th, td):first-child { width: auto; }
+.head .table { max-width: 1160px; }
+.list { border-top: 1px solid var(--line-2); }
+.list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; padding: 5px 0; border-bottom: 1px solid var(--line-1); color: var(--ink-1); font: var(--t-table); }
+.list li > span { color: var(--ink-2); text-align: right; white-space: nowrap; }
+.list p { color: var(--ink-2); }
+
+.foot { grid-area: foot; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) 40px; padding-top: 14px; border-top: 1px solid var(--line-1); }
+.foot h2 { color: var(--ink-2); }
+.foot :is(p, li) { color: var(--ink-3); font: var(--t-table); }
+.foot li { padding: 2px 0 2px 12px; text-indent: -12px; }
+.foot li::before { content: "– "; }
+
+/* A wide window puts the figures beside the changes and the movements, and the other sentences under both. A very wide one has room for all of it side by side. */
+@container (min-width: 1560px) and (max-width: 2199.9px) {
+  .page { grid-template: "head head" auto "changes figures" auto "moves figures" 1fr "lists lists" auto "foot foot" auto / minmax(0, 1.6fr) minmax(0, 1fr); }
+  .rest { display: contents; }
+  .figures { display: block; grid-area: figures; margin-bottom: calc(-1 * var(--gap)); }
+  .moves { display: block; grid-area: moves; margin-bottom: calc(-1 * var(--gap)); }
+  .lists { display: block; grid-area: lists; columns: 3; column-gap: 40px; margin-bottom: calc(-1 * var(--gap)); }
+}
+@container (min-width: 2200px) {
+  .page { grid-template: "head head" auto "changes rest" auto "foot rest" 1fr / minmax(0, 1.55fr) minmax(0, 1.9fr); }
+}
+/* Beside an open panel there is less room: the contributing lines go under the sentence, with a heading of their own. */
+@container (max-width: 1000px) {
+  .top, .item, .short { grid-template-columns: minmax(0, 1fr) 192px; }
+  .top > span { display: none; }
+  .item > .why { grid-row: 2; max-width: 300px; margin-top: 4px; }
+  .why caption { display: table-caption; }
+}
+
+/* A phone: one column, the odds in words, and the table of reports scrolls by itself. */
+@container (max-width: 640px) {
+  .page { padding: 12px 10px 24px; }
+  .top, .item, .short { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
+  .scale { display: none; }
+  .rare { grid-template-columns: auto; }
+  .rest { columns: 1; }
+  .foot { grid-template-columns: minmax(0, 1fr); }
+  .head .table { display: block; overflow-x: auto; }
+}
+
+/* The page that is being printed. It must be in the document, and nobody sees it. */
+.printed { position: fixed; right: 0; bottom: 0; width: 0; height: 0; border: 0; }

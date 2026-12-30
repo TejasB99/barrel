@@ -1,0 +1,152 @@
+.app { display: grid; height: 100%; grid-template: "bar bar bar" var(--bar) "strip strip strip" var(--strip) "nav main side" minmax(0, 1fr) / auto minmax(0, 1fr) auto; }
+.main { grid-area: main; position: relative; min-width: 0; min-height: 0; }
+.main:focus-visible { outline: none; }
+.skip { position: fixed; z-index: var(--z-tip); top: 8px; left: 12px; height: 24px; padding: 0 10px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-1); font: var(--t-table); }
+.skip:not(:focus-visible) { clip-path: inset(50%); }
+
+/* Top bar */
+.bar { --w-product: 158px; --w-region: 186px; grid-area: bar; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line-1); background: var(--bg-1); }
+.brand { display: flex; flex: none; align-items: center; gap: 8px; width: calc(var(--nav) - 12px); color: var(--ink-1); font: 600 15px/20px var(--font); letter-spacing: 0.06em; text-decoration: none; }
+.brand svg { color: var(--accent); }
+/* In a large window the controls stand in the bar itself, and the button for the navigation is not needed. */
+.controls { display: contents; }
+.bar .menu, .shade { display: none; }
+.together { display: flex; flex: none; align-items: center; }
+.step { width: 22px; }
+.date { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 5px; height: 24px; min-width: 82px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-1); font: var(--t-table); white-space: nowrap; }
+.date:hover, .date[aria-expanded="true"] { background: var(--bg-3); border-color: var(--ink-3); }
+.asOf { color: var(--ink-2); }
+.asOf[data-on="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.space { flex: 1; min-width: 0; }
+.fresh { display: inline-flex; flex: none; align-items: center; gap: 7px; height: 24px; padding: 0 7px; border-radius: var(--radius); color: var(--ink-2); font: var(--t-table); white-space: nowrap; }
+.fresh:hover, .fresh[aria-expanded="true"] { background: var(--bg-3); color: var(--ink-1); }
+.fresh b { color: var(--ink-1); font-weight: 400; }
+.fresh .why { overflow: hidden; max-width: 280px; text-overflow: ellipsis; }
+.sheet .problem { margin: 0 0 8px; color: var(--ink-1); }
+.dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.dot[data-state="due"] { background: none; box-shadow: inset 0 0 0 2px var(--partial); }
+.dot[data-state="old"], .dot[data-state="reference"] { border-radius: 0; background: var(--down); }
+.dot[data-state="partial"] { border-radius: 0; background: var(--partial); }
+
+/* Search. It gives up its width before the product and region do. */
+.search { display: flex; flex: 0 40 230px; align-items: center; gap: 6px; height: 24px; min-width: 110px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-0); color: var(--ink-3); }
+.search:hover { border-color: var(--ink-3); }
+.search:focus-within { border-color: var(--accent); }
+.search input { flex: 1; width: 100%; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink-1); font: var(--t-table); }
+.search input::placeholder { color: var(--ink-3); opacity: 1; }
+.search input:focus-visible { outline: none; }
+.results { width: 340px; max-height: 60vh; }
+
+/* Boxes that open from the top bar */
+.sheet { padding: 12px; color: var(--ink-2); font: var(--t-table); }
+.sheet h3 { margin-bottom: 6px; color: var(--ink-1); font: 600 13px/18px var(--font); }
+.sheet p { max-width: 330px; }
+.sheet p + p, .sheet .facts + p { margin-top: 8px; }
+.dateInput { width: 100%; height: 24px; margin: 8px 0 4px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-1); color: var(--ink-1); font: var(--t-table); }
+.dateInput:focus-visible { outline: none; border-color: var(--accent); }
+.dateInput[aria-invalid="true"] { border-color: var(--down); }
+.sheet .wrong { margin: 0 0 4px; color: var(--below); font: var(--t-caption); }
+.sheetFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.releases { border-spacing: 0; font: var(--t-table); }
+.releases :is(th, td) { padding: 3px 0 3px 18px; text-align: left; white-space: nowrap; font-weight: 400; vertical-align: top; }
+.releases :is(th, td):first-child { padding-left: 0; }
+.releases thead th { color: var(--ink-3); }
+.releases td { color: var(--ink-1); }
+.releases small { display: block; color: var(--ink-3); font: var(--t-caption); }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 30px; color: var(--ink-1); }
+.rule { height: 1px; margin: 8px -12px; background: var(--line-1); }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 14px; font: var(--t-table); }
+.facts dt { color: var(--ink-3); }
+.facts dd { min-width: 0; color: var(--ink-1); overflow-wrap: anywhere; }
+.facts small { display: block; color: var(--ink-3); font: var(--t-caption); }
+
+/* Balance strip */
+.strip { grid-area: strip; display: flex; align-items: center; min-width: 0; padding: 0 12px; border-bottom: 1px solid var(--line-1); background: var(--bg-0); color: var(--ink-2); font: 13px/18px var(--font); white-space: nowrap; }
+.identity { display: flex; flex: none; align-items: baseline; }
+.term { display: inline-flex; align-items: baseline; gap: 5px; }
+/* The figures lead and the words follow. A figure inherits this, so a change keeps its own red or teal. */
+.term b { color: var(--ink-1); font-weight: 600; }
+.term small, .over, .range { color: var(--ink-3); font: var(--t-caption); }
+.over { margin-left: 6px; }
+.range { margin-left: 8px; }
+.op { width: 26px; color: var(--ink-3); text-align: center; }
+.after { display: flex; flex: none; align-items: baseline; gap: 5px; margin-left: 18px; padding-left: 18px; border-left: 1px solid var(--line-2); }
+.stripSide { display: flex; min-width: 0; align-items: baseline; gap: 18px; margin-left: auto; padding-left: 18px; overflow: hidden; }
+.stripNote { overflow: hidden; color: var(--ink-3); text-overflow: ellipsis; }
+.scenarioName { display: flex; flex: 0 1 auto; align-items: baseline; gap: 6px; min-width: 120px; margin-right: 18px; padding-right: 18px; border-right: 1px solid var(--line-2); color: var(--ink-1); }
+.scenarioName > :is(span, button) { overflow: hidden; text-overflow: ellipsis; }
+.scenarioName small { flex: none; color: var(--ink-3); font: var(--t-caption); }
+.strip .ahead { display: flex; flex: none; align-items: center; gap: 6px; margin-right: 18px; padding-right: 18px; border-right: 1px solid var(--line-2); color: var(--ink-1); }
+.strip .ahead small { color: var(--ink-2); font: inherit; }
+p.ahead { max-width: 236px; margin: 0 12px 8px; color: var(--ink-3); font: var(--t-caption); }
+.without { display: flex; flex: none; align-items: baseline; gap: 6px; margin-right: 18px; padding-right: 18px; border-right: 1px solid var(--line-2); }
+
+/* Navigation */
+.nav { grid-area: nav; display: flex; flex-direction: column; width: var(--nav); min-height: 0; padding: 6px 0; overflow: hidden auto; border-right: 1px solid var(--line-1); background: var(--bg-1); }
+.nav h2 { padding: 10px 14px 4px; color: var(--ink-3); font: var(--t-caption); }
+.nav h2:first-child { padding-top: 4px; }
+.item { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 28px; padding: 0 12px 0 14px; color: var(--ink-2); font: var(--t-body); text-decoration: none; white-space: nowrap; }
+.item:hover { background: var(--bg-2); color: var(--ink-1); }
+.item[aria-current="page"] { background: var(--bg-3); color: var(--ink-1); }
+.item[aria-current="page"]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent); }
+.item:focus-visible { outline-offset: -1px; }
+.item span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.item kbd { min-width: 16px; margin: 0 -1px; padding: 0; color: var(--ink-1); }
+.fold { margin-top: auto; }
+.nav[data-small="true"] { width: var(--nav-small); }
+.nav[data-small="true"] h2 { height: 1px; margin: 7px 10px; padding: 0; background: var(--line-1); font-size: 0; }
+.nav[data-small="true"] h2:first-child { display: none; }
+.nav[data-small="true"] .item { padding: 0; justify-content: center; }
+
+/* Context panel: beside the workspace from 1440 px up, over it on smaller screens */
+.side { grid-area: side; display: flex; flex-direction: column; width: var(--side); min-height: 0; border-left: 1px solid var(--line-1); background: var(--bg-1); }
+.sideHead { display: flex; flex: none; align-items: center; gap: 4px; height: var(--head); padding: 0 4px 0 10px; border-bottom: 1px solid var(--line-1); }
+.sideHead h2 { flex: 1; min-width: 0; overflow: hidden; color: var(--ink-1); font: 600 13px/18px var(--font); text-overflow: ellipsis; white-space: nowrap; }
+.sideBody { flex: 1; min-height: 0; overflow: hidden auto; }
+
+/* Shortcut sheet */
+.keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.keys h3 { margin-bottom: 6px; color: var(--ink-1); font: 600 13px/18px var(--font); }
+.keys li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 3px 0; font: var(--t-table); }
+.keys li > span:last-child { display: flex; flex: none; gap: 3px; }
+
+/* A note in front of the balance needs the room of the measures that the workbook also has. */
+@media (max-width: 1700px) {
+  .strip .spare { display: none; }
+}
+/* Two measures of days say much the same. A small window keeps the first. */
+@media (max-width: 1380px) {
+  .strip .second { display: none; }
+}
+@media (max-width: 1439px) {
+  .side { position: fixed; z-index: var(--z-side); inset: calc(var(--bar) + var(--strip)) 0 0 auto; border-left-color: var(--line-2); }
+  .brand { width: auto; margin-right: 4px; }
+  .bar { --w-product: 132px; --w-region: 156px; }
+}
+@media (max-width: 1240px) {
+  .hideNarrow { display: none; }
+}
+
+/* A phone. The screens are made for a desk, so here everything stands in one column: the bar gets a second row that
+   scrolls, the navigation becomes a sheet, and the side panel covers the screen. */
+@media (max-width: 760px) {
+  .app { grid-template: "bar" auto "strip" var(--strip) "main" minmax(0, 1fr) / minmax(0, 1fr); }
+  .main { overflow: hidden auto; }
+  .bar { --w-product: 118px; --w-region: 142px; flex-wrap: wrap; gap: 6px; padding: 5px 8px 6px 6px; }
+  .bar .menu { display: inline-flex; width: 32px; height: 30px; }
+  .controls { display: flex; order: 9; align-items: center; gap: 6px; width: calc(100% + 14px); margin: 0 -8px 0 -6px; padding: 0 8px 0 6px; overflow: auto hidden; scrollbar-width: none; }
+  .controls > * { flex: none; }
+  .search { display: none; }
+  .fresh > span:not(.dot) { display: none; }
+  .strip { overflow: auto hidden; scrollbar-width: none; }
+  .stripSide { flex: none; margin-left: 0; overflow: visible; }
+  .nav { position: fixed; z-index: var(--z-full); inset: 0 auto 0 0; visibility: hidden; width: min(280px, 84vw); padding: 8px 0; border-right-color: var(--line-2); transform: translateX(-100%); transition: transform var(--fast), visibility var(--fast); }
+  .nav[data-open="true"] { visibility: visible; transform: none; }
+  .nav .item { height: 40px; font: 15px/20px var(--font); }
+  .nav .fold { display: none; }
+  .shade { position: fixed; z-index: var(--z-full); inset: 0; display: block; background: rgb(5 6 7 / 0.66); }
+  .side { inset: 0; width: 100%; border-left: 0; }
+  .side .sideHead { height: 44px; }
+  .releases { display: block; overflow-x: auto; }
+  .keys { grid-template-columns: minmax(0, 1fr); }
+}

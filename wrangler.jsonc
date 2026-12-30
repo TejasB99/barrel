@@ -1,0 +1,15 @@
+// Cloudflare Workers Static Assets: the public site is a folder of files. There is no Worker script, so there is nothing
+// to pay for and nothing that runs. tools/site/build_site.py makes the folder, and .github/workflows/publish.yml sends it.
+{
+  "name": "barrel",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": {
+    "directory": "./output/site",
+    // /balance shows balance.html, and an address that nobody knows shows the first screen.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,12 @@
+.refresh { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 6px 24px; padding: 8px 10px 9px; border-bottom: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+@media (max-width: 760px) { .refresh { grid-template-columns: minmax(0, 1fr); } }
+.said { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.said p:first-child { color: var(--ink-1); font: var(--t-body); }
+.reason { color: var(--ink-1); overflow-wrap: anywhere; }
+.quiet { color: var(--ink-3); }
+.more { color: var(--ink-2); font: var(--t-table); }
+.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px 24px; align-content: start; }
+.steps li { display: flex; align-items: center; min-width: 0; color: var(--ink-2); }
+.steps li span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.steps small { flex: none; margin-left: 10px; color: var(--ink-3); font: inherit; }
+.log { grid-column: 1 / -1; max-height: 180px; margin: 0; padding: 8px 10px; overflow: auto; border: 1px solid var(--line-1); background: var(--bg-0); color: var(--ink-2); font: 11px/16px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }

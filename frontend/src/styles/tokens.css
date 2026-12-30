@@ -1,0 +1,24 @@
+/* Colour, type and spacing for BARREL. The reasons are in docs/DESIGN.md. */
+:root {
+  color-scheme: dark;
+  --bg-0: #0a0c0e; --bg-1: #101316; --bg-2: #161a1e; --bg-3: #1e2429;
+  --line-1: #232a30; --line-2: #36414a;
+  --ink-1: #e6e9eb; --ink-2: #a9b2b9; --ink-3: #7c8791;
+  --accent: #e0a33a; --accent-soft: rgb(224 163 58 / 0.14);
+  /* On a raised row the red and the grey need a little more light to stay readable: 4.7 to 1. */
+  --below-lit: #d76d67; --ink-3-lit: #848e98;
+  --current: #4cc3d2; --below: #d4605a; --above: #3fa9b8; --scenario: #e07a6e; --forecast: #e0a33a;
+  --p-distillate: #1fa3b3; --p-gasoline: #c98a1e; --p-jet: #9b82ea; --p-crude: #c4683a; --p-ulsd: #3d8fe0; --p-ethanol: #7e9b2f; --p-resid: #c06bc0;
+  /* Deviation from normal: low stocks are red, high stocks are teal, the middle is grey. */
+  --dev-1: #b5443e; --dev-2: #8c3f3b; --dev-3: #5c3836; --dev-4: #2a3036; --dev-5: #24505a; --dev-6: #2a7684; --dev-7: #38a3b5;
+  /* Magnitude, small to large. */
+  --mag-1: #1a2a30; --mag-2: #1e4350; --mag-3: #246272; --mag-4: #2c8496; --mag-5: #46a9ba; --mag-6: #86cdd8;
+  --ok: #4fa36b; --partial: #e0a33a; --down: #d4605a; --unknown: #7c8791;
+  --font: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --t-caption: 11px/14px var(--font); --t-table: 12px/16px var(--font); --t-body: 13px/18px var(--font); --t-title: 600 17px/22px var(--font); --t-lead: 500 22px/26px var(--font);
+  --row: 24px; --head: 28px; --bar: 40px; --strip: 28px; --nav: 184px; --nav-small: 44px; --side: 340px;
+  --radius: 3px; --fast: 120ms;
+  /* Layers, lowest first. Only these four float above the page. */
+  --z-side: 20; --z-full: 40; --z-pop: 60; --z-tip: 80;
+}

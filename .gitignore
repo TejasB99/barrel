@@ -1,0 +1,119 @@
+# What stays on the computer that runs BARREL. `python tools/audit_public.py` checks the result before anything is published.
+
+# --- Keys and accounts. Only the template with empty places is public -------------------------------------------------
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+.npmrc
+.pypirc
+.netrc
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+id_rsa*
+id_ed25519*
+*credentials*.json
+*secret*.json
+
+# --- Documents. One is public only if it is named here, so a private note cannot slip in by accident ------------------
+/*.md
+!/README.md
+!/ARCHITECTURE.md
+!/CONTRIBUTING.md
+!/DATA_COVERAGE.md
+!/DATA_DICTIONARY.md
+!/DATA_SOURCES.md
+!/DECISIONS.md
+!/LIMITATIONS.md
+!/METHODOLOGY.md
+!/MODEL_VALIDATION.md
+!/ROADMAP.md
+!/SCENARIO_ASSUMPTIONS.md
+!/SECURITY.md
+!/THIRD_PARTY_NOTICES.md
+/docs/*
+!/docs/DESIGN.md
+!/docs/DEVELOPMENT.md
+!/docs/HEX_WORLD_SPEC.md
+!/docs/OPERATIONS.md
+!/docs/screenshots/
+!/docs/research/
+/docs/research/*
+!/docs/research/checks-events.md
+!/docs/research/checks-logistics.md
+!/docs/research/checks-refining.md
+!/docs/research/events.md
+!/docs/research/gasoline-specs.md
+!/docs/research/geodata.md
+!/docs/research/hexworld-data.md
+!/docs/research/logistics.md
+!/docs/research/refining-process.md
+
+# --- Data. Downloads, the tables made from them, and a reader's own work stay at home ---------------------------------
+/data/*
+!/data/reference/
+!/data/geo/
+!/data/models/
+# Nobody can make these two again: EIA does not offer its earlier weekly figures, and an estimate counts only if it was
+# written down before the report.
+!/data/vintages/
+!/data/ledger/
+# A lock, or the unfinished work of a refresh or a training.
+/data/**/.*
+# The price model keeps the weekly price difference that it was fitted to. EIA shows those prices with the permission of
+# their owners, so BARREL may not pass them on. Every refresh makes this model again.
+/data/models/fairvalue/
+/data/models/monitoring.json
+# These two quote market prices of the same owners. Git carries the copies without them: events.public.json and
+# refinery_events.public.json. tools/site/public_data.py makes both.
+/data/reference/events.json
+/data/reference/refinery_events.json
+# The sentences of those files that quote a price, and their other wording. It is needed only where the full files are.
+/tools/site/event_words.json
+# Hill shading that no screen reads any more, and notes about the last build of the map. tools/build_geo.py makes both.
+/data/geo/terrain/
+/data/geo/build_state.json
+
+# --- What a command makes again ---------------------------------------------------------------------------------------
+# A model or a dataset while it is being written.
+.staging-*/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage/
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+playwright-report/
+test-results/
+/output/
+/vendor/
+logs/
+*.log
+
+# --- Trials, copies and personal settings -----------------------------------------------------------------------------
+*.scratch.*
+*.trial.*
+*.bak
+*.orig
+*.rej
+*.tmp
+*.part
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.claude/

@@ -1,0 +1,267 @@
+/* Gasoline specifications. Reading order: the sentence, the map, the year on its axis, then one place and one blend. */
+.grow { flex: 1; min-height: 0; }
+.scrolls { flex: 1; min-height: 0; overflow: hidden auto; }
+/* In full screen a figure would stand a whole screen away from its name. */
+.scrolls > * { max-width: 960px; }
+
+/* What holds on the day on screen, and what a reader has to know first. */
+.say { flex: none; padding: 6px 10px 7px; border-bottom: 1px solid var(--line-1); }
+.say > p { color: var(--ink-1); font: var(--t-body); text-wrap: pretty; transition: opacity var(--fast) 80ms; }
+.say[aria-busy="true"] > p { opacity: 0.55; }
+.notices { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 3px; }
+.notice { display: inline-flex; gap: 6px; max-width: 100%; color: var(--ink-2); font: var(--t-table); }
+.notice b { flex: none; color: var(--ink-1); font-weight: 600; }
+.notice[data-kind="age"] b { color: var(--ink-3); font-weight: 400; }
+.notice span { overflow: hidden; text-decoration: underline; text-decoration-color: var(--line-2); text-overflow: ellipsis; text-underline-offset: 2px; white-space: nowrap; }
+.notice:hover span { color: var(--ink-1); text-decoration-color: currentColor; }
+.noticeBox { width: 460px; max-height: 420px; padding: 11px 13px; font: var(--t-table); }
+.noticeBox h3 { margin-bottom: 5px; color: var(--ink-1); font: 600 13px/18px var(--font); }
+.noticeBox p + p { margin-top: 6px; }
+.noticeBox .documents { margin-top: 8px; }
+
+/* Colour of a limit. The hatch means "not known", as on the map. */
+.swatch { display: block; background: var(--tone); }
+.hatch { background: repeating-linear-gradient(135deg, var(--ink-3) 0 1px, transparent 1px 4px) var(--bg-1); }
+.fills { width: 100%; height: 100%; }
+
+/* The map and its key */
+.lead { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 1px; min-height: 0; background: var(--line-1); }
+.lead > * { min-width: 0; min-height: 0; transition: opacity var(--fast) 80ms; }
+.waits > * { opacity: 0.55; }
+/* The place of the map while its code loads. */
+.soon { background: var(--bg-1); }
+.key { display: flex; flex-direction: column; overflow: hidden auto; padding: 0 0 6px; background: var(--bg-1); }
+.keyHead, .keyRow { display: grid; flex: none; grid-template-columns: 14px 40px 36px minmax(0, 1fr); align-items: center; gap: 0 8px; padding: 0 10px 0 0; font: var(--t-table); text-align: right; }
+.keyHead { height: 25px; margin-bottom: 1px; border-bottom: 1px solid var(--line-1); color: var(--ink-3); font: var(--t-caption); }
+.keyHead > :first-child { grid-column: 2; }
+.keyHead > .named { grid-column: 2 / 4; }
+.keyHead > :last-child { white-space: nowrap; }
+.keyRow { width: 100%; height: 22px; color: var(--ink-2); }
+.keyRow b { color: var(--ink-1); font-weight: 600; }
+.keyRow > span:nth-child(2):not(.named) { color: var(--ink-2); }
+.keyRow .swatch { height: 22px; }
+.keyRow:hover, .keyRow[aria-pressed="true"] { background: var(--bg-3); }
+.keyRow[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+.keyRow:focus-visible { outline-offset: -1px; }
+.keyRow[data-none="true"], .keyRow[data-none="true"] b { color: var(--ink-3); font-weight: 400; }
+.named { grid-column: 2 / 4; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.amount { position: relative; line-height: 18px; }
+.amount { isolation: isolate; }
+.amount i { position: absolute; z-index: -1; inset: 2px -3px 2px auto; background: var(--line-1); }
+
+/* The year: views, slider, calendar. Everything below shares one axis, which starts at --front and is --axis wide. */
+.year { display: flex; flex-direction: column; min-height: 0; background: var(--bg-1); }
+.views { display: flex; flex: none; align-items: center; box-shadow: inset 0 -1px var(--line-1); }
+.views > [role="tablist"] { border-bottom-color: transparent; }
+.years { display: inline-flex; flex: none; align-items: center; margin-left: 10px; color: var(--ink-1); font: var(--t-table); }
+.years b { min-width: 30px; font-weight: 600; text-align: center; transition: opacity var(--fast) 80ms; }
+.years b[aria-busy="true"] { opacity: 0.55; }
+/* The calendar of another year than the one above it. */
+.late { opacity: 0.55; transition: opacity var(--fast) 80ms; }
+.next { flex: 1; min-width: 0; padding: 0 10px 0 16px; overflow: hidden; color: var(--ink-3); font: var(--t-table); text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+
+.ruler { display: flex; flex: none; height: 54px; background: var(--bg-1); }
+.when { display: flex; flex: none; flex-direction: column; justify-content: center; gap: 2px; width: var(--front); padding: 0 8px 0 5px; }
+.steps { display: flex; align-items: center; }
+.date { height: 22px; padding: 0 7px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-1); font: var(--t-table); white-space: nowrap; }
+.date:hover, .date[aria-expanded="true"] { border-color: var(--ink-3); background: var(--bg-3); }
+.hint { padding-left: 23px; color: var(--ink-3); font: var(--t-caption); }
+.strip { position: relative; flex: none; width: var(--axis); height: 54px; cursor: ew-resize; touch-action: none; user-select: none; }
+.strip:focus-visible { outline-offset: 2px; }
+.strip::before { content: ""; position: absolute; inset: 15px 0 7px; background: var(--bg-2); box-shadow: 0 1px var(--line-2); }
+.needle { position: absolute; top: 14px; bottom: 0; width: 1px; background: var(--accent); pointer-events: none; }
+/* The grip says that the day can be moved. */
+.needle::before { content: ""; position: absolute; top: 0; left: -4px; width: 9px; height: 8px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%); }
+.span { position: absolute; top: 15px; bottom: 7px; display: flex; flex-direction: column-reverse; overflow: hidden; }
+.span > span { flex: none; }
+.turn { position: absolute; bottom: 0; width: 9px; height: 12px; margin-left: -4px; cursor: pointer; }
+.turn i { position: absolute; bottom: 1px; width: 1px; height: 5px; background: var(--ink-2); }
+.turn:hover i { height: 8px; background: var(--ink-1); }
+.marked { position: absolute; bottom: 5px; min-width: 3px; height: 5px; background: var(--ink-1); pointer-events: none; }
+.flag { position: absolute; top: 0; color: var(--accent); font: 600 11px/14px var(--font); white-space: nowrap; pointer-events: none; transform: translateX(-50%); }
+
+.table { position: relative; display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; border-top: 1px solid var(--line-1); isolation: isolate; }
+/* One line for the day over the whole table. In the rows it would make the browser style every one of them again at each step of a drag. */
+.dayLine { position: absolute; top: 0; bottom: 0; width: 1px; pointer-events: none; }
+.dayLine::before, .dayLine::after { content: ""; position: absolute; width: 1px; background: var(--accent); }
+.dayLine::before { z-index: 5; top: 0; height: 24px; }
+.dayLine::after { top: 24px; bottom: 0; }
+.months { position: relative; display: block; height: 23px; background: var(--months); }
+.months i { position: absolute; padding-left: 4px; color: var(--ink-3); font-style: normal; }
+.lanes { position: relative; display: block; height: 23px; background: var(--months); }
+.block { position: absolute; display: flex; align-items: center; padding-left: 5px; overflow: hidden; background-color: var(--tone); }
+.block.hatch { background-color: var(--bg-1); }
+/* A figure stands over the line of the day, not under it. */
+.block b { position: relative; z-index: 1; color: var(--ink, var(--ink-1)); font: 600 11px/11px var(--font); }
+.block.hatch b { padding: 0 3px; background: var(--bg-1); }
+.count { position: absolute; top: 0; bottom: 0; }
+.count i { position: absolute; inset: auto 1px 2px 0; background: var(--line-2); }
+.count b { position: absolute; z-index: 1; top: 5px; left: 4px; color: var(--ink-1); font: 600 11px/14px var(--font); }
+
+.under { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 18px; margin-top: auto; padding: 4px 10px; border-top: 1px solid var(--line-1); color: var(--ink-3); font: var(--t-caption); }
+.rowKey { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; }
+.rowKey > span { display: inline-flex; align-items: center; gap: 5px; }
+.sample { width: 16px; height: 8px; background: var(--mag-5); }
+.sample[data-part] { height: 2px; }
+.sample[data-part="top"] { margin-bottom: 7px; }
+.sample[data-part="bottom"] { margin-top: 7px; }
+.stairs { width: 16px; height: 9px; background: linear-gradient(90deg, transparent 5px, var(--line-2) 5px 11px, transparent 11px), linear-gradient(0deg, var(--line-2) 3px, transparent 3px); }
+
+/* Dates that the trade works to */
+.dates { flex: 1; min-height: 0; overflow: hidden auto; border-top: 1px solid var(--line-1); }
+.dates table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--t-table); }
+.dates :is(th, td) { padding: 4px 8px; border-bottom: 1px solid var(--line-1); font-weight: 400; text-align: left; vertical-align: top; }
+.dates :is(th, td):first-child { width: 118px; padding-left: 10px; }
+.dates :is(th, td):nth-child(2) { width: 68px; }
+.dates :is(th, td):nth-child(3) { width: 27%; }
+.dates thead th { position: sticky; top: 0; z-index: 1; height: 24px; border-bottom-color: var(--line-2); background: var(--bg-2); color: var(--ink-2); }
+.dates td { color: var(--ink-1); }
+.dates td small { display: block; color: var(--ink-3); font: var(--t-caption); }
+.dates tr[data-past="true"] td { color: var(--ink-3); }
+.dates tr[data-next="true"] td:first-child { box-shadow: inset 2px 0 var(--ink-2); }
+.dates tbody tr:hover { background: var(--bg-2); }
+.dates :is(td, .item) > button { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+.dates :is(td, .item) > button:hover { text-decoration-color: currentColor; }
+.layer { color: var(--ink-2); }
+.layer.practice { color: var(--ink-3); }
+.dates summary { cursor: pointer; list-style: none; text-wrap: pretty; }
+/* Two lines each, so that the list shows several dates. A click opens the rest and the documents. */
+.dates td details:not([open]) > summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.dates summary:hover { text-decoration: underline dotted var(--ink-3) 1px; text-underline-offset: 3px; }
+.dates .documents { margin-top: 5px; }
+.also { padding: 10px; }
+.also h3 { margin-bottom: 4px; color: var(--ink-1); font: 600 12px/16px var(--font); }
+.also h3 span { margin-left: 8px; color: var(--ink-3); font-weight: 400; }
+.item { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.item > :first-child { text-align: left; }
+.item summary { color: var(--ink-1); }
+.item p { margin-top: 3px; text-wrap: pretty; }
+
+/* One place, and one blend */
+.answer { display: flex; align-items: flex-start; gap: 14px; padding: 8px 10px 9px; }
+.answer p { min-width: 0; padding-top: 3px; color: var(--ink-2); font: var(--t-body); text-wrap: pretty; }
+.answer p b { color: var(--ink-1); font-weight: 400; }
+.figure { display: inline-flex; flex: none; align-items: baseline; color: var(--ink-1); font: var(--t-lead); white-space: nowrap; }
+.figure > button { font: inherit; }
+.figure small { margin-left: 5px; color: var(--ink-3); font: var(--t-body); }
+.figure .mark { align-self: center; width: 13px; height: 13px; margin-right: 8px; }
+
+.chain { width: 100%; border-collapse: separate; border-spacing: 0; border-top: 1px solid var(--line-1); font: var(--t-table); }
+.chain :is(th, td) { height: 24px; padding: 0 10px; border-bottom: 1px solid var(--line-1); color: var(--ink-1); font-weight: 400; text-align: right; white-space: nowrap; }
+.chain :is(th, td):first-child { text-align: left; }
+.chain thead th { border-bottom-color: var(--line-2); background: var(--bg-2); color: var(--ink-2); }
+.chain tbody button:hover { text-decoration: underline dotted var(--ink-3) 1px; text-underline-offset: 3px; }
+.chain tr[aria-selected="true"] > * { background: var(--bg-3); }
+.chain tr[aria-selected="true"] > :first-child { box-shadow: inset 2px 0 var(--accent); }
+
+.facts { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 5px 10px; padding: 8px 10px 9px; font: var(--t-table); }
+.facts dt { color: var(--ink-3); }
+.facts dd { color: var(--ink-1); text-wrap: pretty; }
+.facts small { color: var(--ink-3); font: inherit; }
+.links { display: flex; flex-wrap: wrap; gap: 1px 14px; }
+
+.layerOf { border-top: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.layerOf h3 { padding: 7px 10px 5px; color: var(--ink-1); font: 600 12px/16px var(--font); }
+.layerOf h3 span { margin-left: 8px; color: var(--ink-3); font-weight: 400; }
+.layerOf > p { padding: 0 10px 8px; text-wrap: pretty; }
+.none { color: var(--ink-3); }
+.line { border-top: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.line summary { display: flex; align-items: center; gap: 7px; min-height: 24px; padding: 0 10px; color: var(--ink-1); cursor: pointer; list-style: none; }
+.line summary::before { content: ""; flex: none; width: 5px; height: 5px; border: solid var(--ink-3); border-width: 0 1px 1px 0; transform: rotate(-45deg); transition: transform var(--fast); }
+.line[open] > summary::before { transform: rotate(45deg); }
+.line summary:hover { background: var(--bg-2); }
+.line summary:focus-visible { outline-offset: -1px; }
+.line summary > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line summary > em { flex: none; color: var(--ink-2); font-style: normal; }
+.line.quiet summary, .line.quiet summary > em { color: var(--ink-3); }
+.line > :not(summary) { margin: 2px 10px 8px 22px; text-wrap: pretty; }
+.line p b { color: var(--ink-1); font-weight: 400; }
+.warning { color: var(--ink-1); }
+
+/* The rule that decides stands on one line, and its document on the next. */
+.basis { display: flex; align-items: baseline; gap: 10px; }
+.basis > a { min-width: 0; }
+.basis > button { flex: none; }
+.fewer { margin-left: 10px; }
+.document svg { display: inline; margin-left: 4px; }
+.facts .documents { margin-top: 3px; border-top: 1px solid var(--line-1); }
+.documents { font: var(--t-table); }
+.documents li { padding: 4px 0; }
+.documents li + li { border-top: 1px solid var(--line-1); }
+.documents li > span { color: var(--ink-3); }
+.documents q { display: block; margin-top: 1px; color: var(--ink-2); quotes: "\201c" "\201d"; }
+
+.schedule { width: min(440px, calc(100% - 32px)); border-spacing: 0; }
+.schedule caption { padding: 3px 0; color: var(--ink-1); text-align: left; }
+.schedule caption small { display: block; color: var(--ink-3); font: var(--t-caption); }
+.schedule :is(th, td) { padding: 2px 0; color: var(--ink-2); font-weight: 400; text-align: left; }
+.schedule td { text-align: right; }
+.schedule tr[aria-current="date"] > * { color: var(--ink-1); font-weight: 600; }
+
+/* Three groups that break as a whole: the type, its properties, and where and when it goes. */
+.form { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 10px; border-bottom: 1px solid var(--line-1); }
+.group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pair { display: inline-flex; align-items: center; gap: 6px; }
+.pair em { color: var(--ink-3); font: var(--t-table); font-style: normal; }
+.form label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); font: var(--t-table); }
+
+.mark { display: inline-block; flex: none; width: 9px; height: 9px; }
+.mark[data-answer="yes"] { border-radius: 50%; background: var(--above); }
+.mark[data-answer="no"] { background: linear-gradient(45deg, transparent 41%, var(--below) 41% 59%, transparent 59%), linear-gradient(-45deg, transparent 41%, var(--below) 41% 59%, transparent 59%); }
+.mark[data-answer="unknown"] { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--unknown); }
+
+.layers { width: 100%; border-collapse: separate; border-spacing: 0; border-top: 1px solid var(--line-1); font: var(--t-table); }
+.layers :is(th, td) { padding: 5px 10px; border-bottom: 1px solid var(--line-1); font-weight: 400; text-align: left; vertical-align: top; }
+.layers tr:last-child > * { border-bottom: 0; }
+.layers th { width: 142px; color: var(--ink-1); }
+.layers th .mark { margin-right: 7px; }
+.layers td { padding-left: 0; color: var(--ink-2); text-wrap: pretty; }
+.along { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--ink-1); }
+.along > span { display: inline-flex; align-items: center; gap: 6px; }
+.along .mark { width: 7px; height: 7px; }
+.differs { display: block; margin-top: 4px; }
+.differs b { color: var(--ink-1); font-weight: 400; }
+.operators { margin-top: 4px; }
+.operators li { padding: 2px 0; }
+.operators .mark { width: 7px; height: 7px; margin-right: 6px; }
+.operators b { color: var(--ink-1); font-weight: 400; }
+.points li { position: relative; padding: 0 0 4px 9px; }
+.points li::before { content: ""; position: absolute; top: 7px; left: 0; width: 3px; height: 3px; background: var(--ink-3); }
+.layerOf .points { padding: 0 10px 5px; }
+
+/* The blend against its limit, on one scale of pressure */
+.pressures { padding: 1px 10px 9px; font: var(--t-table); }
+.scale { position: relative; display: block; height: 14px; margin-bottom: 4px; background: var(--bg-3); }
+.scale i { position: absolute; }
+.scale .room { inset: 0 auto 0 0; background: color-mix(in srgb, var(--mag-4) 34%, var(--bg-2)); }
+.scale .value { top: 4px; height: 6px; }
+.scale .top { top: -2px; bottom: -2px; margin-left: -1px; }
+.scale .base { top: 4px; margin-left: -3px; }
+.base { width: 6px; height: 6px; border: 1px solid var(--ink-1); border-radius: 50%; }
+.value { background: var(--ink-1); }
+.top { width: 2px; background: var(--ink-1); }
+.said { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; color: var(--ink-3); }
+.said > span { display: inline-flex; align-items: center; gap: 5px; }
+.said b { color: var(--ink-1); font-weight: 400; }
+.said .value { width: 10px; height: 5px; }
+.said .top { height: 11px; }
+
+.ahead { position: relative; height: 34px; margin: 0 10px 2px; }
+.ahead > span { position: absolute; top: 0; display: flex; align-items: center; gap: 6px; height: 18px; padding: 0 6px; overflow: hidden; color: var(--ink-1); white-space: nowrap; }
+.ahead > [data-answer="yes"] { background: color-mix(in srgb, var(--mag-4) 45%, var(--bg-1)); }
+.ahead > [data-answer="no"] { background: color-mix(in srgb, var(--dev-2) 60%, var(--bg-1)); }
+.ahead > [data-answer="unknown"] { background: repeating-linear-gradient(135deg, var(--line-2) 0 1px, transparent 1px 5px) var(--bg-2); }
+.ahead time { position: absolute; top: 20px; color: var(--ink-3); font: var(--t-caption); white-space: nowrap; }
+
+.method h3 { margin: 14px 0 3px; color: var(--ink-1); font: 600 13px/18px var(--font); }
+.method h3:first-child { margin-top: 0; }
+.open > div { padding: 4px 0; border-top: 1px solid var(--line-1); }
+.open dt { color: var(--ink-1); }
+
+/* On a phone the key stands under the map, and the calendar scrolls in a window of its own. */
+@media (max-width: 760px) {
+  .lead { grid-template-columns: minmax(0, 1fr); }
+  .lead > :first-child { min-height: 260px; }
+  .next { display: none; }
+  .table { flex: none; height: 380px; }
+}

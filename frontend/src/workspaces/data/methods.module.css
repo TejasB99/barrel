@@ -1,0 +1,30 @@
+.guide { display: flex; flex: 1; flex-direction: column; min-height: 0; font: var(--t-table); }
+.find { display: flex; flex: none; align-items: center; gap: 7px; height: 30px; padding: 0 10px; border-bottom: 1px solid var(--line-1); color: var(--ink-3); cursor: text; }
+.find:focus-within { box-shadow: inset 0 0 0 1px var(--accent); }
+.find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--ink-1); font: var(--t-table); outline: none; }
+.find input::placeholder { color: var(--ink-3); }
+.guide button { display: block; width: 100%; padding: 4px 10px; color: var(--ink-2); font: var(--t-table); text-wrap: pretty; }
+.guide button:hover { background: var(--bg-2); color: var(--ink-1); }
+.guide button:focus-visible { outline-offset: -1px; }
+.guide [aria-current] { background: var(--bg-3); box-shadow: inset 2px 0 var(--accent); color: var(--ink-1); }
+.guide small { display: block; color: var(--ink-3); font: var(--t-caption); }
+.guide .under { padding-left: 24px; }
+.documents { flex: none; padding: 4px 0; border-bottom: 1px solid var(--line-1); }
+.list { flex: 1; min-height: 0; padding: 4px 0; overflow-y: auto; }
+.none { padding: 8px 10px; color: var(--ink-2); }
+
+.page { position: relative; flex: 1; min-height: 0; padding: 12px 20px 40px; overflow-y: auto; }
+.page:focus-visible { outline-offset: -1px; }
+
+/* What the letters beside figures mean. */
+.marks { display: flex; flex-direction: column; gap: 14px; max-width: 760px; color: var(--ink-1); font: var(--t-body); }
+.marks p { max-width: 620px; text-wrap: pretty; }
+.marks table { width: 100%; border-spacing: 0; }
+.marks :is(th, td) { padding: 7px 16px 7px 0; border-bottom: 1px solid var(--line-1); font-weight: 400; text-align: left; vertical-align: top; }
+.marks thead th { padding-top: 0; border-bottom-color: var(--line-2); color: var(--ink-2); font: var(--t-table); }
+.marks tbody th { white-space: nowrap; }
+.marks tbody th > span { margin-right: 8px; }
+.marks td:last-child { width: 240px; padding-right: 0; color: var(--ink-2); }
+@media (max-width: 760px) { .marks td:last-child { width: auto; } }
+.marks svg { display: block; margin-top: 3px; }
+.marks small { display: block; margin-top: 3px; color: var(--ink-3); font: var(--t-table); }

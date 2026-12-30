@@ -1,0 +1,17 @@
+name: An idea
+description: A question that BARREL should answer, or a way to answer one better.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Which question do you want to answer?
+      description: Say what you would decide with the answer.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Which public source could answer it?
+      description: BARREL uses free public sources only. A link is best. If you know of none, say so.

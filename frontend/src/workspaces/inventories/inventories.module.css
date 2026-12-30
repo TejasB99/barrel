@@ -1,0 +1,62 @@
+.screen { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.screen > :last-child { flex: 1; min-height: 0; }
+/* The title line: what is on screen, and next to it that the weekly report is newer. The name gives way first, then the figure, never the button. */
+.title { display: flex; align-items: baseline; gap: 16px; container-type: inline-size; }
+.title > span:first-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.newer { display: flex; flex: none; align-items: baseline; gap: 8px; color: var(--ink-2); font: var(--t-table); }
+@container (max-width: 520px) { .newer > span { display: none; } }
+.blank { display: grid; flex: none; min-height: 132px; border-bottom: 1px solid var(--line-1); background: var(--bg-1); }
+.option { display: inline-flex; align-items: center; }
+
+/* The reading panel: one figure, what it means, then the evidence in rows. */
+.reading { display: flex; flex: 1; flex-direction: column; gap: 5px; min-height: 0; padding: 8px 10px; overflow: auto; color: var(--ink-2); font: var(--t-table); }
+.figures { display: flex; flex: none; flex-direction: column; gap: 5px; }
+/* In full screen the figures keep the width at which a label and its figure read as one line, and the way here takes the rest. */
+.open { flex-direction: row; gap: 28px; }
+.open .figures { width: 420px; }
+.open .trend { margin: 0; }
+.lead { display: flex; align-items: baseline; gap: 6px; color: var(--ink-2); }
+.words { color: var(--ink-1); font: var(--t-body); }
+.moved { padding-left: 8px; border-left: 2px solid var(--line-2); }
+.moved strong { color: var(--ink-1); }
+.worked { padding: 0; border: 0; background: none; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.worked:hover { text-decoration: underline; text-underline-offset: 3px; }
+.quiet { color: var(--ink-3); }
+
+.grid { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.grid th { height: 20px; padding: 0; color: var(--ink-2); font-weight: 400; text-align: left; white-space: nowrap; }
+.grid thead th { border-bottom: 1px solid var(--line-1); color: var(--ink-3); font: var(--t-caption); }
+.grid thead th + th, .grid td { padding-left: 8px; text-align: right; }
+.grid small { margin-left: 5px; color: var(--ink-3); font: var(--t-caption); }
+.grid td { color: var(--ink-1); }
+.grid .usual { color: var(--ink-2); }
+
+.facts { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); gap: 0 14px; margin: 0; padding-top: 4px; border-top: 1px solid var(--line-1); }
+.facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; min-height: 20px; }
+.facts dt { overflow: hidden; color: var(--ink-3); text-overflow: ellipsis; white-space: nowrap; }
+.facts dt > span { margin-left: 5px; }
+.facts dd { margin: 0; color: var(--ink-1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* With two warnings the rows move closer together, so that the last line still fits at 900 px. */
+.tight .grid th { height: 18px; }
+.tight .facts > div { min-height: 19px; }
+
+/* It takes back the gap above it, so that it needs no room at all in a low window. */
+.trend { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; margin: -5px -10px 0; overflow: hidden; }
+.trend h3, .after h3 { flex: none; padding: 9px 10px 0; color: var(--ink-3); font: var(--t-caption); }
+
+/* The table of earlier years, measured from outside so that its scroll bar does not change its layout. */
+.table { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.after { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; overflow: hidden; }
+
+/* Small charts of every region. */
+.regions { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.key { display: flex; flex: none; flex-wrap: wrap; gap: 0 12px; padding: 6px 10px 2px; color: var(--ink-3); font: var(--t-caption); }
+.free { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8px 14px; background: var(--bg-1); color: var(--ink-3); font: var(--t-caption); }
+.free > div { flex-direction: column; align-items: flex-start; }
+.multiples { display: grid; flex: 1; grid-auto-rows: minmax(96px, 1fr); gap: 1px; min-height: 0; background: var(--line-1); overflow: auto; }
+.small { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg-1); }
+.small header { display: flex; flex: none; align-items: baseline; justify-content: space-between; gap: 6px; padding: 4px 8px 0; font: var(--t-table); }
+.small header button { overflow: hidden; padding: 0; border: 0; background: none; color: var(--ink-1); font: inherit; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.under::after, .chosen::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--ink-2); pointer-events: none; }
+.chosen::after { border-color: var(--accent); }

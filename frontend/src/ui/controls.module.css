@@ -1,0 +1,50 @@
+/* Buttons, choices and other small controls. Heights are 22 px in panel headers and 24 px elsewhere. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 24px; padding: 0 9px; flex: none;
+  border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-1);
+  font: var(--t-table); white-space: nowrap; text-decoration: none; vertical-align: middle; transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+.button:hover:not(:disabled) { background: var(--bg-3); border-color: var(--ink-3); }
+.button:active:not(:disabled) { background: var(--line-1); }
+.button:disabled { color: var(--ink-3); border-color: var(--line-1); background: none; }
+.quiet { border-color: transparent; background: none; color: var(--ink-2); }
+.quiet:hover:not(:disabled) { border-color: transparent; color: var(--ink-1); }
+.quiet:disabled { border-color: transparent; color: var(--line-2); }
+.small { height: 20px; padding: 0 7px; }
+.icon { width: 24px; padding: 0; }
+.icon.small { width: 22px; height: 22px; }
+.button[aria-pressed="true"] { color: var(--accent); }
+.link { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+.link:hover { text-decoration-color: currentColor; }
+
+.segmented { display: inline-flex; flex: none; height: 24px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-1); }
+.segmented.small { height: 20px; padding: 0; }
+.segment { padding: 0 9px; color: var(--ink-2); font: var(--t-table); line-height: 1; white-space: nowrap; border-radius: 2px; transition: color var(--fast), background var(--fast); }
+.segmented.small .segment { padding: 0 7px; font: var(--t-caption); line-height: 1; }
+.segment + .segment { border-left: 1px solid var(--line-1); border-radius: 0 2px 2px 0; }
+.segment:hover { color: var(--ink-1); }
+.segment[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); }
+.segment:disabled { color: var(--line-2); }
+.segment:focus-visible { outline-offset: -1px; }
+
+.tabs { display: flex; flex: none; gap: 14px; height: 28px; padding: 0 10px; border-bottom: 1px solid var(--line-1); }
+.tab { position: relative; color: var(--ink-2); font: var(--t-table); white-space: nowrap; }
+.tab:hover { color: var(--ink-1); }
+.tab[aria-selected="true"] { color: var(--ink-1); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); }
+
+.check { display: inline-flex; align-items: center; vertical-align: middle; gap: 7px; color: var(--ink-2); font: var(--t-table); cursor: pointer; }
+.check:hover { color: var(--ink-1); }
+.check input { appearance: none; width: 14px; height: 14px; margin: 0; flex: none; border: 1px solid var(--line-2); border-radius: 2px; background: var(--bg-2); cursor: pointer; }
+.check input:checked { border-color: var(--accent); background: var(--accent); }
+.check input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230a0c0e' stroke-width='1.8'%3E%3Cpath d='m2.5 6.3 2.4 2.4 4.6-5.2'/%3E%3C/svg%3E"); }
+
+.kbd { display: inline-block; min-width: 18px; padding: 0 5px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--ink-2); font: 11px/16px var(--font); text-align: center; }
+
+/* Legend: a mark, then a word. The word never takes the colour of the series. */
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font: var(--t-caption); color: var(--ink-2); }
+.key { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+button.key:hover { color: var(--ink-1); }
+.key[aria-pressed="false"] { color: var(--ink-3); text-decoration: line-through; }
+.key[aria-pressed="false"] .mark { opacity: 0.35; }
+.mark { flex: none; display: block; width: 14px; height: 8px; color: var(--mark, var(--ink-2)); }

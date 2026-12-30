@@ -1,0 +1,605 @@
+{
+ "name": "balance",
+ "version": "balance-20261230T135408Z",
+ "created_at": "2026-12-30T13:54:09+00:00",
+ "measure": "forward",
+ "label": "Monthly forward balance",
+ "dataset_version": "v20261230T102917Z",
+ "trained_through": "2026-12-18",
+ "last_month": "2026-09-30",
+ "fitted_at": "2026-12-23T15:30:00+00:00",
+ "weekly_models": "stocks-20261230T115414Z",
+ "choose_years": [
+  2015,
+  2021
+ ],
+ "test_start": "2022-01-01",
+ "data_fingerprint": "c0354aa5",
+ "figures": {
+  "GASOLINE": {
+   "US.refinery_production": "a95de160",
+   "US.ethanol_blended": "ee95d4dd",
+   "US.biofuel_production": "c720a7f9",
+   "US.imports": "90959d9f",
+   "US.net_receipts": "5224c7d5",
+   "US.adjustments": "29bea109",
+   "US.exports": "e335f069",
+   "US.product_supplied": "eaf98c5e",
+   "P1.refinery_production": "9fe4855f",
+   "P1.ethanol_blended": "dca15967",
+   "P1.biofuel_production": "c4513020",
+   "P1.imports": "70ba8ca4",
+   "P1.net_receipts": "8b813bd3",
+   "P1.adjustments": "5cb0052c",
+   "P1.exports": "4da6ecba",
+   "P1.product_supplied": "6fec43af",
+   "P2.refinery_production": "cc9b635c",
+   "P2.ethanol_blended": "0e384d41",
+   "P2.biofuel_production": "6b89ed69",
+   "P2.imports": "58aff2ed",
+   "P2.net_receipts": "a2f79034",
+   "P2.adjustments": "81ce639f",
+   "P2.exports": "9406cd0b",
+   "P2.product_supplied": "5e2f9415",
+   "P3.refinery_production": "57ba5220",
+   "P3.ethanol_blended": "a5a7e268",
+   "P3.biofuel_production": "5224c7d5",
+   "P3.imports": "fc2d2965",
+   "P3.net_receipts": "9c7754e4",
+   "P3.adjustments": "8f2bd987",
+   "P3.exports": "c220eedb",
+   "P3.product_supplied": "4da5f562",
+   "P4.refinery_production": "8be73ff3",
+   "P4.ethanol_blended": "e3e2956c",
+   "P4.biofuel_production": "5224c7d5",
+   "P4.imports": "072e7baf",
+   "P4.net_receipts": "1884c550",
+   "P4.adjustments": "f5f2d303",
+   "P4.exports": "34baa709",
+   "P4.product_supplied": "d30295e8",
+   "P5.refinery_production": "a6eed96e",
+   "P5.ethanol_blended": "725ce207",
+   "P5.biofuel_production": "3200a82e",
+   "P5.imports": "d353e706",
+   "P5.net_receipts": "4e04aa6f",
+   "P5.adjustments": "722d684b",
+   "P5.exports": "352303ba",
+   "P5.product_supplied": "9d028a66",
+   "US.stocks_end": "c2483f99",
+   "P1.stocks_end": "8de24034",
+   "P2.stocks_end": "0ca817d4",
+   "P3.stocks_end": "9e798d18",
+   "P4.stocks_end": "99ee1147",
+   "P5.stocks_end": "0abdc57f"
+  },
+  "DISTILLATE": {
+   "US.refinery_production": "360ed407",
+   "US.biofuel_production": "0cb375a4",
+   "US.imports": "b8ef40ac",
+   "US.net_receipts": "5224c7d5",
+   "US.adjustments": "a1ab2d18",
+   "US.exports": "2b142fae",
+   "US.product_supplied": "24fc06c5",
+   "P1.refinery_production": "0abb5132",
+   "P1.biofuel_production": "56a1526c",
+   "P1.imports": "d1ad7978",
+   "P1.net_receipts": "2ade2006",
+   "P1.adjustments": "86dec2f8",
+   "P1.exports": "e8935c2d",
+   "P1.product_supplied": "4c79b1ac",
+   "P2.refinery_production": "e2105cc0",
+   "P2.biofuel_production": "d8654c76",
+   "P2.imports": "39d7c360",
+   "P2.net_receipts": "e4d5bf74",
+   "P2.adjustments": "c96f924d",
+   "P2.exports": "e8390abe",
+   "P2.product_supplied": "81e0e906",
+   "P3.refinery_production": "a524bc69",
+   "P3.biofuel_production": "65918257",
+   "P3.imports": "9febd5ae",
+   "P3.net_receipts": "20724329",
+   "P3.adjustments": "0171e344",
+   "P3.exports": "ea341271",
+   "P3.product_supplied": "b89458d7",
+   "P4.refinery_production": "d5b81a57",
+   "P4.biofuel_production": "a1cb3223",
+   "P4.imports": "94509f09",
+   "P4.net_receipts": "dd3a95ce",
+   "P4.adjustments": "e62b79e2",
+   "P4.exports": "5bea3085",
+   "P4.product_supplied": "ca940a6a",
+   "P5.refinery_production": "5d7240a2",
+   "P5.biofuel_production": "50d94f0e",
+   "P5.imports": "1586607e",
+   "P5.net_receipts": "cb9be635",
+   "P5.adjustments": "afd8dcc7",
+   "P5.exports": "12858ccb",
+   "P5.product_supplied": "264ec672",
+   "US.stocks_end": "eb1bcb17",
+   "P1.stocks_end": "9c44c888",
+   "P2.stocks_end": "5f17655a",
+   "P3.stocks_end": "c3d15037",
+   "P4.stocks_end": "4635ccf9",
+   "P5.stocks_end": "5dc6d642"
+  },
+  "JET": {
+   "US.refinery_production": "6849e7f1",
+   "US.biofuel_production": "f4984495",
+   "US.imports": "6eebf430",
+   "US.net_receipts": "5224c7d5",
+   "US.adjustments": "5224c7d5",
+   "US.exports": "378258b1",
+   "US.product_supplied": "311ef19c",
+   "P1.refinery_production": "f8b61e26",
+   "P1.biofuel_production": "5224c7d5",
+   "P1.imports": "c692d7c8",
+   "P1.net_receipts": "64adae62",
+   "P1.adjustments": "5224c7d5",
+   "P1.exports": "00f898dc",
+   "P1.product_supplied": "b111291b",
+   "P2.refinery_production": "d3cc5977",
+   "P2.biofuel_production": "5224c7d5",
+   "P2.imports": "9173f386",
+   "P2.net_receipts": "6d94c1db",
+   "P2.adjustments": "5224c7d5",
+   "P2.exports": "1f44acc4",
+   "P2.product_supplied": "fa29c885",
+   "P3.refinery_production": "8408d3bc",
+   "P3.biofuel_production": "5224c7d5",
+   "P3.imports": "e5726614",
+   "P3.net_receipts": "1faf8945",
+   "P3.adjustments": "5224c7d5",
+   "P3.exports": "dbde8119",
+   "P3.product_supplied": "70d091f9",
+   "P4.refinery_production": "32348be3",
+   "P4.biofuel_production": "5224c7d5",
+   "P4.imports": "56b9804e",
+   "P4.net_receipts": "f326dcdb",
+   "P4.adjustments": "5224c7d5",
+   "P4.exports": "655bd6ad",
+   "P4.product_supplied": "c158c982",
+   "P5.refinery_production": "b15afec4",
+   "P5.biofuel_production": "f4984495",
+   "P5.imports": "a26574e8",
+   "P5.net_receipts": "d1ffd40b",
+   "P5.adjustments": "5224c7d5",
+   "P5.exports": "52866aa4",
+   "P5.product_supplied": "52590cf3",
+   "US.stocks_end": "c7a42833",
+   "P1.stocks_end": "2ac74d5b",
+   "P2.stocks_end": "15a8c4ab",
+   "P3.stocks_end": "d3c4242e",
+   "P4.stocks_end": "2a2021ac",
+   "P5.stocks_end": "b9133e92"
+  },
+  "CRUDE": {
+   "US.field_production": "ca84d74a",
+   "US.imports": "3c05cff4",
+   "US.net_receipts": "5224c7d5",
+   "US.adjustments": "3f5821d3",
+   "US.transfers": "b76a813a",
+   "US.refinery_inputs": "c7897f1c",
+   "US.exports": "338e7336",
+   "US.product_supplied": "3c22a0d6",
+   "P1.field_production": "a16d738d",
+   "P1.imports": "cb81649d",
+   "P1.net_receipts": "053631b7",
+   "P1.adjustments": "15234553",
+   "P1.transfers": "2fc38058",
+   "P1.refinery_inputs": "c0d7ec2f",
+   "P1.exports": "d24360e7",
+   "P1.product_supplied": "5224c7d5",
+   "P2.field_production": "ca0fa690",
+   "P2.imports": "52a84e4e",
+   "P2.net_receipts": "70d7b6a5",
+   "P2.adjustments": "ec9e3783",
+   "P2.transfers": "f72dd0f5",
+   "P2.refinery_inputs": "d6ee59f6",
+   "P2.exports": "e2069225",
+   "P2.product_supplied": "5224c7d5",
+   "P3.field_production": "16eafd96",
+   "P3.imports": "84d4284c",
+   "P3.net_receipts": "dc718a4a",
+   "P3.adjustments": "6a2fb9e2",
+   "P3.transfers": "6a1f7255",
+   "P3.refinery_inputs": "314ff138",
+   "P3.exports": "e1667261",
+   "P3.product_supplied": "5224c7d5",
+   "P4.field_production": "8f8243fd",
+   "P4.imports": "5ce28e7c",
+   "P4.net_receipts": "c2bf7e52",
+   "P4.adjustments": "5c88ab0d",
+   "P4.transfers": "62d57cb0",
+   "P4.refinery_inputs": "f42fab60",
+   "P4.exports": "f68da457",
+   "P4.product_supplied": "5224c7d5",
+   "P5.field_production": "1d99b888",
+   "P5.imports": "311438ed",
+   "P5.net_receipts": "2332f550",
+   "P5.adjustments": "fe296881",
+   "P5.transfers": "c7cf0820",
+   "P5.refinery_inputs": "c975bd71",
+   "P5.exports": "b95bb199",
+   "P5.product_supplied": "3c22a0d6",
+   "US.stocks_end": "8c363bdc",
+   "P1.stocks_end": "6a57d975",
+   "P2.stocks_end": "c5ffa547",
+   "P3.stocks_end": "d44e11cd",
+   "P4.stocks_end": "7732d6e5",
+   "P5.stocks_end": "628b8c54"
+  }
+ },
+ "release_times": "1a08ef94",
+ "packages": {
+  "numpy": "2.6.0",
+  "pandas": "2.3.3"
+ },
+ "code_fingerprint": "6cb775c5553a",
+ "code_files": {
+  "core/calendar.py": "e4eb0471b99d",
+  "core/normals.py": "17cc2bf2667f",
+  "forecasting/features.py": "534a0ee0d6e0",
+  "forecasting/targets.py": "8f1b35aef033",
+  "analytics/balances.py": "6f538d808140",
+  "forecasting/validation.py": "2a149e264900",
+  "forecasting/weekly.py": "c0f3c3c09ecc",
+  "forecasting/forward.py": "9b634a325ea3",
+  "forecasting/forward_train.py": "6518b1931a7a"
+ },
+ "first_forecast": "2010-01-01",
+ "leads": [
+  -3,
+  -2,
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "patterns": {
+  "GASOLINE": {
+   "US": {
+    "refinery_production": "average_mix",
+    "ethanol_blended": "average_mix",
+    "biofuel_production": "average_half",
+    "imports": "average",
+    "net_receipts": "recent",
+    "adjustments": "average",
+    "exports": "average_year",
+    "product_supplied": "average_half"
+   },
+   "P1": {
+    "refinery_production": "average_mix",
+    "ethanol_blended": "average_mix",
+    "biofuel_production": "recent",
+    "imports": "average",
+    "net_receipts": "average_mix",
+    "adjustments": "average_half",
+    "exports": "average",
+    "product_supplied": "average_half"
+   },
+   "P2": {
+    "refinery_production": "average_year",
+    "ethanol_blended": "average_mix",
+    "biofuel_production": "average_half",
+    "imports": "average_half",
+    "net_receipts": "average_mix",
+    "adjustments": "average",
+    "exports": "recent",
+    "product_supplied": "average_half"
+   },
+   "P3": {
+    "refinery_production": "average_half",
+    "ethanol_blended": "average_mix",
+    "biofuel_production": "recent",
+    "imports": "average_half",
+    "net_receipts": "average_half",
+    "adjustments": "average",
+    "exports": "average_mix",
+    "product_supplied": "recent"
+   },
+   "P4": {
+    "refinery_production": "average_mix",
+    "ethanol_blended": "average_mix",
+    "biofuel_production": "recent",
+    "imports": "average",
+    "net_receipts": "average_mix",
+    "adjustments": "average_year",
+    "exports": "recent",
+    "product_supplied": "average_half"
+   },
+   "P5": {
+    "refinery_production": "average_half",
+    "ethanol_blended": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average",
+    "net_receipts": "average_mix",
+    "adjustments": "average",
+    "exports": "average",
+    "product_supplied": "average_half"
+   }
+  },
+  "DISTILLATE": {
+   "US": {
+    "refinery_production": "average_gap",
+    "biofuel_production": "recent",
+    "imports": "average_year",
+    "net_receipts": "recent",
+    "adjustments": "mix",
+    "exports": "average_year",
+    "product_supplied": "average_half"
+   },
+   "P1": {
+    "refinery_production": "mix",
+    "biofuel_production": "recent",
+    "imports": "average_year",
+    "net_receipts": "average",
+    "adjustments": "recent",
+    "exports": "mix",
+    "product_supplied": "average_half"
+   },
+   "P2": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average_half",
+    "net_receipts": "average_year",
+    "adjustments": "mix",
+    "exports": "average_half",
+    "product_supplied": "average_half"
+   },
+   "P3": {
+    "refinery_production": "average_mix",
+    "biofuel_production": "recent",
+    "imports": "recent",
+    "net_receipts": "average",
+    "adjustments": "average_gap",
+    "exports": "average_year",
+    "product_supplied": "average_half"
+   },
+   "P4": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average_year",
+    "net_receipts": "average_half",
+    "adjustments": "recent",
+    "exports": "average",
+    "product_supplied": "average_half"
+   },
+   "P5": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average",
+    "net_receipts": "average_half",
+    "adjustments": "recent",
+    "exports": "average_half",
+    "product_supplied": "average_half"
+   }
+  },
+  "JET": {
+   "US": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average_year",
+    "net_receipts": "recent",
+    "adjustments": "recent",
+    "exports": "average_half",
+    "product_supplied": "average_gap"
+   },
+   "P1": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average",
+    "net_receipts": "average_half",
+    "adjustments": "recent",
+    "exports": "recent",
+    "product_supplied": "average_half"
+   },
+   "P2": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average",
+    "net_receipts": "average",
+    "adjustments": "recent",
+    "exports": "recent",
+    "product_supplied": "average_gap"
+   },
+   "P3": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average",
+    "net_receipts": "average_half",
+    "adjustments": "recent",
+    "exports": "recent",
+    "product_supplied": "recent"
+   },
+   "P4": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "last_year",
+    "net_receipts": "average_half",
+    "adjustments": "recent",
+    "exports": "recent",
+    "product_supplied": "average_half"
+   },
+   "P5": {
+    "refinery_production": "average_half",
+    "biofuel_production": "recent",
+    "imports": "average_mix",
+    "net_receipts": "average",
+    "adjustments": "recent",
+    "exports": "average_half",
+    "product_supplied": "average_gap"
+   }
+  },
+  "CRUDE": {
+   "US": {
+    "field_production": "average_gap",
+    "imports": "mix",
+    "net_receipts": "recent",
+    "adjustments": "average_year",
+    "transfers": "recent",
+    "refinery_inputs": "average_gap",
+    "exports": "mix",
+    "product_supplied": "recent"
+   },
+   "P1": {
+    "field_production": "mix",
+    "imports": "recent",
+    "net_receipts": "recent",
+    "adjustments": "recent",
+    "transfers": "recent",
+    "refinery_inputs": "mix",
+    "exports": "recent",
+    "product_supplied": "recent"
+   },
+   "P2": {
+    "field_production": "recent",
+    "imports": "average_mix",
+    "net_receipts": "recent",
+    "adjustments": "recent",
+    "transfers": "recent",
+    "refinery_inputs": "average_mix",
+    "exports": "recent",
+    "product_supplied": "recent"
+   },
+   "P3": {
+    "field_production": "average_gap",
+    "imports": "average_gap",
+    "net_receipts": "recent",
+    "adjustments": "average_mix",
+    "transfers": "recent",
+    "refinery_inputs": "average_gap",
+    "exports": "mix",
+    "product_supplied": "recent"
+   },
+   "P4": {
+    "field_production": "average_gap",
+    "imports": "average_year",
+    "net_receipts": "average_gap",
+    "adjustments": "average_half",
+    "transfers": "recent",
+    "refinery_inputs": "average_mix",
+    "exports": "recent",
+    "product_supplied": "recent"
+   },
+   "P5": {
+    "field_production": "average_year",
+    "imports": "average_half",
+    "net_receipts": "average_half",
+    "adjustments": "recent",
+    "transfers": "recent",
+    "refinery_inputs": "average_half",
+    "exports": "average",
+    "product_supplied": "recent"
+   }
+  }
+ },
+ "switched": {
+  "GASOLINE": {
+   "US": {
+    "refinery_production": "last_year",
+    "ethanol_blended": "last_year"
+   },
+   "P1": {
+    "ethanol_blended": "last_year",
+    "adjustments": "average"
+   },
+   "P2": {
+    "ethanol_blended": "last_year",
+    "exports": "average"
+   },
+   "P3": {
+    "refinery_production": "last_year",
+    "ethanol_blended": "last_year"
+   },
+   "P4": {
+    "refinery_production": "last_year",
+    "ethanol_blended": "last_year"
+   },
+   "P5": {
+    "ethanol_blended": "last_year",
+    "biofuel_production": "last_value"
+   }
+  },
+  "DISTILLATE": {
+   "US": {
+    "refinery_production": "last_year",
+    "adjustments": "last_year",
+    "product_supplied": "average"
+   },
+   "P1": {
+    "exports": "last_year",
+    "product_supplied": "average"
+   },
+   "P2": {
+    "imports": "average"
+   },
+   "P3": {},
+   "P4": {
+    "refinery_production": "average",
+    "imports": "last_value",
+    "net_receipts": "average"
+   },
+   "P5": {}
+  },
+  "JET": {
+   "US": {
+    "refinery_production": "last_value"
+   },
+   "P1": {
+    "net_receipts": "last_value"
+   },
+   "P2": {},
+   "P3": {
+    "refinery_production": "last_value",
+    "net_receipts": "last_value",
+    "product_supplied": "average"
+   },
+   "P4": {},
+   "P5": {
+    "imports": "last_value",
+    "exports": "average"
+   }
+  },
+  "CRUDE": {
+   "US": {},
+   "P1": {
+    "field_production": "last_value",
+    "exports": "last_value"
+   },
+   "P2": {},
+   "P3": {
+    "imports": "last_value"
+   },
+   "P4": {
+    "adjustments": "average",
+    "refinery_inputs": "last_year"
+   },
+   "P5": {}
+  }
+ },
+ "stock_rules": {
+  "GASOLINE": {},
+  "DISTILLATE": {
+   "US": "last_value",
+   "P1": "last_value"
+  },
+  "JET": {
+   "P5": "average"
+  },
+  "CRUDE": {}
+ },
+ "stock_rule_from_month": 4,
+ "stock_gap_kept_each_month": {
+  "GASOLINE": 0.9,
+  "DISTILLATE": 0.8,
+  "JET": 0.8,
+  "CRUDE": 0.95
+ },
+ "error_forecasts": 60,
+ "seconds": 89.4,
+ "models": []
+}

@@ -1,0 +1,33 @@
+/* One line at the foot of a small map, and the lists that it opens. Solid ground and hairlines, as everywhere on the map. */
+.line { display: flex; flex: none; align-items: center; height: 28px; padding: 0 4px; overflow: hidden; border-top: 1px solid var(--line-1); background: var(--bg-1); color: var(--ink-2); font: var(--t-table); white-space: nowrap; container-type: inline-size; }
+.part { display: flex; align-items: center; gap: 6px; height: 27px; padding: 0 9px; color: var(--ink-1); font: inherit; }
+.part + .part { border-left: 1px solid var(--line-1); }
+.part:hover, .part[aria-expanded="true"] { background: var(--bg-3); }
+.part:focus-visible { outline-offset: -1px; }
+.part[data-off] { color: var(--ink-2); }
+.part[data-off] svg { opacity: 0.45; }
+.space { flex: 1; }
+.key { display: flex; align-items: center; gap: 6px; padding: 0 9px; color: var(--ink-3); font: var(--t-caption); }
+.scenario { display: flex; align-items: center; gap: 6px; padding: 0 9px; color: var(--ink-1); font: var(--t-caption); }
+/* In a narrow frame the lists keep their place and the keys say less. The tooltip of a tank or a ribbon has the rest. */
+@container (max-width: 960px) { .key + .key { display: none; } }
+@container (max-width: 810px) { .more { display: none; } }
+@container (max-width: 660px) { .key { display: none; } }
+
+/* It covers the map and never the bars above it, nor the choice of the mode. */
+.list { width: 440px; max-height: max(200px, min(100vh - 442px, 560px)); overflow: hidden auto; padding: 10px 12px; font: var(--t-table); }
+.list header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.list h3 { color: var(--ink-1); font: 600 13px/18px var(--font); }
+.list h4 { margin-top: 10px; color: var(--ink-3); font: var(--t-caption); }
+.list li { padding: 7px 0; border-top: 1px solid var(--line-1); }
+.list li:first-child { border-top: 0; }
+.list strong { display: block; color: var(--ink-1); font-weight: 400; }
+.list small { display: block; color: var(--ink-3); font: var(--t-caption); }
+.list p { color: var(--ink-2); }
+.list li > div { display: flex; gap: 14px; margin-top: 2px; }
+.list table { width: 100%; border-spacing: 0; }
+.list :is(th, td) { height: 22px; padding: 0 10px 0 0; border-bottom: 1px solid var(--line-1); font-weight: 400; text-align: left; }
+.list :is(th, td):nth-child(3) { text-align: right; }
+.list th { color: var(--ink-3); }
+.list td { color: var(--ink-1); }
+.list .foot { margin-top: 8px; color: var(--ink-3); font: var(--t-caption); }

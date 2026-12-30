@@ -1,0 +1,14 @@
+/* The bar lies on the map picture, so it brings its own ground. No glass and no shadow: see docs/DESIGN.md. */
+.bar { display: inline-flex; flex: none; height: 28px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-1); }
+.mode {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 8px; color: var(--ink-2); font: var(--t-table); line-height: 1; white-space: nowrap;
+  transition: color var(--fast), background var(--fast);
+}
+.mode + .mode { border-left: 1px solid var(--line-1); }
+.mode:hover { background: var(--bg-3); color: var(--ink-1); }
+.mode[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); }
+.mode:focus-visible { outline-offset: -1px; }
+.mode svg { flex: none; opacity: 0.75; }
+.mode[aria-checked="true"] svg { opacity: 1; }
+.compact { height: 24px; }
+.compact .mode { padding: 0 7px; }

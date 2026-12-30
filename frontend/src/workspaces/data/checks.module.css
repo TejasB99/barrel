@@ -1,0 +1,10 @@
+.cut { display: block; overflow: hidden; color: var(--ink-2); text-overflow: ellipsis; }
+.verdict { display: flex; flex: none; flex-direction: column; gap: 7px; max-height: 45%; padding: 8px 10px 9px; overflow-y: auto; border-bottom: 1px solid var(--line-1); color: var(--ink-2); font: var(--t-table); }
+.lead { color: var(--ink-1); font: var(--t-body); }
+.lead b { font-weight: 600; }
+.lead span { color: var(--ink-2); }
+.news { padding-left: 9px; border-left: 2px solid var(--line-2); overflow-wrap: anywhere; text-wrap: pretty; }
+.news strong { display: block; color: var(--ink-1); font-weight: 600; }
+.news[data-mark="partial"] { border-left-color: var(--partial); }
+.news[data-mark="down"] { border-left-color: var(--down); }
+.nothing { padding: 8px 10px 9px; color: var(--ink-2); font: var(--t-table); }

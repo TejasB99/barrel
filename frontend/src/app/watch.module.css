@@ -1,0 +1,15 @@
+/* The mark for the watchlist. It is grey, because amber means "selected". */
+.star { display: inline-grid; place-items: center; color: var(--ink-3); }
+.star svg { overflow: visible; }
+.on { color: var(--ink-1); }
+.on path { fill: currentColor; }
+.cell { display: grid; place-items: center; height: 100%; margin: 0 -8px; }
+.cell .star:not(.on) { opacity: 0.55; }
+:is(tr:hover, td:hover) > td > .cell .star, .cell:hover .star { opacity: 1; }
+.cell:hover .star { color: var(--ink-1); }
+.lift { color: var(--ink-3); opacity: 0; }
+tr:hover > td > .lift, td[id$="cursor"] > .lift { opacity: 1; }
+td:hover > .lift { color: var(--ink-1); }
+.button { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px 0 6px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-2); font: var(--t-table); white-space: nowrap; }
+.button:hover { border-color: var(--ink-3); background: var(--bg-3); color: var(--ink-1); }
+.button[aria-pressed="true"] { color: var(--ink-1); }

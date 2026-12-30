@@ -1,0 +1,19 @@
+/* The regions as a plain drawing, for a browser without WebGL 2. Its colours are those of the flat map: see flat/ink.ts. */
+.plain { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 0; margin: 0; }
+.plain figcaption { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--ink-3); font: var(--t-caption); }
+.plain svg { width: 100%; height: 100%; min-height: 0; }
+.plain svg > path { stroke: #2d363d; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plain svg > path[data-lit] { stroke: #d5dfe5; }
+.plain svg > path[data-chosen] { stroke: var(--accent); stroke-width: 1.5; }
+.plain pattern path { stroke: #3b454c; stroke-width: 14; }
+/* The whole region can be clicked, and its figure is what the keyboard reaches. */
+.plain g { outline: none; cursor: pointer; }
+.plain g > path { fill: transparent; }
+.plain g:focus-visible > path { stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.plain text { fill: var(--ink-1); font: 62px var(--font); text-anchor: middle; paint-order: stroke; stroke: var(--bg-0); stroke-width: 14px; stroke-linejoin: round; pointer-events: none; }
+.plain tspan:nth-child(2) { font-size: 104px; font-weight: 500; }
+.plain tspan:nth-child(3) { fill: var(--ink-2); }
+.plain p { display: flex; align-items: center; gap: 8px; padding: 6px 10px 8px; color: var(--ink-3); font: var(--t-caption); }
+.plain p > span:first-child { color: var(--ink-1); }
+.plain i { position: relative; width: 26px; height: 8px; margin-right: -7px; }
+.plain i small { position: absolute; top: 8px; right: -13px; width: 26px; color: var(--ink-3); font: 10px/11px var(--font); font-style: normal; text-align: center; }
