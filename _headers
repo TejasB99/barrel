@@ -1,0 +1,28 @@
+# Written by tools/site/build_site.py. Cloudflare reads this file; GitHub Pages does not, so the pages carry the policy as well.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-TSPd7LmHCzYvviwevyVX1PsYyOURG7VeqfYwlw8ihqw='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+
+# These names change with their content.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/engine/*
+  Cache-Control: public, max-age=31536000, immutable
+/geo/*
+  Cache-Control: public, max-age=31536000, immutable
+/snapshot/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# These do not.
+/engine/manifest.json
+  ! Cache-Control
+  Cache-Control: no-cache
+/snapshot/status.json
+  ! Cache-Control
+  Cache-Control: no-cache

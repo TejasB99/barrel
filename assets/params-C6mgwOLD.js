@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BLXQ4ufn.js";import{n}from"./react-DLHR_e9N.js";import{g as t}from"./meta-MHSxdN_i.js";var e=r(n(),1);function i(r,n){return[t(t=>t.params[r]??n),e.useCallback(e=>{let{params:i,set:a}=t.getState(),{[r]:o,...s}=i;a({params:e===null||e===n?s:{...s,[r]:e}})},[r,n])]}export{i as t};

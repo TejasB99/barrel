@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BLXQ4ufn.js";import{ot as t,wt as e}from"./meta-MHSxdN_i.js";import{n}from"./react-DLHR_e9N.js";var i=r(n(),1);function a(r,n){let a=e(n),o=a.getQueryCache();return i.useSyncExternalStore(i.useCallback(r=>t(r=>o.subscribe(r),r),[o]),()=>a.isFetching(r),()=>a.isFetching(r))}export{a as t};

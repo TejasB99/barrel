@@ -1,0 +1,1 @@
+var e={screen:`_screen_1c7la_2`,map:`_map_1c7la_3`,drawer:`_drawer_1c7la_4`,tabs:`_tabs_1c7la_5`,body:`_body_1c7la_7`,columns:`_columns_1c7la_8`,words:`_words_1c7la_10`};export{e as t};

@@ -1,0 +1,1 @@
+import{t}from"./react-DLHR_e9N.js";var e=t()(()=>({place:null}));export{e as t};
