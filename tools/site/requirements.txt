@@ -1,4 +1,4 @@
 # What the tests of the public site need beside requirements.lock.txt. GitHub Actions installs this; the application does not need it.
-playwright==1.59.0
-greenlet==3.5.0
+playwright==1.66.1
+greenlet==3.5.6
 pyee==13.0.1
