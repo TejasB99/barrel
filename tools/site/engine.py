@@ -42,6 +42,7 @@ import urllib.request
 import zipfile
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -79,7 +80,7 @@ ZONES = re.compile(r"^tzdata/zoneinfo/(?!(America/New_York|US/Eastern|UTC|Etc/UT
 #: Parts of Python's library that need a window or a terminal. Packages import many of the others, some of them only when they are used.
 LIBRARY_UNUSED = re.compile(r"^(idlelib|ensurepip|turtledemo|lib2to3|pydoc_data|tkinter|venv|curses|__phello__|test)/|^(turtle|antigravity|this|__hello__)\.py$|\.(bat|ini)$")
 #: Files of the data folder that no calculation opens.
-DATA_UNUSED = re.compile(r"(^|/)(\.[^/]+)$|^geo/(hex|terrain|water)/|^geo/build_state\.json$|^reference/(eia_series_map|refinery_locations|refinery_parents)\.csv$|^reference/fallback_observations\.json$|^public\.json$")
+DATA_UNUSED = re.compile(r"(^|/)(\.[^/]+)$|^geo/(hex|terrain)/|^geo/water/waterways\.geojson$|^geo/build_state\.json$|^reference/(eia_series_map|refinery_locations|refinery_parents)\.csv$|^reference/fallback_observations\.json$|^public\.json$")
 #: A folder with one version of a dataset or a model.
 VERSION = re.compile(r"v\d{8}T\d{6}Z|[a-z_]+-\d{8}T\d{6}Z")
 #: Smaller files than this, in bytes, load at the start: a journey over the network would take longer than they do.
@@ -324,9 +325,18 @@ def _numbers(path: Path) -> bytes:
     return out.getvalue()
 
 
+def _in_use(pointer: Path) -> set[str]:
+    """The live version, and the one before it while that one still answers: a new nowcast model starts with a later report (``Registry.serving``)."""
+    live = pointer.read_text(encoding="utf-8").strip()
+    file = pointer.parent / live / "card.json"
+    card = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    before, first = card.get("before"), card.get("first_report")
+    return {live, before} if before and first and date.fromisoformat(first[:10]) >= date.today() - timedelta(days=14) else {live}
+
+
 def _live(folder: Path) -> Iterator[Path]:
     """Every file, but of versioned things only the version in use."""
-    old = {v for pointer in folder.rglob("CURRENT") for v in pointer.parent.iterdir() if v.is_dir() and v.name != pointer.read_text(encoding="utf-8").strip()}
+    old = {v for pointer in folder.rglob("CURRENT") for v in pointer.parent.iterdir() if v.is_dir() and v.name not in _in_use(pointer)}
     for path in sorted(folder.rglob("*")):
         if path.is_file() and not any(o in path.parents for o in old):
             yield path

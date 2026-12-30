@@ -97,3 +97,27 @@ def test_what_counts_as_the_same_answer(server, engine, faults):
 def test_a_different_status_and_an_error_of_the_server_are_faults():
     assert len(T.compare([answer({}, 200)], [answer({"error": "No."}, 422)])) == 1
     assert len(T.compare([answer({"error": "?"}, 500)], [answer({"error": "?"}, 500)])) == 1
+
+
+def test_an_older_model_stays_while_it_still_answers(tmp_path):
+    """The first update at GitHub failed on 30 December 2026, because the engine had only the new nowcast model, which starts a week later."""
+    import json
+    from datetime import date, timedelta
+
+    import engine
+
+    for version, card in (("stocks-1", {}), ("stocks-2", {}), ("stocks-3", {"before": "stocks-2", "first_report": f"{date.today() + timedelta(days=2)}"})):
+        (tmp_path / version).mkdir()
+        (tmp_path / version / "card.json").write_text(json.dumps(card), encoding="utf-8")
+    (tmp_path / "CURRENT").write_text("stocks-3", encoding="utf-8")
+    kept = {p.parent.name for p in engine._live(tmp_path) if p.name == "card.json"}
+    assert kept == {"stocks-3", "stocks-2"}
+    (tmp_path / "stocks-3" / "card.json").write_text(json.dumps({"before": "stocks-2", "first_report": f"{date.today() - timedelta(days=30)}"}), encoding="utf-8")
+    assert {p.parent.name for p in engine._live(tmp_path) if p.name == "card.json"} == {"stocks-3"}
+
+
+def test_the_engine_has_the_ports_that_a_refinery_page_lists():
+    import engine
+
+    assert not engine.DATA_UNUSED.search("geo/water/principal_ports.geojson") and not engine.DATA_UNUSED.search("geo/water/petroleum_docks.geojson")
+    assert engine.DATA_UNUSED.search("geo/water/waterways.geojson") and engine.DATA_UNUSED.search("geo/hex/level0.bin")
