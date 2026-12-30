@@ -4,7 +4,7 @@ BARREL shows the physical oil market of the United States as one connected syste
 
 ![A dark map of the United States made of hexagons. Tanks show distillate stocks by region, refineries glow along the Gulf Coast, and a broad band of product runs from there to the East Coast.](docs/screenshots/map.webp)
 
-**Website:** <https://tejasb99.github.io/barrel/> needs no account and no key. It opens with the first publication, which is still to come. Until then, [run BARREL on your own computer](#install).
+**Website:** <https://tejasb99.github.io/barrel/> needs no account and no key. You can also [run BARREL on your own computer](#install).
 
 ## Five things to try
 
@@ -125,7 +125,7 @@ On 30 December 2026:
 | Data | 49 of 50 checks pass. Only a warning is left: "refinery list still matches the latest monthly capacity". 99.90% of 9,648 monthly balances close within rounding. A first start runs fewer checks, because some compare with an earlier dataset | *Data and methods*, tab *Checks* |
 | Forecasts | Trained, and tested on later years. The live record began on 29 December 2026: 30 estimates, none with an outcome yet | [MODEL_VALIDATION.md](MODEL_VALIDATION.md) |
 | Tests | All 1,489 tests of the interface pass. Of those of the calculations and the server, 4,532 passed and 14 failed in the last full run, in parts that were being changed | `./test.ps1` |
-| Website and daily update | Built and tested on one computer, not published yet | [docs/OPERATIONS.md](docs/OPERATIONS.md) |
+| Website and daily update | The website is online since 30 December 2026. The daily update has just started its first runs | [docs/OPERATIONS.md](docs/OPERATIONS.md) |
 
 <!-- end of facts -->
 

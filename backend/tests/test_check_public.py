@@ -206,6 +206,8 @@ def test_every_data_file_needs_a_rule(closed, name, problem):
 
 
 def test_an_event_library_with_prices_is_not_the_public_one(closed):
+    if not (Path(__file__).resolve().parents[2] / "data" / "reference" / "events.json").exists():
+        pytest.skip("The event library with quoted prices stays on the author's computer.")
     event = {"id": "x", "summary": "A refinery stopped.", "facts": [{"statement": "Crude on the day.", "value": 119.5, "unit": "$/bbl"}]}
     library = lambda facts: json.dumps({"sources": {}, "events": [{**event, "facts": facts}]})
     assert any("price figures that the public build takes out" in x for x in found(closed, "public data/reference/events.json", library(event["facts"])))

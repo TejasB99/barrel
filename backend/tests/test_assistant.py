@@ -2025,6 +2025,8 @@ def test_the_card_puts_every_input_into_words():
 
 def test_no_tool_takes_free_text():
     """An input is a choice from a list, a number, a date or a yes-or-no value. Eleven names are checked against BARREL's own tables."""
+    if not (Path(__file__).resolve().parents[2] / "data" / "curated" / "CURRENT").exists():
+        pytest.skip("There is no dataset on this computer.")
     good = {"only": {"only": ["garyville-la", "baytown-tx"]}, "area": {"area": "48201"}, "company": {"company": "Valero Energy Corp"}, "id": {"id": "WTI"}, "refinery": {"refinery": "garyville-la"}, "origin": {"product": "CRUDE", "origin": "Canada", "destination": "US"}, "destination": {"product": "CRUDE", "origin": "US", "destination": "Canada"}, "beside": {"product": "CRUDE", "origin": "US", "destination": "Canada", "beside": "Mexico", "vary": "destination"},
             "event": {"event": "hurricane-harvey-2017"}, "place": {"place": "boston", "grade": "JET"}}
     also = {**dict.fromkeys(("run_scenario", "replacement", "compare_scenarios"), {"change": "outage", "region": "P3"}), "gasoline_rules": {"at": "2027-07-15"}, "blend_check": {"at": "2027-07-15", "kind": "CBOB"}}          # these need more than one name

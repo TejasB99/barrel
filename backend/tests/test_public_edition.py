@@ -115,6 +115,8 @@ def _library(**event) -> dict:
 
 
 def test_market_prices_leave_the_event_library_and_the_rest_stays():
+    if not (Path(__file__).resolve().parents[2] / "data" / "reference" / "events.json").exists():
+        pytest.skip("The event library with quoted prices stays on the author's computer.")
     facts = [{"statement": "Brent spot price on the day.", "value": 56.78, "unit": "$/bbl"}, {"statement": "US average retail price of diesel.", "value": 5.61, "unit": "$/gal"}, {"statement": "Capacity lost.", "value": 300, "unit": "kb/d"}]
     out = P.events_without_prices(_library(facts=facts, watch_series=["D.price_spot.WTI.Cushing, OK", "W.price_retail.RETAIL_DIESEL.US", "W.stocks_end.DISTILLATE.P1"], quote=f"WTI rose to {PAID} a barrel."))
     assert [f["value"] for f in out["events"][0]["facts"]] == [5.61, 300]
@@ -124,6 +126,8 @@ def test_market_prices_leave_the_event_library_and_the_rest_stays():
 
 
 def test_a_sentence_with_a_price_that_nobody_has_read_stops_the_build():
+    if not (Path(__file__).resolve().parents[2] / "data" / "reference" / "events.json").exists():
+        pytest.skip("The event library with quoted prices stays on the author's computer.")
     with pytest.raises(P.Undecided, match="WTI reached"):
         P.events_without_prices(_library(summary=f"WTI reached {PAID} a barrel that week."))
     fine = "The storm did damage of $125 billion. Average gasoline prices at the pump rose to $2.68 a gallon."
